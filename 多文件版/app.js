@@ -46,16 +46,9 @@
   ];
   const TIME_OPTIONS = [
     { id: 'unknown', label: '不确定' },
-    { id: 'fragmented', label: '时间很碎，单次很短' },
-    { id: 'low', label: '每周少于 3 小时' },
-    { id: 'mid', label: '每周 3–10 小时' },
-    { id: 'high', label: '每周 10 小时以上' }
-  ];
-  const AVOID_OPTIONS = [
-    { id: 'horror', label: '恐怖 / 血腥' },
-    { id: 'competitive', label: '强竞技' },
-    { id: 'social', label: '强社交' },
-    { id: 'gacha', label: '抽卡内购' }
+    { id: 'fragmented', label: '很碎：一次 15–30 分钟' },
+    { id: 'evening', label: '一小段：一次 1–2 小时' },
+    { id: 'long', label: '一大块：一次 3 小时以上' }
   ];
   const WARN_LABELS = {
     horror: '恐怖 / 吓人',
@@ -113,7 +106,7 @@
   const state = {
     screen: 'home',
     answers: Array(ITEMS.length).fill(null),
-    practical: { device: 'any', time: 'unknown', avoid: [] },
+    practical: { device: 'any', time: 'unknown' },
     quizSection: 0,
     startedAt: null,
     completedAt: null,
@@ -330,14 +323,16 @@
     const commit = commitmentScore(game);
     let timeAdj = 1;
     if (practical.time === 'fragmented') {
-      timeAdj -= 0.22 * commit;
-      if (game.session === '长') timeAdj -= 0.04;
-    } else if (practical.time === 'low') {
-      timeAdj -= 0.16 * commit;
-    } else if (practical.time === 'mid') {
-      timeAdj -= 0.06 * commit;
-    } else if (practical.time === 'high') {
-      timeAdj += 0.01 * commit;
+      timeAdj -= 0.18 * commit;
+      if (game.session === '长') timeAdj -= 0.12;
+      else if (game.session === '中') timeAdj -= 0.03;
+      if (game.length === '超长' || game.length === '无限') timeAdj -= 0.04;
+    } else if (practical.time === 'evening') {
+      timeAdj -= 0.07 * commit;
+      if (game.session === '长') timeAdj -= 0.07;
+      if (game.length === '无限') timeAdj -= 0.02;
+    } else if (practical.time === 'long') {
+      if (game.session === '长' || game.length === '超长' || game.length === '无限') timeAdj += 0.02;
     }
     timeAdj = clamp(timeAdj, 0.72, 1.03);
 
@@ -391,31 +386,15 @@
     if ((game.warn || []).indexOf('horror') >= 0 && p.d8 >= 6) out.push('含恐怖 / 惊吓内容，可能加重紧张。');
     if ((game.warn || []).indexOf('partner') >= 0) out.push('需要固定搭档，单人无法完整体验。');
     if ((game.platforms || []).indexOf('VR') >= 0) out.push('支持 VR，需要相应头显才能体验完整形态。');
-    if ((practical.time === 'low' || practical.time === 'fragmented') && (game.session === '长' || game.length === '超长' || game.length === '无限')) out.push('需要整块或长期投入，时间少时较难获得完整体验。');
+    if (practical.time === 'fragmented' && (game.session === '长' || game.session === '中')) out.push('这款游戏一局偏长，时间很碎时可能很难玩完整。');
+    if (practical.time === 'evening' && game.session === '长') out.push('这款游戏一局可能需要 1–2 小时以上，只有一小段空档时要考虑能不能随时暂停。');
     if (practical.device !== 'any' && !deviceMatches(game, practical.device)) out.push('不在你选择的设备上。');
     return out.slice(0, 3);
   }
 
   function matchGames(p, practical) {
-    const avoid = practical.avoid || [];
-    const hardCodes = [];
-    if (avoid.indexOf('horror') >= 0) hardCodes.push('horror', 'gore');
-    if (avoid.indexOf('gacha') >= 0) hardCodes.push('gacha');
-    const avoidCompetitive = avoid.indexOf('competitive') >= 0;
-    const avoidStrongSocial = avoid.indexOf('social') >= 0;
-    function passes(g, soft) {
-      if (hardCodes.some(function (w) { return (g.warn || []).indexOf(w) >= 0; })) return false;
-      if (avoid.indexOf('gacha') >= 0 && (g.monetization || []).indexOf('gacha') >= 0) return false;
-      if (!soft && avoidCompetitive && (g.warn || []).indexOf('competitive') >= 0) return false;
-      if (!soft && avoidStrongSocial && g.g[8] >= 7) return false;
-      return true;
-    }
     const relaxed = [];
-    let pool = GAMES.filter(function (g) { return passes(g, false); });
-    if (pool.length < 12) {
-      pool = GAMES.filter(function (g) { return passes(g, true); });
-      relaxed.push('竞技/强社交条件');
-    }
+    let pool = GAMES.slice();
     if (practical.device !== 'any') {
       const p2 = pool.filter(function (g) { return deviceMatches(g, practical.device); });
       if (p2.length >= 12) pool = p2;
@@ -503,7 +482,7 @@
       s += ' 「' + p.highBoth.map(function (d) { return d.name; }).join('、') + '」既明显又想要，值得先在现实里做一个小的改变；游戏更适合作为补充。';
     }
     if (p.d8 >= 7) s += ' 过去两周你的情绪压力偏高，下面会优先标出压力大时更轻松的选择。';
-    if (p.d9 >= 7) s += ' 你对社交评价比较敏感，推荐会避开强制组队。';
+    if (p.d9 >= 7) s += ' 你对社交评价比较敏感，推荐会优先考虑低社交压力的游戏。';
     return s;
   }
 
@@ -599,24 +578,19 @@
     const d = state.practical;
     return '<section class="page page-narrow">' +
       '<p class="eyebrow">开始之前</p>' +
-      '<h1 style="font-size:clamp(28px,4.5vw,44px)">三个现实条件，<br>可跳过。</h1>' +
-      '<p class="lede">它们不影响你的问卷结果，只用来排除你玩不到、或不想碰的游戏。问卷本身只问需要和想补的意愿。</p>' +
+      '<h1 style="font-size:clamp(28px,4.5vw,44px)">两个现实条件，<br>可跳过。</h1>' +
+      '<p class="lede">它们不影响你的问卷结果，只用来调整推荐：你玩什么设备，以及一次能坐下来玩多久。</p>' +
       '<div class="panel">' +
         '<div class="field"><div class="field-label"><b>你主要在什么设备上玩？</b><span>用来排除玩不到的平台</span></div><div class="choice-row" data-group="device">' +
           DEVICE_OPTIONS.map(function (o) {
             return '<button class="choice ' + (d.device === o.id ? 'selected' : '') + '" data-practical="device" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
         '</div></div>' +
-        '<div class="field"><div class="field-label"><b>你平时能投入的时间是？</b><span>会影响推荐游戏的长短</span></div><div class="choice-row" data-group="time">' +
+        '<div class="field" style="margin-bottom:8px"><div class="field-label"><b>你一次坐下来，通常能玩多久？</b><span>不是每周总时长，是这一次能连续玩多久</span></div><div class="choice-row" data-group="time">' +
           TIME_OPTIONS.map(function (o) {
             return '<button class="choice ' + (d.time === o.id ? 'selected' : '') + '" data-practical="time" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
-        '</div></div>' +
-        '<div class="field" style="margin-bottom:8px"><div class="field-label"><b>有什么想避开的？</b><span>可多选</span></div><div class="choice-row" data-group="avoid">' +
-          AVOID_OPTIONS.map(function (o) {
-            return '<button class="choice multi ' + (d.avoid.indexOf(o.id) >= 0 ? 'selected' : '') + '" data-practical="avoid" data-value="' + o.id + '">' + o.label + '</button>';
-          }).join('') +
-        '</div><div class="field-help">如果都不介意，可以一个都不选。</div></div>' +
+        '</div><div class="field-help">选最接近你平时的情况；不确定也可以跳过。</div></div>' +
         '<hr class="divider">' +
         '<div class="btn-row"><button class="btn primary" data-action="begin-quiz">进入问卷</button><button class="btn ghost" data-action="skip-practical">跳过，直接开始</button></div>' +
       '</div>' +
@@ -1104,10 +1078,8 @@
   function encodeShare() {
     const digits = state.answers.map(function (v) { return v == null ? '0' : String(v); }).join('');
     const dev = { any: 'a', pc: 'p', console: 'c', mobile: 'm' }[state.practical.device] || 'a';
-    const time = { fragmented: 'f', low: 'l', mid: 'm', high: 'h', unknown: 'u' }[state.practical.time] || 'u';
-    const mask = (state.practical.avoid || []).reduce(function (m, x) {
-      return m | ({ horror: 1, competitive: 2, social: 4, gacha: 8 }[x] || 0);
-    }, 0);
+    const time = { fragmented: 'f', evening: 'e', long: 'b', unknown: 'u' }[state.practical.time] || 'u';
+    const mask = 0;
     const num = function (id) { return String(parseInt(String(id).replace(/^g/, ''), 10)); };
     const removed = state.removedIds.map(num).filter(function (x) { return x !== 'NaN'; }).join(',') || '0';
     const added = state.addedIds.map(num).filter(function (x) { return x !== 'NaN'; }).join(',') || '0';
@@ -1116,7 +1088,7 @@
 
   function parseCode(code) {
     const raw = String(code || '').trim();
-    const v3 = new RegExp('^v3-([1-5]{' + ITEMS.length + '})-([apcm])\\.([flmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)$');
+    const v3 = new RegExp('^v3-([1-5]{' + ITEMS.length + '})-([apcm])\\.([feblmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)$');
     const m3 = raw.match(v3);
     if (m3) {
       const ids = function (s) {
@@ -1126,8 +1098,7 @@
         answers: m3[1].split('').map(function (c) { return Number(c); }),
         practical: {
           device: { a: 'any', p: 'pc', c: 'console', m: 'mobile' }[m3[2]] || 'any',
-          time: { f: 'fragmented', l: 'low', m: 'mid', h: 'high', u: 'unknown' }[m3[3]] || 'unknown',
-          avoid: avoidFromMask(parseInt(m3[4], 16))
+          time: { f: 'fragmented', e: 'evening', b: 'long', l: 'fragmented', m: 'evening', h: 'long', u: 'unknown' }[m3[3]] || 'unknown'
         },
         visibleRecs: clamp(Number(m3[5]) || 10, 1, 20),
         removedIds: ids(m3[6]),
@@ -1141,22 +1112,12 @@
       answers: m[1].split('').map(function (c) { return Number(c); }),
       practical: {
         device: { a: 'any', p: 'pc', c: 'console', m: 'mobile' }[m[2]] || 'any',
-        time: { l: 'low', m: 'mid', h: 'high', u: 'unknown' }[m[3]] || 'unknown',
-        avoid: avoidFromMask(parseInt(m[4], 16))
+        time: { l: 'fragmented', m: 'evening', h: 'long', u: 'unknown' }[m[3]] || 'unknown'
       },
       visibleRecs: 10,
       removedIds: [],
       addedIds: []
     };
-  }
-
-  function avoidFromMask(mask) {
-    const avoid = [];
-    if (mask & 1) avoid.push('horror');
-    if (mask & 2) avoid.push('competitive');
-    if (mask & 4) avoid.push('social');
-    if (mask & 8) avoid.push('gacha');
-    return avoid;
   }
 
   function loadFromCode(code) {
@@ -1410,8 +1371,8 @@
         const n = Number(v);
         return (v !== null && v !== undefined && v !== '' && Number.isFinite(n) && n >= 1 && n <= 5) ? n : null;
       });
-      state.practical = Object.assign({ device: 'any', time: 'unknown', avoid: [] }, s.practical || {});
-      if (!Array.isArray(state.practical.avoid)) state.practical.avoid = [];
+      state.practical = Object.assign({ device: 'any', time: 'unknown' }, s.practical || {});
+      state.practical.time = ({ fragmented: 'fragmented', low: 'fragmented', mid: 'evening', evening: 'evening', high: 'long', long: 'long', unknown: 'unknown' })[state.practical.time] || 'unknown';
       state.quizSection = clamp(Number(s.quizSection) || 0, 0, SECTIONS.length - 1);
       state.startedAt = s.startedAt || null;
       state.completedAt = s.completedAt || null;
@@ -1427,7 +1388,7 @@
   function resetAll() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
     state.answers = Array(ITEMS.length).fill(null);
-    state.practical = { device: 'any', time: 'unknown', avoid: [] };
+    state.practical = { device: 'any', time: 'unknown' };
     state.quizSection = 0;
     state.startedAt = null;
     state.completedAt = null;
@@ -1647,7 +1608,7 @@
         closeModal();
         if (!state.result) { showToast('先完成问卷，才能用结果对比'); return; }
         if (!state.matches.some(function (m) { return m.id === id; })) {
-          showToast('这款游戏不在当前筛选结果中，请调整设备 / 避雷条件后再对比');
+          showToast('这款游戏不在当前筛选结果中，请调整设备条件后再对比');
           return;
         }
         state.selectedGameId = id;
@@ -1690,17 +1651,10 @@
     if (practicalEl) {
       const group = practicalEl.getAttribute('data-practical');
       const value = practicalEl.getAttribute('data-value');
-      if (group === 'avoid') {
-        const idx = state.practical.avoid.indexOf(value);
-        if (idx >= 0) state.practical.avoid.splice(idx, 1);
-        else state.practical.avoid.push(value);
-        practicalEl.classList.toggle('selected');
-      } else {
-        state.practical[group] = value;
-        const parent = practicalEl.parentElement;
-        if (parent) parent.querySelectorAll('[data-practical="' + group + '"]').forEach(function (b) { b.classList.remove('selected'); });
-        practicalEl.classList.add('selected');
-      }
+      state.practical[group] = value;
+      const parent = practicalEl.parentElement;
+      if (parent) parent.querySelectorAll('[data-practical="' + group + '"]').forEach(function (b) { b.classList.remove('selected'); });
+      practicalEl.classList.add('selected');
       save();
       return;
     }
