@@ -691,6 +691,15 @@ p { margin: 0 0 12px; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; vertical-align: top; word-break: break-word; }
 .prose th { color: var(--ink); background: var(--paper-2); font-weight: 700; }
 .prose td { color: var(--muted); }
+.tech-details {
+  margin: 12px 0 16px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.tech-details summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 650; }
+.tech-details[open] summary { margin-bottom: 8px; }
 .formula {
   padding: 14px 16px;
   border-radius: 12px;

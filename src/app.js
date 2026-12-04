@@ -26,12 +26,12 @@
   const SECTION_TITLES = ['日常状态', '选择与节奏', '与他人的距离', '方向与价值', '关于你自己', '生活的秩序', '新鲜与刺激', '压力与恢复', '社交中的感受'];
   const SECTION_PROMPTS = [
     '请回想过去两周，按真实感受作答。没有对错，也不用考虑别人怎么看你。',
-    '以下句子有些关于现状，有些关于你内心的渴望；请分别按真实感受选择。',
+    '有些句子问你现在怎么样，有些问你想要什么；按真实感受选就好。',
     '关于你和他人之间的距离，请选最接近的一项。',
     '关于方向、价值和你想留下的痕迹。',
     '关于你能否做自己、表达自己。',
     '关于生活的秩序、可预测性和掌控感。',
-    '关于新鲜感、探索和感官刺激。',
+    '关于新鲜感、探索，以及让你觉得有意思的东西。',
     '以下描述关于过去两周的情绪与压力，请按实际频率作答。',
     '以下描述关于社交场合的感受，请按真实反应作答。'
   ];
@@ -58,16 +58,16 @@
     { id: 'gacha', label: '抽卡内购' }
   ];
   const WARN_LABELS = {
-    horror: '恐怖 / 惊吓',
+    horror: '恐怖 / 吓人',
     gore: '血腥 / 暴力',
-    competitive: '强竞技',
-    social: '强社交',
+    competitive: '竞技压力大',
+    social: '必须跟人组队',
     gacha: '抽卡 / 内购',
-    grind: '重复刷取',
-    heavy: '情绪沉重',
-    addiction: '容易长时间沉浸',
-    motion: 'VR 晕动',
-    partner: '需要固定搭档'
+    grind: '需要反复刷',
+    heavy: '剧情 / 氛围比较压抑',
+    addiction: '容易一玩就停不下来',
+    motion: 'VR 可能头晕',
+    partner: '最好有固定队友'
   };
   const SOOTHE_TONES = ['治愈', '温馨', '轻松', '舒缓', '健康', '鼓励'];
 
@@ -81,32 +81,32 @@
       '练习在小事上说“不”，把选择权一点点拿回来。'
     ],
     D3: [
-      '优先维护 2–3 个能稳定联系的人，而不是追求更多泛社交。',
-      '如果社交焦虑高，先从有共同任务、低评价压力的场景开始。'
+      '优先维护 2–3 个能稳定联系的人，而不是追求很多浅层社交。',
+      '如果社交让你紧张，先从有共同任务、不用被评价的场景开始。'
     ],
     D4: [
       '做一件对具体的人有用的小事，意义感往往从“被需要”开始。',
-      '为未来三个月设一个可验证的目标，而不是寻找“一生的使命”。'
+      '为未来三个月设一个能检查有没有做到的目标，而不是寻找“一生的使命”。'
     ],
     D5: [
       '尝试一个与日常角色不同的表达：穿衣、写作、手工、角色扮演。',
       '记录哪些时刻你最像自己，从这些线索里反推你想要的生活。'
     ],
     D6: [
-      '建立一套最小可执行的日常结构：固定睡眠、固定开始工作的仪式。',
+      '先建立一套最简单的生活节奏：固定睡觉、固定开始做事的动作。',
       '把混乱的任务写下来，只决定下一步做什么。'
     ],
     D7: [
       '安排一次低成本的新鲜体验：换路线、逛陌生街区、学一个新手艺。',
-      '限制重复的信息输入，主动给感官换一点新的东西。'
+      '少刷重复的信息，主动换一点新的声音、画面或路线。'
     ],
     D8: [
       '先处理睡眠、运动、咖啡因和屏幕时间，这四项比“找一款游戏”更基础。',
-      '如果焦虑或低落持续两周以上并影响生活，考虑寻求专业帮助。'
+      '如果焦虑或低落持续两周以上，已经影响生活，考虑找医生或咨询师聊聊。'
     ],
     D9: [
       '把社交拆成小步骤：先在场、再寒暄、再表达观点，不要求一次做到。',
-      '选择结构化、低评价压力的社交场景，而不是直接进入高强度群体。'
+      '选择有明确规则、不用被评价的社交场合，而不是直接进入压力很大的群体。'
     ]
   };
 
@@ -156,10 +156,10 @@
     return '很弱';
   }
   function fitWord(v) {
-    if (v >= 0.82) return '很契合';
-    if (v >= 0.66) return '较契合';
+    if (v >= 0.82) return '很对得上';
+    if (v >= 0.66) return '比较对得上';
     if (v >= 0.48) return '可以试试';
-    return '不太契合';
+    return '不太对得上';
   }
   function strengthWord(v) {
     if (v >= 7.5) return '很补';
@@ -172,14 +172,14 @@
     return social ? '不敏感' : '偏低';
   }
   function loadWord(v) {
-    if (v >= 7.5) return '偏重';
-    if (v >= 5) return '中等';
-    return '较轻';
+    if (v >= 7.5) return '偏累';
+    if (v >= 5) return '一般';
+    return '轻松';
   }
   function diffWord(v) {
-    if (v >= 4.5) return '偏高';
-    if (v >= 2.5) return '中等';
-    return '偏低';
+    if (v >= 4.5) return '偏难';
+    if (v >= 2.5) return '一般';
+    return '偏简单';
   }
   function commitmentScore(g) {
     const L = { '短': 0.15, '中': 0.35, '长': 0.65, '超长': 0.85, '无限': 1 }[g.length];
@@ -384,7 +384,7 @@
       return game.g[DIM_INDEX[d.id]] <= 5;
     });
     if (weak) {
-      out.push('「' + weak.name + '」供给偏弱，若这是你最需要的，建议搭配另一款。');
+      out.push('「' + weak.name + '」能给你的不多，如果这是你最需要的，建议搭配另一款。');
     }
     if (p.d9 >= 6 && game.g[8] >= 7) out.push('社交压力较高，社交焦虑时可能不适合作为第一步。');
     if (p.d8 >= 7 && game.load >= 7) out.push('情绪负担偏重，压力大时可能不适合。');
@@ -502,7 +502,7 @@
     if (p.highBoth.length) {
       s += ' 「' + p.highBoth.map(function (d) { return d.name; }).join('、') + '」既明显又想要，值得先在现实里做一个小的改变；游戏更适合作为补充。';
     }
-    if (p.d8 >= 7) s += ' 过去两周你的情绪负荷偏高，下面会优先标出低情绪负担的选择。';
+    if (p.d8 >= 7) s += ' 过去两周你的情绪压力偏高，下面会优先标出压力大时更轻松的选择。';
     if (p.d9 >= 7) s += ' 你对社交评价比较敏感，推荐会避开强制组队。';
     return s;
   }
@@ -512,14 +512,14 @@
     p.top.slice(0, 2).forEach(function (d) {
       cards.push({ title: '先补「' + d.name + '」', items: ADVICE[d.id] || [] });
     });
-    if (p.d8 >= 7) cards.push({ title: '先把情绪负荷降下来', items: ADVICE.D8 });
+    if (p.d8 >= 7) cards.push({ title: '先把情绪压力降下来', items: ADVICE.D8 });
     if (p.d9 >= 7) cards.push({ title: '把社交拆小一点', items: ADVICE.D9 });
     if (p.highBoth.length) {
       cards.push({
         title: '现实优先',
         items: [
           '「' + p.highBoth.map(function (d) { return d.name; }).join('、') + '」的需求很明显、想补的意愿也很强。先做一件现实中的小行动，再决定要不要用游戏补。',
-          '如果某个需求持续影响生活，考虑找可信任的人或专业人士聊聊。'
+          '如果某个需求持续影响生活，考虑找可信任的人，或医生、咨询师聊聊。'
         ]
       });
     }
@@ -551,7 +551,7 @@
   function footerHTML() {
     return '<footer class="site-footer">' +
       '<span>' + DATA.modeLabel + ' · 数据版本 ' + esc(DATA.generated) + ' · ' + GAMES.length + ' 款游戏 · ' + ITEMS.length + ' 题</span>' +
-      '<span>本地运行 · 不上传答案 · 不构成心理诊断</span>' +
+      '<span>本地运行 · 不上传答案 · 不是医生诊断</span>' +
     '</footer>';
   }
 
@@ -572,9 +572,9 @@
     }
 
     return '<section class="hero page">' +
-      '<p class="eyebrow">A GAME MATCHING TOOL FOR INNER NEEDS · ' + DATA.modeLabel + '</p>' +
+      '<p class="eyebrow">把说不清的感受，整理成能说清楚的需要 · ' + DATA.modeLabel + '</p>' +
       '<h1>你找的不是一款游戏，<br>而是<em>某种体验</em>。</h1>' +
-      '<p class="lede">' + ITEMS.length + ' 道题，测出你此刻最需要的 7 种心理体验；再从 ' + GAMES.length + ' 款游戏里，找出最能补上它们的那几款。不是问你“爱玩什么”，而是问你“最近需要什么”。</p>' +
+      '<p class="lede">' + ITEMS.length + ' 道题，测出你此刻最需要的 7 种感受；再从 ' + GAMES.length + ' 款游戏里，找出最能补上它们的那几款。不是问你“爱玩什么”，而是问你“最近需要什么”。</p>' +
       '<div class="hero-actions">' +
         '<button class="btn primary" data-action="start">开始问卷 · 约 ' + DATA.minutes + '</button>' +
         '<button class="btn ghost" data-nav="library">先逛游戏库</button>' +
@@ -584,15 +584,15 @@
       resume +
     '</section>' +
     '<section class="how-grid">' +
-      '<div class="card how-card"><span class="kicker-number">01</span><h3>测需求</h3><p>不是兴趣问卷。它测的是胜任、自主、归属、意义、身份、秩序、新奇这 7 种体验的未满足程度，以及你有多想补上它们。</p></div>' +
-      '<div class="card how-card"><span class="kicker-number">02</span><h3>看供给</h3><p>' + GAMES.length + ' 款游戏按同一套 0–10 锚点评分；全部进入同一个库，不再区分核心库 / 扩展库。</p></div>' +
-      '<div class="card how-card"><span class="kicker-number">03</span><h3>做匹配</h3><p>用“需求 × 想补的意愿”加权，先看核心需求是否被接住，再用情绪调节与社交压力做修正。</p></div>' +
+      '<div class="card how-card"><span class="kicker-number">01</span><h3>测需求</h3><p>不是兴趣问卷。它看的是胜任、自主、归属、意义、身份、秩序、新奇这 7 个方面：你现在缺得有多明显，以及你有多想补上。</p></div>' +
+      '<div class="card how-card"><span class="kicker-number">02</span><h3>看游戏能给什么</h3><p>' + GAMES.length + ' 款游戏按同一套标准打分；全部在同一个库里，不分成核心库和扩展库。</p></div>' +
+      '<div class="card how-card"><span class="kicker-number">03</span><h3>做匹配</h3><p>先看你现在最需要什么、有多想补，再看游戏能不能接住；情绪和社交只做小幅调整。</p></div>' +
     '</section>' +
     '<section class="home-bottom">' +
-      '<div class="panel"><p class="eyebrow blue">它不是什么</p><h2>不是心理诊断，<br>也不是“游戏处方”。</h2><p class="muted">它是一面镜子：把你最近说不清的“空”拆成可以命名的维度，再给你一个更具体的选择起点。游戏是补充，不是替代。</p><ul class="mini-list"><li>不测性格类型，不给你贴标签。</li><li>不鼓励用游戏逃避所有现实问题。</li><li>不把“玩得多”等同于“需求被满足”。</li></ul></div>' +
-      '<div class="panel"><p class="eyebrow">你会得到</p><h3>一份需求画像</h3><p class="small muted">9 维需求条、核心需求排序、可自选的结果列表。</p><h3 style="margin-top:18px">一份游戏清单</h3><p class="small muted">Top 10 推荐、每款的匹配理由与门槛、可切换的雷达图。</p><h3 style="margin-top:18px">一份现实建议</h3><p class="small muted">优先回应哪些需求，以及什么时候该先放下游戏。</p></div>' +
+      '<div class="panel"><p class="eyebrow blue">它不是什么</p><h2>不是医生诊断，<br>也不是“游戏处方”。</h2><p class="muted">它是一面镜子：把你最近说不清的“空”拆成能说清楚的需要，再给你一个更具体的选择起点。游戏是补充，不是替代。</p><ul class="mini-list"><li>不测性格类型，不给你贴标签。</li><li>不鼓励用游戏逃避所有现实问题。</li><li>不把“玩得多”等同于“需求被满足”。</li></ul></div>' +
+      '<div class="panel"><p class="eyebrow">你会得到</p><h3>一份需求结果</h3><p class="small muted">9 个方面的需求条、最需要的前三项，以及可以自己增删的推荐列表。</p><h3 style="margin-top:18px">一份游戏清单</h3><p class="small muted">推荐清单、每款的对得上程度和注意事项，以及可以切换的需求图。</p><h3 style="margin-top:18px">一份现实建议</h3><p class="small muted">先回应哪些需要，以及什么时候该先放下游戏。</p></div>' +
     '</section>' +
-    '<div class="notice"><span>ⓘ</span><div><strong>隐私：</strong>所有答案只保存在你的浏览器本地，不会上传。你可以随时导出结果图片，或复制结果链接 / 分享码。若正在经历持续的情绪困扰，请优先寻求现实中的专业支持。</div></div>';
+    '<div class="notice"><span>ⓘ</span><div><strong>隐私：</strong>所有答案只保存在你的浏览器本地，不会上传。你可以随时导出结果图片，或复制结果链接 / 分享码。如果持续低落、焦虑或生活受到影响，请优先找医生或咨询师。</div></div>';
   }
 
   function practicalHTML() {
@@ -600,14 +600,14 @@
     return '<section class="page page-narrow">' +
       '<p class="eyebrow">开始之前</p>' +
       '<h1 style="font-size:clamp(28px,4.5vw,44px)">三个现实条件，<br>可跳过。</h1>' +
-      '<p class="lede">它们不参与心理评分，只用来过滤掉你玩不到、或不想碰的游戏。问卷本身只问需求与想补的意愿。</p>' +
+      '<p class="lede">它们不影响你的问卷结果，只用来排除你玩不到、或不想碰的游戏。问卷本身只问需要和想补的意愿。</p>' +
       '<div class="panel">' +
-        '<div class="field"><div class="field-label"><b>你主要在什么设备上玩？</b><span>用于过滤平台</span></div><div class="choice-row" data-group="device">' +
+        '<div class="field"><div class="field-label"><b>你主要在什么设备上玩？</b><span>用来排除玩不到的平台</span></div><div class="choice-row" data-group="device">' +
           DEVICE_OPTIONS.map(function (o) {
             return '<button class="choice ' + (d.device === o.id ? 'selected' : '') + '" data-practical="device" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
         '</div></div>' +
-        '<div class="field"><div class="field-label"><b>每周大概能投入多少时间？</b><span>用于调整长/短游戏</span></div><div class="choice-row" data-group="time">' +
+        '<div class="field"><div class="field-label"><b>你平时能投入的时间是？</b><span>会影响推荐游戏的长短</span></div><div class="choice-row" data-group="time">' +
           TIME_OPTIONS.map(function (o) {
             return '<button class="choice ' + (d.time === o.id ? 'selected' : '') + '" data-practical="time" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
@@ -620,7 +620,7 @@
         '<hr class="divider">' +
         '<div class="btn-row"><button class="btn primary" data-action="begin-quiz">进入问卷</button><button class="btn ghost" data-action="skip-practical">跳过，直接开始</button></div>' +
       '</div>' +
-      '<div class="notice blue"><span>ⓘ</span><div>这 ' + ITEMS.length + ' 道题大约需要 ' + DATA.minutes + '。请按第一反应作答，不要反复推敲“哪个更像正确答案”。</div></div>' +
+      '<div class="notice blue"><span>ⓘ</span><div>这 ' + ITEMS.length + ' 道题大约需要 ' + DATA.minutes + '。请按第一反应选，不用反复想“哪个更像正确答案”。</div></div>' +
     '</section>';
   }
 
@@ -651,7 +651,7 @@
         '<p class="eyebrow">第 ' + (state.quizSection + 1) + ' 部分</p>' +
         '<h2>' + SECTION_TITLES[state.quizSection] + '</h2>' +
         '<p class="quiz-prompt">' + SECTION_PROMPTS[state.quizSection] + '</p>' +
-        '<p class="tiny muted" style="margin:-4px 0 0">统一口径：现状题按过去两周；渴望题按真实愿望，不必考虑是否现实。</p>' +
+        '<p class="tiny muted" style="margin:-4px 0 0">答题时按同一个标准：现状题看过去两周，想要题看真实想法，不用考虑现不现实。</p>' +
       '</div>' +
       '<div class="quiz-legend"><span>完全不符</span><span>不太符合</span><span>一般</span><span>比较符合</span><span>完全符合</span></div>' +
       '<div class="q-list" id="q-list">' +
@@ -670,7 +670,7 @@
     const weight = d.isModerator ? '调节' : (isTop ? '核心需求' : '');
     const barLabel = d.isModerator ? '强度' : '需求';
     let bars = '<div class="bar-row"><span>' + barLabel + '</span><div class="bar"><i style="width:' + (d.p * 10) + '%;background:' + d.color + '"></i></div><b>' + needWord(d.p) + '</b></div>';
-    if (d.isModerator) bars += '<div class="mod-note">调节项，不参与主匹配</div>';
+    if (d.isModerator) bars += '<div class="mod-note">只做微调，不参与主要排序</div>';
     return '<div class="dim-card ' + (isTop ? 'top' : '') + '" style="--dim-color:' + d.color + '">' +
       '<div class="dim-head"><span class="dim-dot" style="background:' + d.color + '"></span><b>' + d.name + '</b><span class="sub">' + d.sub + '</span><span class="weight">' + weight + '</span></div>' +
       bars +
@@ -739,7 +739,7 @@
             '<div class="rec-title"><h3>' + esc(m.name) + '</h3><span class="en">' + esc(m.en) + '</span></div>' +
             '<div class="rec-meta">' + m.year + ' · ' + platformsText(m.platforms) + ' · ' + m.genres.map(esc).join(' / ') + '</div>' +
           '</div>' +
-          '<div class="rec-fit"><b>' + fitWord(m.needFit) + '</b><span>契合度</span></div>' +
+          '<div class="rec-fit"><b>' + fitWord(m.needFit) + '</b><span>对得上吗</span></div>' +
         '</div>' +
         '<div class="rec-body">' +
           '<div class="rec-needs">' + needs + '</div>' +
@@ -777,10 +777,10 @@
     }).join('');
 
     const notes = [];
-    if (p.lowDesire.length) notes.push('「' + p.lowDesire.map(function (d) { return d.name; }).join('、') + '」需求明显，但你想补的意愿不高——系统已降低它的权重。');
-    if (p.conflicts.length) notes.push('「' + p.conflicts.map(function (d) { return d.name; }).join('、') + '」现状与想补的意愿差距较大，结果会偏保守。');
-    if (p.flags.straight || p.flags.lowVariance) notes.push('答案一致性较高，可能影响精度；建议隔几天重测一次。');
-    if (p.flags.fast) notes.push('作答用时较短，建议按第一反应重测一次，结果会更稳。');
+    if (p.lowDesire.length) notes.push('「' + p.lowDesire.map(function (d) { return d.name; }).join('、') + '」需求明显，但你想补的意愿不高——系统已经把它看得轻一些。');
+    if (p.conflicts.length) notes.push('「' + p.conflicts.map(function (d) { return d.name; }).join('、') + '」现状与想补的意愿差距较大，结果会更谨慎。');
+    if (p.flags.straight || p.flags.lowVariance) notes.push('答案比较一致，可能会影响准确度；建议隔几天重测一次。');
+    if (p.flags.fast) notes.push('作答时间比较短，建议按第一反应重测一次，结果会更稳。');
 
     const defaultAvailable = state.matches.filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).length;
     const canMore = state.visibleRecs < Math.min(20, defaultAvailable);
@@ -789,13 +789,13 @@
     const socialFriendly = p.d9 >= 7 ? state.matches.filter(function (m) { return m.g[8] <= 4 && m.g[2] >= 5 && m.rank <= 40 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
 
     return '<section class="result-hero page">' +
-      '<p class="eyebrow">你的需求画像</p>' +
+      '<p class="eyebrow">你现在最需要什么</p>' +
       '<h1>' + esc(p.label) + '</h1>' +
       '<p class="lede">' + profileNarrative(p) + '</p>' +
       '<div class="result-badges">' +
         '<span class="chip accent">最需要</span>' +
         p.top3.map(function (d) { return '<span class="mini-tag dim-tag" style="border-color:' + d.color + ';background:' + d.color + '12"><i class="dim-tag-dot" style="background:' + d.color + '"></i>' + d.name + '</span>'; }).join('') +
-        '<span class="chip blue">情绪负荷：' + pressureWord(p.d8, false) + '</span>' +
+        '<span class="chip blue">情绪压力：' + pressureWord(p.d8, false) + '</span>' +
         '<span class="chip">社交压力：' + pressureWord(p.d9, true) + '</span>' +
         (p.highBoth.length ? '<span class="chip gold">现实优先：' + p.highBoth.map(function (d) { return d.name; }).join('、') + '</span>' : '') +
       '</div>' +
@@ -808,7 +808,7 @@
       (state.shareMode ? '<div class="notice blue"><span>ⓘ</span><div>你正在查看一份分享结果。答案和自选列表来自分享码，不会上传到任何服务器。</div></div>' : '') +
     '</section>' +
     '<section class="panel" id="profile-panel">' +
-      '<div class="section-head"><h2>你的需求排序</h2><p>越靠前，越值得优先回应</p></div>' +
+      '<div class="section-head"><h2>你现在最需要什么</h2><p>越靠前，越值得先回应</p></div>' +
       '<div class="profile-summary">' +
         '<div class="profile-lead"><p class="eyebrow">当前最需要</p><div class="chip-row">' +
           p.top3.map(function (d) { return '<span class="need-tag" style="border-color:' + d.color + ';background:' + d.color + '14"><i style="background:' + d.color + '"></i><b>' + d.name + '</b></span>'; }).join('') +
@@ -818,13 +818,13 @@
       (notes.length ? '<div class="notice" style="margin-top:16px"><span>ⓘ</span><div>' + notes.join(' ') + '</div></div>' : '') +
     '</section>' +
     '<section class="panel radar-panel" id="radar-panel">' +
-      '<div class="radar-head"><div><h2>你的需求，它补多少</h2><p class="small muted" style="margin:0">面积越大，这款游戏越能补上你当前的需求；不是拿游戏和你的需求比高低。</p></div>' +
+      '<div class="radar-head"><div><h2>你的需要，它能补多少</h2><p class="small muted" style="margin:0">面积越大，表示这款游戏越能补上你现在需要的东西；不是拿游戏和你比高低。</p></div>' +
         (selected ? '<select class="select" id="radar-select" aria-label="切换游戏">' + radarOptions + '</select>' : '') +
       '</div>' +
       radarSummaryHTML(p, selected) +
       '<div class="radar-wrap" id="radar-svg-wrap">' + radarSVG(p, selected) + '</div>' +
-      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色面积：补足程度</span><span><i class="legend-dot-multi"></i>彩色点/线：你的需求强度</span><span>不是游戏品质排名</span></div>' +
-      (selected ? '<p class="radar-note">颜色对应维度；点/线离中心越远，表示你在这维的需求越强；蓝色面积表示这款游戏能补上的部分。</p>' : '') +
+      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色面积：能补上多少</span><span><i class="legend-dot-multi"></i>彩色点/线：你有多需要</span><span>不是游戏好坏排名</span></div>' +
+      (selected ? '<p class="radar-note">颜色代表不同的方面；点/线离中心越远，表示你在这方面的需要越强；蓝色面积表示这款游戏能补上的部分。</p>' : '') +
     '</section>' +
     '<section class="panel" id="advice-panel">' +
       '<div class="section-head"><h2>先处理现实，再选游戏</h2><p>按你的前两位需求生成</p></div>' +
@@ -833,8 +833,8 @@
       }).join('') + '</div>' +
       '<div class="notice" style="margin-top:14px"><span>ⓘ</span><div>如果某个需求既很明显、想补的意愿也很强，它通常不只是“想玩”，而是现实中需要被回应。游戏可以给你喘息，但别让它成为唯一的出口。</div></div>' +
     '</section>' +
-    (lowPressure.length ? '<section class="panel"><div class="section-head"><h2>低情绪负担的选择</h2><p>给压力偏高的你</p></div>' + altHTML(lowPressure, '低负荷') + '</section>' : '') +
-    (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>低强制社交，仍保留一些共同做事</p></div>' + altHTML(socialFriendly, '低社交压力') + '</section>' : '') +
+    (lowPressure.length ? '<section class="panel"><div class="section-head"><h2>压力大时更轻松的选择</h2><p>给现在压力偏高的你</p></div>' + altHTML(lowPressure, '压力较小') + '</section>' : '') +
+    (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>不用被迫社交，但仍有一点一起做事</p></div>' + altHTML(socialFriendly, '不太用社交') + '</section>' : '') +
     '<section class="panel" id="recommendations">' +
       '<div class="section-head"><h2>为你推荐</h2><p>全部 ' + GAMES.length + ' 款统一库</p></div>' +
       '<div class="result-tools">' +
@@ -849,7 +849,7 @@
         (curated ? '<button class="btn ghost" data-action="reset-curation">恢复默认列表</button>' : '') +
       '</div>' +
     '</section>' +
-    '<div class="notice blue"><span>ⓘ</span><div>界面只显示“强 / 中 / 弱”和匹配理由，不显示数字分数，避免把“高”误读成“好”。游戏详情里可以看评分依据，也可以按你的实际体验手动校正。</div></div>';
+    '<div class="notice blue"><span>ⓘ</span><div>界面只显示“强 / 中 / 弱”和推荐理由，不显示数字分数，避免把“高”误读成“好”。游戏详情里可以看打分依据，也可以按你的实际体验自己改。</div></div>';
   }
 
   function libraryHTML() {
@@ -866,7 +866,7 @@
         '</div>' +
         '<div class="filter-row"><span class="filter-label">类型</span><span id="genre-chips">' + genreChipsHTML() + '</span></div>' +
       '</div>' +
-     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；全部完成结构复核；详情可看数据置信度</p></div>' +
+     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；全部按玩法和模式检查过；详情可看数据把握</p></div>' +
       '<div class="game-grid" id="game-grid"></div>' +
     '</section>';
   }
@@ -923,57 +923,59 @@
     const confB = GAMES.filter(function (g) { return g.confidence === 'B'; }).length;
     const confC = GAMES.filter(function (g) { return g.confidence === 'C'; }).length;
     const rows = DIMS.map(function (d) {
-      return '<tr><td><b>' + d.name + '</b><br><span class="tiny">' + d.id + '</span></td><td>' + d.playerDesc + '</td><td>' + d.gameDesc + '</td></tr>';
+      return '<tr><td><b>' + d.name + '</b><br><span class="tiny">' + d.sub + '</span></td><td>' + d.playerDesc + '</td><td>' + d.gameDesc + '</td></tr>';
     }).join('');
     const anchors = [
-      ['D1 胜任感', '几乎无成长/反馈', '有等级或技能成长，反馈一般', '深 build、硬核掌握、天梯/终局，成长反馈极强'],
-      ['D2 自主性', '线性、固定路线', '有 build/路线选择，但主线固定', '开放世界/沙盒/多解，目标与路线自定'],
-      ['D3 归属连接', '纯单机，无社交层', '可选合作或轻度社区', '合作/公会/团队是核心，社群强'],
-      ['D4 意义感', '抽象、无叙事使命', '类型化故事，有基本动机', '史诗叙事、道德选择、世界影响强'],
-      ['D5 身份表达', '固定角色，几乎无定制', '有外观/流派选择', '捏人、build、住房、创作，表达空间大'],
-      ['D6 秩序可控', '混乱、规则不透明', '有结构但存在明显随机性', '规则清晰、可规划、可预测，掌控感强'],
-      ['D7 刺激新奇', '静态、重复、低刺激', '有变化但节奏温和', '持续探索/随机/强视听，新鲜感强'],
-      ['D8 沉浸/心流', '浅、易分心', '能投入，但可随时中断', '深度沉浸、忘记时间，VR/强氛围'],
-      ['D9 社交强制', '纯单机，无社交要求', '可选组队/社区', '强制团队、竞技身份压力大']
+      ['D1 胜任感', '几乎学不到新东西，也得不到“我做到了”的反馈', '有升级或技能成长，但反馈一般', '能明显感到自己变强，有硬核目标或高难度挑战'],
+      ['D2 自主性', '路线固定，基本没有选择', '能选流派或路线，但主线还是固定的', '开放世界、沙盒，做什么、怎么做由你决定'],
+      ['D3 归属连接', '基本单机，没有一起玩的人', '可以组队，但合作不是必须的', '合作、公会、团队是核心，有人一起做事'],
+      ['D4 意义感', '几乎没有故事或使命', '有基本的故事动机', '有明确使命、重要选择，或能感到“我改变了什么”'],
+      ['D5 身份表达', '角色固定，几乎不能改', '能换外观或流派', '能捏人、选职业、建造、创作，能做出属于自己的东西'],
+      ['D6 秩序可控', '规则混乱，基本没法计划', '有结构，但随机性明显', '规则清楚、能规划、能预测，掌控感强'],
+      ['D7 刺激新奇', '重复、安静、变化少', '有变化，但节奏比较温和', '持续探索、随机变化、画面和声音都很强'],
+      ['D8 投入程度', '很容易分心，随时能停', '能投入，但也可以随时中断', '很容易忘记时间，氛围或 VR 很强'],
+      ['D9 必须社交的程度', '完全单机，不需要跟人互动', '可以组队，也可以自己玩', '必须团队合作，或强竞技带来社交压力']
     ].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('');
-
     return '<section class="page prose">' +
-      '<p class="eyebrow">方法说明</p>' +
-      '<h1 style="font-size:clamp(30px,5vw,52px)">它不是“你适合玩什么”，<br>而是“你现在需要什么”。</h1>' +
-      '<p class="lede">这套工具把“我想玩游戏”拆成 9 个可以命名的体验维度，再用同一套维度给游戏打分。它不预测你会不会喜欢某款游戏，而是估计：这款游戏能不能接住你当前最需要的那几种体验。</p>' +
-      '<div class="notice"><span>ⓘ</span><div><strong>先说清楚：</strong>它不是心理诊断，不替代专业评估；游戏评分是专家编码，不是品质排名。你完全可能不喜欢一款“匹配度高”的游戏——匹配度只描述需求与供给的结构关系。</div></div>' +
-      '<h2>1. 九个维度</h2>' +
-      '<p>前 7 维参与主匹配；D8 情绪调节、D9 社交压力只做排序修正。这样设计是为了避免把“焦虑”或“社恐”直接当成一种游戏类型。</p>' +
-      '<table><thead><tr><th>维度</th><th>玩家侧：需求</th><th>游戏侧：供给</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<h2>2. ' + ITEMS.length + ' 题怎么计分</h2>' +
-      '<p>每个核心维度有 ' + DATA.gPerDim + ' 道“现状 G”和 ' + DATA.wPerDim + ' 道“愿望 W”，正反向题各半；D8、D9 各有 8 道。每题 1–5 分，反向题按 6−x 计分。子量表均值线性映射到 0–10。</p>' +
-      '<div class="formula">G_i = (mean(G题) − 1) / 4 × 10<br>W_i = (mean(W题) − 1) / 4 × 10<br>p_i = (G_i + W_i) / 2<br>w_i = G_i × W_i / Σ(G × W)</div>' +
-      '<p><strong>为什么用 G×W：</strong>只看现状，会把“很孤独但排斥网游”的人推给 MMO；只看愿望，会把“想玩但当前并不缺少”的人推给错误方向。G×W 同时要求“确实缺”和“愿意补”。</p>' +
-      '<p><strong>匹配时再加一次权：</strong>显示权重仍是 G×W；实际计算时用 w<sup>1.3</sup> 归一化，把最核心的 2–3 个需求再放大，避免“什么都缺一点”把真正的核心稀释掉。</p>' +
-      '<h2>3. 游戏怎么评分</h2>' +
-      '<p>每款游戏按同一套 0–10 行为锚点逐维编码。评分依据包括：玩法结构、成长/选择/社交系统的实际强度、玩家常见体验与公开口碑。每款标一个置信度：A 高、B 中、C 低（新作或争议作）。</p>' +
-      '<table><thead><tr><th>维度</th><th>0–2</th><th>5 左右</th><th>8–10</th></tr></thead><tbody>' + anchors + '</tbody></table>' +
-      '<p>分数不是“媒体均分”，也不是“销量”。一款 9 分的游戏可能在 D4 只有 3 分；一款小体量游戏也可能在 D6 拿 9 分。我们关心的是<strong>供给结构</strong>。</p>' +
-      '<h2>4. 匹配怎么算</h2>' +
-      '<div class="formula">needFit = Σ(w_i^1.3 × min(g_i, p_i)) / Σ(w_i^1.3 × p_i)<br>shape = Σ(w_i^1.3 × p_i × g_i) / sqrt(Σ(w_i^1.3 × p_i²) × Σ(w_i^1.3 × g_i²))<br>base = 0.8 × needFit + 0.2 × shape<br>final = base × 情绪调节 × 社交调节 × 核心需求缺口惩罚 × 时长/商业化修正</div>' +
-      '<p><strong>needFit</strong> 回答“你的核心需求被满足了多少”；<strong>shape</strong> 是交接方案里的加权余弦，用来避免“供给很高但结构完全不对”。两者 8:2 混合，让“补上核心需求”优先于“整体形状相似”。</p>' +
-      '<p><strong>情绪调节：</strong>D8 高时，沉浸度高的游戏轻微加分，情绪负担重的游戏轻微减分。<strong>社交调节：</strong>D9 高时，强制社交的游戏降权；如果 D3 的渴望也高，降权会放缓，因为“想连接但怕评价”不该被直接推去单机。</p>' +
-      '<p><strong>核心需求缺口惩罚：</strong>如果一款游戏在你最重要的 3 个维度中有一维供给低于需求的 75%，会被温和扣分，避免“某一维需求很强但游戏完全不给”却因其他维高分排到前面。</p>' +
-      '<p>页面不显示数字匹配指数，只显示“很契合 / 较契合 / 可以试试”这类强弱词；分数只用于内部排序，不是概率，也不是“你会喜欢”的百分比。</p>' +
-      '<h2>5. 数据与可信度</h2>' +
+      '<p class="eyebrow">怎么用 / 方法</p>' +
+      '<h1 style="font-size:clamp(30px,5vw,52px)">它不是给你贴标签，<br>而是帮你把“需要什么”说清楚。</h1>' +
+      '<p class="lede">你答 72 道题，我们看 9 个方面：胜任、自主、归属、意义、身份、秩序、新奇，以及情绪压力和社交压力。然后把它们和 500 款游戏能给你的东西对一对。</p>' +
+      '<div class="notice"><span>ⓘ</span><div><strong>先说清楚：</strong>它不是医生诊断，也不能代替医生或咨询师；结果只是帮你整理“最近更需要什么”，不是给你下结论。你完全可能不喜欢一款“很对得上”的游戏。</div></div>' +
+      '<h2>1. 九个方面</h2>' +
+      '<p>名字听起来有点抽象，括号里是大白话。前 7 个方面参与主要排序；情绪和社交只做微调。</p>' +
+      '<table><thead><tr><th>方面</th><th>你现在需要什么</th><th>游戏能给你什么</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<h2>2. 72 道题怎么算</h2>' +
+      '<p>每个方面有 4 道“现在怎么样”和 4 道“你想要吗”。有些题是反着问的，选完会自动倒过来算。每个方面取平均，再换算成 0–10；这些数字只用来排序，不会显示在结果页。</p>' +
+      '<details class="tech-details"><summary>想看具体算法（可选）</summary>' +
+        '<p>G = 现状题平均分，W = 想要题平均分；p = (G + W) / 2；w = G × W ÷ 所有方面 G × W 之和。匹配时先把最重要的 2–3 个方面放大，再算游戏能满足多少。</p>' +
+        '<div class="formula">G_i = (现状题平均 − 1) / 4 × 10<br>W_i = (想要题平均 − 1) / 4 × 10<br>p_i = (G_i + W_i) / 2<br>w_i = G_i × W_i / Σ(G × W)</div>' +
+      '</details>' +
+      '<h2>3. 游戏怎么打分</h2>' +
+      '<p>每款游戏按 9 个方面打 0–10 分：0 表示几乎没有，10 表示很强。它不是媒体评分，也不是销量；我们看的是“它能给你什么”。</p>' +
+      '<details class="tech-details"><summary>想看 0 / 5 / 10 的评分标准</summary>' +
+        '<table><thead><tr><th>方面</th><th>0–2</th><th>5 左右</th><th>8–10</th></tr></thead><tbody>' + anchors + '</tbody></table>' +
+      '</details>' +
+      '<p><strong>数据把握：</strong>A 比较有把握；B 中等；C 新作或资料少。它不是“好 / 坏”等级，也不影响游戏进入推荐。</p>' +
+      '<h2>4. 怎么配对</h2>' +
+      '<p>先看你最需要的 2–3 个方面，再看游戏在这些方面能给多少；如果游戏完全补不上，会扣一点分。然后根据你的情绪压力、社交压力、时间碎片程度做微调。</p>' +
+      '<details class="tech-details"><summary>想看具体计算（可选）</summary>' +
+        '<p>先算“核心需要被满足了多少”，再算“整体形状像不像”；前者占 80%，后者占 20%。之后再看情绪、社交、时间和数据把握做小幅修正。</p>' +
+        '<div class="formula">needFit = Σ(w_i^1.3 × min(g_i, p_i)) / Σ(w_i^1.3 × p_i)<br>shape = Σ(w_i^1.3 × p_i × g_i) / sqrt(Σ(w_i^1.3 × p_i²) × Σ(w_i^1.3 × g_i²))<br>base = 0.8 × needFit + 0.2 × shape</div>' +
+      '</details>' +
+      '<p>页面不显示数字分数，只显示“很对得上 / 比较对得上 / 可以试试 / 不太对得上”。数字只用于内部排序，不是概率。</p>' +
+      '<h2>5. 数据说明</h2>' +
       '<ul>' +
         '<li>当前版本：' + esc(DATA.generated) + '，' + GAMES.length + ' 款游戏，' + ITEMS.length + ' 道题。</li>' +
-        '<li>选品偏向全球影响力 + 国内可玩性，覆盖单机、合作、MMO、竞技、手游与独立游戏。</li>' +
-        '<li>500 款全部在同一个库里，不再区分核心 / 扩展；' + confA + ' 款 A、' + confB + ' 款 B、' + confC + ' 款 C。其余 350 款已完成结构复核，66 处评分修正。</li>' +
-        '<li>评分是编辑编码，不是众包均值。' + confA + ' 款为 A 级置信度，' + confB + ' 款为 B，' + confC + ' 款为 C（新作或数据不足）。</li>' +
-        '<li>新作、资料片与赛季更新可能改变供给结构；建议每 6–12 个月校对一次。</li>' +
+        '<li>500 款全部在同一个库里，不再区分核心 / 扩展；其余 350 款已按玩法和模式检查，66 处评分修正。</li>' +
+        '<li>数据把握：' + confA + ' 款 A，' + confB + ' 款 B，' + confC + ' 款 C。C 只留给 2026 新作或资料较少的作品。</li>' +
+        '<li>分数是专家按玩法打的分，不是很多玩家打分的平均；游戏更新后，分数可能变。</li>' +
       '</ul>' +
       '<h2>6. 隐私与边界</h2>' +
-      '<p>所有计算在浏览器本地完成，不上传答案，不需要登录。分享链接只编码你的 ' + ITEMS.length + ' 个选项、3 个现实条件和当前自选列表，不包含任何身份信息。清除浏览器数据会丢失记录。</p>' +
-      '<p>如果你正处于持续的低落、焦虑、失眠或功能受损状态，请优先寻求专业帮助。这个工具最多帮你把“我到底需要什么”说得更清楚一点，不能替代治疗、咨询或现实中的关系。</p>' +
-      '<h2>7. 如何扩充游戏库</h2>' +
-      '<p>项目里附了 <code>游戏评分表.csv</code>，字段包括中英文名、年份、平台、模式、类型、9 维分数、情绪负担、难度、单局/总时长、基调、口碑、置信度、一句话介绍与内容警告。新增一行后，用同目录的 <code>build.py</code> 重新生成单文件版即可。</p>' +
-      '<div class="notice blue"><span>ⓘ</span><div>如果你不打算自己跑脚本，也可以把新增游戏按同样格式发给我，我帮你并入库并重新打包。</div></div>' +
+      '<p>所有计算都在你的浏览器里完成，不上传答案，不需要登录。分享码只包含你的选项、现实条件和当前列表，不包含身份信息。清除浏览器数据会丢失记录。</p>' +
+      '<p>如果某个方面既很明显、想补的意愿也很强，建议先在现实中做一个小行动；游戏可以让你喘口气，但别让它成为唯一的出口。如果持续低落、焦虑、失眠或生活受影响，请优先找医生或咨询师。</p>' +
+      '<h2>7. 想加游戏</h2>' +
+      '<p>项目里附了 <code>游戏评分表.csv</code>，字段包括中英文名、年份、平台、模式、类型、9 个方面的分数、玩起来累不累、难度、时长、氛围、口碑、数据把握和一句话介绍。改完运行 <code>build.py</code> 就能重新生成。</p>' +
+      '<div class="notice blue"><span>ⓘ</span><div>不想自己跑脚本，也可以把游戏名、平台和分数发给我，我帮你并进去。</div></div>' +
       '<div class="btn-row" style="margin-top:18px"><button class="btn primary" data-action="start">开始问卷</button><button class="btn ghost" data-nav="library">逛游戏库</button></div>' +
     '</section>';
   }
@@ -1037,20 +1039,20 @@
     const warnings = (g.warn || []).length ? '<div class="notice" style="margin-top:12px"><span>⚠</span><div><strong>注意：</strong>' + (g.warn || []).map(warnText).join('、') + '</div></div>' : '';
     const top = g.g.slice(0, 7).map(function (v, i) { return { v: v, d: CORE[i] }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
     const calibrated = !!state.gameOverrides[g.id];
-    const cal = '<details class="calibrate"><summary>我觉得评分不准？手动校正</summary>' +
-      '<p class="tiny muted">按你的实际体验调整 9 个维度；数值只用于内部计算，不会显示在推荐卡上。只保存在本机，并立即影响匹配。</p>' +
+    const cal = '<details class="calibrate"><summary>我觉得评分不准？自己改</summary>' +
+      '<p class="tiny muted">按你的实际体验调整 9 个方面；这些数字只用来内部排序，不会显示在推荐卡上。只保存在本机，并立即影响推荐。</p>' +
       DIMS.map(function (d, i) {
         return '<label class="cal-row"><span>' + d.name + '</span><input type="range" data-cal="' + i + '" min="0" max="10" step="1" value="' + g.g[i] + '"><b>' + g.g[i] + '</b></label>';
       }).join('') +
-      '<div class="btn-row"><button class="btn tiny primary" data-action="save-calibration" data-game="' + g.id + '">保存校正</button><button class="btn tiny ghost" data-action="reset-calibration" data-game="' + g.id + '">恢复默认</button></div>' +
+      '<div class="btn-row"><button class="btn tiny primary" data-action="save-calibration" data-game="' + g.id + '">保存修改</button><button class="btn tiny ghost" data-action="reset-calibration" data-game="' + g.id + '">恢复默认</button></div>' +
     '</details>';
     return '<div class="modal-backdrop" data-modal-backdrop><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
       '<div class="modal-head"><div><p class="eyebrow">游戏评分</p><h2 id="modal-title" style="font-size:28px;margin-bottom:2px">' + esc(g.name) + '</h2><p class="muted small" style="margin:0">' + esc(g.en) + ' · ' + g.year + '</p></div><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button></div>' +
       '<p style="margin-top:12px">' + esc(g.tagline) + '</p>' +
-      '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已个人校正</span>' : '') + '</div>' +
+      '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已按你的体验改过</span>' : '') + '</div>' +
       '<div class="detail-bars">' + rows + '</div>' +
       '<div class="chip-row">' + top.map(function (x) { return '<span class="need-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></span>'; }).join('') + '</div>' +
-      '<div class="notice blue" style="margin-top:12px"><span>ⓘ</span><div>评分依据：玩法结构 + 公开口碑；不是品质评分。置信度 ' + g.confidence + '；情绪负担 ' + loadWord(g.load) + '；难度 ' + diffWord(g.difficulty) + '；投入 ' + commitmentWord(g) + '；' + g.session + '单局 · ' + g.length + '总时长。玩过后可在下方手动校正。</div></div>' +
+      '<div class="notice blue" style="margin-top:12px"><span>ⓘ</span><div>打分依据：玩法 + 玩家口碑；不是游戏好坏。数据把握 ' + g.confidence + '；玩起来累不累：' + loadWord(g.load) + '；上手难度：' + diffWord(g.difficulty) + '；要花的时间：' + commitmentWord(g) + '；一局 ' + g.session + '，总时长 ' + g.length + '。觉得不准可以在下面自己改。</div></div>' +
       warnings +
       cal +
       '<div class="btn-row" style="margin-top:16px">' +
@@ -1225,7 +1227,7 @@
 
     ctx.fillStyle = '#c45d3c';
     ctx.font = '700 22px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('你的需求画像', 72, 230);
+    ctx.fillText('你现在最需要什么', 72, 230);
     ctx.fillStyle = '#26221c';
     ctx.font = '700 44px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText(p.label, 72, 284);
@@ -1274,7 +1276,7 @@
 
     ctx.fillStyle = '#9a9082';
     ctx.font = '400 15px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('本地生成 · 评分是体验供给编码，不是品质评分 · 仅供参考', 72, H - 54);
+    ctx.fillText('本地生成 · 评分表示游戏能提供什么，不是游戏好坏 · 仅供参考', 72, H - 54);
 
     canvas.toBlob(function (blob) {
       if (!blob) { showToast('图片生成失败，请重试'); return; }
@@ -1367,7 +1369,7 @@
     recomputeAfterOverride();
     closeModal();
     render();
-    showToast('已保存个人校正；只影响本机，并立即参与匹配');
+    showToast('已保存你的修改；只影响本机，并会马上影响推荐');
   }
 
   function resetOverride(id) {
@@ -1377,7 +1379,7 @@
     recomputeAfterOverride();
     closeModal();
     render();
-    showToast('已恢复该游戏的默认评分');
+    showToast('已恢复这款游戏的默认评分');
   }
 
   function save() {
