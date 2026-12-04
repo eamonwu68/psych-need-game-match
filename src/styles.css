@@ -410,6 +410,16 @@ p { margin: 0 0 12px; }
 .quiz-footer .progress-mini { color: var(--faint); font-size: 11px; text-align: center; flex: 1; }
 
 /* ---------- result ---------- */
+.favorite-list { display: grid; gap: 10px; }
+.favorite-row { padding: 12px; }
+.favorite-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.favorite-selected-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.favorite-selected-list { display: grid; gap: 6px; max-height: 240px; overflow: auto; }
+.favorite-selected-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.favorite-selected-item b { display: block; font-size: 13px; }
+.favorite-selected-item .tiny { display: block; margin-top: 1px; }
+.favorite-selected { max-height: none; }
+
 .top-need-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .top-need {
   display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: start;
