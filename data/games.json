@@ -37,8 +37,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "用好奇心而不是任务标记驱动的开放世界。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g002",
@@ -78,8 +77,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "把天空、地面与地底叠成一座巨型解谜盒。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g003",
@@ -124,8 +122,7 @@
     "tagline": "慢节奏的西部生活模拟，细节密度极高。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g004",
@@ -168,8 +165,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "三主角叙事与洛圣都自由乱逛的经典组合。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g005",
@@ -197,7 +193,7 @@
       8,
       9,
       5,
-      8,
+      6,
       9,
       5,
       10,
@@ -211,8 +207,7 @@
     "reception": "待观察",
     "confidence": "C",
     "tagline": "2026 新作，双主角与更密的开放世界；评分为临时校准。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g006",
@@ -257,8 +252,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g007",
@@ -304,8 +298,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g008",
@@ -350,8 +343,7 @@
     "tagline": "你想成为谁、去哪、怎么打，几乎都由你决定。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g009",
@@ -395,8 +387,7 @@
     "tagline": "捡垃圾、造基地、做选择，废土生活感很强。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g010",
@@ -442,8 +433,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g011",
@@ -487,8 +477,7 @@
     "tagline": "以中国神话为骨的高难度动作关卡。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g012",
@@ -532,8 +521,7 @@
     "tagline": "用风与景引导探索的武士开放世界。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g013",
@@ -576,8 +564,7 @@
     "tagline": "机械巨兽、弓箭与高饱和末世景观。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g014",
@@ -622,8 +609,7 @@
     "warn": [
       "grind",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g015",
@@ -650,7 +636,7 @@
       8,
       8,
       2,
-      7,
+      6,
       7,
       6,
       8,
@@ -664,8 +650,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "高速摆荡与流畅战斗，爽感直接。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g016",
@@ -691,7 +676,7 @@
       8,
       8,
       2,
-      8,
+      6,
       8,
       7,
       9,
@@ -707,8 +692,7 @@
     "tagline": "2025 新作，北海道雪原上的复仇与探索。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g017",
@@ -737,7 +721,7 @@
       5,
       7,
       2,
-      9,
+      6,
       7,
       5,
       7,
@@ -753,8 +737,7 @@
     "tagline": "把“送快递”做成关于连接与孤独的史诗。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g018",
@@ -797,8 +780,7 @@
     "reception": "良好",
     "confidence": "B",
     "tagline": "霍格沃茨校园与魔法世界的沉浸漫游。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g019",
@@ -842,8 +824,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g020",
@@ -887,8 +868,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g021",
@@ -934,8 +914,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g022",
@@ -981,8 +960,7 @@
     "tagline": "元素互动与自由 build 是核心乐趣。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g023",
@@ -1026,8 +1004,7 @@
     "tagline": "三部曲连成的银河史诗，队友关系是灵魂。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g024",
@@ -1070,8 +1047,7 @@
     "tagline": "经典重制，把世界地图做成游乐场。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g025",
@@ -1115,8 +1091,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g026",
@@ -1161,8 +1136,7 @@
     "tagline": "白天校园、夜晚偷心的双线生活。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g027",
@@ -1206,8 +1180,7 @@
     "tagline": "关于时间、告别与同伴的青春故事。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g028",
@@ -1251,8 +1224,7 @@
     "tagline": "黑道、搞笑与人生下半场的群像剧。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g029",
@@ -1296,8 +1268,7 @@
     "tagline": "从街头混混到中年英雄的转型之作。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g030",
@@ -1340,8 +1311,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "八位旅人的短篇交织成一张大陆地图。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g031",
@@ -1384,8 +1354,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "最正统的王道勇者旅程，温柔而完整。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g032",
@@ -1427,8 +1396,7 @@
     "tagline": "关于生命、告别与六个殖民地的长叙事。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g033",
@@ -1470,8 +1438,7 @@
     "tagline": "教书、养学生、再上战场的战棋经典。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g034",
@@ -1515,8 +1482,7 @@
     "tagline": "用“幻想”本身做主题的高完成度 JRPG。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g035",
@@ -1561,8 +1527,7 @@
     "tagline": "没有战斗，只有人格、意识形态与破案。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g036",
@@ -1608,8 +1573,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g037",
@@ -1653,8 +1617,7 @@
     "tagline": "拼刀节奏极强，纯技术成长的快感。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g038",
@@ -1698,8 +1661,7 @@
     "warn": [
       "gore",
       "horror"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g039",
@@ -1745,8 +1707,7 @@
     "warn": [
       "grind",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g040",
@@ -1792,8 +1753,7 @@
     "warn": [
       "grind",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g041",
@@ -1840,8 +1800,7 @@
     "warn": [
       "grind",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g042",
@@ -1888,8 +1847,7 @@
     "warn": [
       "grind",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g043",
@@ -1933,8 +1891,7 @@
     "tagline": "2025 黑马，把回合制与法式美学结合。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g044",
@@ -1979,8 +1936,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g045",
@@ -2021,8 +1977,7 @@
     "reception": "良好",
     "confidence": "A",
     "tagline": "开放世界宝可梦，收集与培育是核心。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g046",
@@ -2065,8 +2020,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g047",
@@ -2111,8 +2065,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g048",
@@ -2154,8 +2107,7 @@
     "tagline": "买断制、无月卡，探索与动态事件为主。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g049",
@@ -2200,8 +2152,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g050",
@@ -2247,8 +2198,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g051",
@@ -2291,8 +2241,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g052",
@@ -2335,8 +2284,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g053",
@@ -2379,8 +2327,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g054",
@@ -2423,8 +2370,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g055",
@@ -2467,8 +2413,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g056",
@@ -2512,8 +2457,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g057",
@@ -2562,8 +2506,7 @@
     "warn": [
       "grind",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g058",
@@ -2593,8 +2536,8 @@
       9,
       7,
       8,
-      8,
-      8,
+      6,
+      6,
       7,
       7,
       8,
@@ -2610,8 +2553,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g059",
@@ -2656,8 +2598,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g060",
@@ -2700,8 +2641,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g061",
@@ -2745,8 +2685,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g062",
@@ -2792,8 +2731,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g063",
@@ -2837,8 +2775,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g064",
@@ -2882,8 +2819,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g065",
@@ -2930,8 +2866,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g066",
@@ -2979,8 +2914,7 @@
       "competitive",
       "social",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g067",
@@ -3028,8 +2962,7 @@
       "competitive",
       "social",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g068",
@@ -3076,8 +3009,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g069",
@@ -3123,8 +3055,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g070",
@@ -3173,8 +3104,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g071",
@@ -3220,8 +3150,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g072",
@@ -3267,8 +3196,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g073",
@@ -3313,8 +3241,7 @@
     "tagline": "高速移动与处决循环带来的纯粹宣泄。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g074",
@@ -3358,8 +3285,7 @@
     "warn": [
       "horror",
       "motion"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g075",
@@ -3404,8 +3330,7 @@
       "competitive",
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g076",
@@ -3432,7 +3357,7 @@
     "g": [
       8,
       7,
-      8,
+      7,
       3,
       6,
       6,
@@ -3450,8 +3375,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g077",
@@ -3496,8 +3420,7 @@
     "warn": [
       "competitive",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g078",
@@ -3523,7 +3446,7 @@
     "g": [
       8,
       4,
-      8,
+      7,
       3,
       6,
       7,
@@ -3541,8 +3464,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g079",
@@ -3568,9 +3490,9 @@
     "g": [
       8,
       5,
-      8,
-      3,
       7,
+      3,
+      6,
       6,
       7,
       7,
@@ -3587,7 +3509,6 @@
       "competitive",
       "social"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]
@@ -3616,7 +3537,7 @@
     "g": [
       8,
       6,
-      8,
+      7,
       3,
       6,
       7,
@@ -3635,7 +3556,6 @@
       "competitive",
       "social"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]
@@ -3668,7 +3588,7 @@
       6,
       7,
       4,
-      8,
+      6,
       7,
       8,
       8,
@@ -3686,7 +3606,6 @@
       "social",
       "gore"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]
@@ -3733,8 +3652,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g083",
@@ -3781,8 +3699,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g084",
@@ -3810,9 +3727,9 @@
     "g": [
       8,
       6,
-      8,
+      7,
       4,
-      8,
+      6,
       6,
       7,
       8,
@@ -3828,8 +3745,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g085",
@@ -3860,7 +3776,7 @@
       8,
       8,
       5,
-      7,
+      6,
       6,
       8,
       9,
@@ -3877,8 +3793,7 @@
       "competitive",
       "social",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g086",
@@ -3924,8 +3839,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "方块世界里的建造、生存与服务器社交。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g087",
@@ -3971,8 +3885,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "2D 沙盒的探索、建造与 Boss 推进。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g088",
@@ -4017,8 +3930,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "种田、钓鱼、恋爱与小镇生活的慢循环。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g089",
@@ -4059,8 +3971,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "无人岛布置、收集与串门访友。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g090",
@@ -4091,7 +4002,7 @@
       7,
       8,
       3,
-      7,
+      6,
       7,
       8,
       8,
@@ -4106,8 +4017,7 @@
     "tagline": "饥荒、怪物与朋友互相拖累的生存。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g091",
@@ -4157,8 +4067,7 @@
       "social",
       "grind",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g092",
@@ -4206,8 +4115,7 @@
       "social",
       "competitive",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g093",
@@ -4253,8 +4161,7 @@
       "social",
       "competitive",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g094",
@@ -4301,8 +4208,7 @@
     "warn": [
       "social",
       "competitive"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g095",
@@ -4347,8 +4253,7 @@
     "tagline": "必须两人合作、每章换玩法的双人冒险。",
     "warn": [
       "partner"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g096",
@@ -4374,11 +4279,11 @@
       "奇幻"
     ],
     "g": [
-      7,
+      6,
       8,
       9,
-      5,
-      8,
+      4,
+      6,
       7,
       9,
       8,
@@ -4393,8 +4298,7 @@
     "tagline": "2025 双人合作新作，科幻与奇幻关卡交替。",
     "warn": [
       "partner"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g097",
@@ -4441,8 +4345,7 @@
     "warn": [
       "partner",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g098",
@@ -4475,7 +4378,7 @@
       7,
       9,
       2,
-      8,
+      6,
       6,
       7,
       7,
@@ -4490,8 +4393,7 @@
     "tagline": "软体物理与朋友互相捣乱的解谜。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g099",
@@ -4538,8 +4440,7 @@
     "warn": [
       "horror",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g100",
@@ -4583,8 +4484,7 @@
     "warn": [
       "horror",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g101",
@@ -4631,8 +4531,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g102",
@@ -4678,8 +4577,7 @@
     "tagline": "维京生存、建村与 Boss 推进的合作冒险。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g103",
@@ -4727,8 +4625,7 @@
       "horror",
       "gore",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g104",
@@ -4774,8 +4671,7 @@
       "horror",
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g105",
@@ -4823,8 +4719,7 @@
     "tagline": "由无数玩家自创游戏组成的社交平台。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g106",
@@ -4869,8 +4764,7 @@
     "reception": "优秀",
     "confidence": "A",
     "tagline": "无限星球、基地建造与星际漫游。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g107",
@@ -4913,8 +4807,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "用知识和好奇心解开时间循环的谜。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g108",
@@ -4945,7 +4838,7 @@
       7,
       9,
       5,
-      8,
+      6,
       7,
       8,
       8,
@@ -4960,8 +4853,7 @@
     "tagline": "矮人矿工、随机洞穴与四人合作。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g109",
@@ -5007,8 +4899,7 @@
       "horror",
       "gore",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g110",
@@ -5053,8 +4944,7 @@
     "tagline": "在海底星球生存、建造与探索。",
     "warn": [
       "horror"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g111",
@@ -5098,8 +4988,7 @@
     "tagline": "从手挖矿到自动化巨构的终极流水线。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g112",
@@ -5141,8 +5030,7 @@
     "tagline": "把整颗星球改造成戴森球的自动化工程。",
     "warn": [
       "addiction"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g113",
@@ -5188,8 +5076,7 @@
       "gore",
       "heavy",
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g114",
@@ -5229,8 +5116,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "管道、气体、温度与小人管理的硬核模拟。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g115",
@@ -5272,8 +5158,7 @@
     "reception": "良好",
     "confidence": "A",
     "tagline": "从道路到税收的城市建造沙盒。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g116",
@@ -5315,8 +5200,7 @@
     "reception": "优秀",
     "confidence": "A",
     "tagline": "捏人、建房与操控人生的生活模拟。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g117",
@@ -5358,8 +5242,7 @@
     "reception": "优秀",
     "confidence": "A",
     "tagline": "动物园布局、动物福利与游客经营。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g118",
@@ -5402,8 +5285,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "荒诞病症与医院经营的轻松模拟。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g119",
@@ -5447,8 +5329,7 @@
     "tagline": "在极寒中做残酷取舍的社会生存。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g120",
@@ -5495,8 +5376,7 @@
     "tagline": "再一回合就天亮的 4X 文明建设。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g121",
@@ -5526,8 +5406,8 @@
       8,
       8,
       2,
-      8,
-      8,
+      6,
+      6,
       9,
       6,
       8,
@@ -5542,8 +5422,7 @@
     "tagline": "2025 新作，时代更替与领袖混搭。",
     "warn": [
       "addiction"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g122",
@@ -5588,8 +5467,7 @@
     "tagline": "从一颗星球到银河帝国的太空 4X。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g123",
@@ -5632,8 +5510,7 @@
     "tagline": "二战战线的兵棋推演与工业管理。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g124",
@@ -5676,8 +5553,7 @@
     "tagline": "五百年历史沙盒与外交博弈。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g125",
@@ -5720,8 +5596,7 @@
     "tagline": "三国题材的回合战略与实时战场。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g126",
@@ -5748,8 +5623,8 @@
       8,
       7,
       2,
-      8,
-      8,
+      6,
+      6,
       8,
       7,
       8,
@@ -5764,8 +5639,7 @@
     "tagline": "奇幻种族、魔法与宏大战场。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g127",
@@ -5810,8 +5684,7 @@
     "tagline": "经典即时战略的现代重制。",
     "warn": [
       "competitive"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g128",
@@ -5840,7 +5713,7 @@
       6,
       4,
       6,
-      7,
+      6,
       9,
       5,
       8,
@@ -5855,8 +5728,7 @@
     "tagline": "极高操作上限的即时战略与天梯。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g129",
@@ -5887,7 +5759,7 @@
       6,
       1,
       2,
-      7,
+      6,
       9,
       4,
       6,
@@ -5900,8 +5772,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "植物防守僵尸的塔防入门经典。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g130",
@@ -5931,7 +5802,7 @@
       8,
       2,
       6,
-      8,
+      6,
       8,
       8,
       8,
@@ -5944,8 +5815,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "白天潜水捕鱼、晚上经营寿司店。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g131",
@@ -5991,8 +5861,7 @@
     "tagline": "卡组构筑与路线取舍的爬塔经典。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g132",
@@ -6038,8 +5907,7 @@
     "tagline": "扑克牌型与作弊式加成的成瘾循环。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g133",
@@ -6086,8 +5954,7 @@
     "warn": [
       "gore",
       "horror"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g134",
@@ -6130,8 +5997,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "每次死亡都推进叙事的动作肉鸽。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g135",
@@ -6160,8 +6026,8 @@
       9,
       7,
       1,
-      7,
-      8,
+      6,
+      6,
       7,
       8,
       9,
@@ -6174,8 +6040,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "2025 正式版，更丰富的 build 与叙事。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g136",
@@ -6221,8 +6086,7 @@
     "tagline": "高速战斗与永久解锁的横版肉鸽。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g137",
@@ -6269,8 +6133,7 @@
     "tagline": "自动攻击与满屏特效的减压割草。",
     "warn": [
       "addiction"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g138",
@@ -6303,7 +6166,7 @@
       1,
       2,
       7,
-      8,
+      7,
       7,
       7,
       1
@@ -6315,8 +6178,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "短局 build 与土豆角色的轻量肉鸽。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g139",
@@ -6348,7 +6210,7 @@
       7,
       3,
       3,
-      7,
+      6,
       6,
       9,
       8,
@@ -6363,8 +6225,7 @@
     "tagline": "难度随时间上涨的合作刷宝肉鸽。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g140",
@@ -6407,8 +6268,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "手绘虫之国的探索、战斗与苦痛。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g141",
@@ -6453,8 +6313,7 @@
     "tagline": "2025 续作，更快的节奏与更密的探索。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g142",
@@ -6482,8 +6341,8 @@
       8,
       8,
       1,
-      7,
-      7,
+      6,
+      6,
       7,
       8,
       9,
@@ -6496,8 +6355,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "流畅移动与唯美森林的类银河城。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g143",
@@ -6539,8 +6397,7 @@
     "tagline": "紧张追逐与精密地图设计的银河城。",
     "warn": [
       "horror"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g144",
@@ -6581,8 +6438,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "帽子附身与箱庭探索的纯粹快乐。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g145",
@@ -6610,7 +6466,7 @@
       8,
       3,
       5,
-      8,
+      6,
       8,
       9,
       8,
@@ -6623,8 +6479,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "每关都有新花样的 2D 马里奥。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g146",
@@ -6667,8 +6522,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "高难度平台跳跃与焦虑自愈的故事。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g147",
@@ -6697,7 +6551,7 @@
       6,
       5,
       1,
-      6,
+      4,
       5,
       5,
       8,
@@ -6714,8 +6568,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g148",
@@ -6759,8 +6612,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "传送门解谜与黑色幽默的经典。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g149",
@@ -6801,8 +6653,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "视错觉与极简美学的解谜小品。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g150",
@@ -6831,7 +6682,7 @@
       6,
       8,
       1,
-      6,
+      4,
       6,
       10,
       7,
@@ -6845,8 +6696,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "一座岛、一套规则与大量顿悟。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g151",
@@ -6891,8 +6741,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "俄罗斯方块与音乐、粒子效果融合的沉浸体验。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g152",
@@ -6934,8 +6783,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "无声的沙漠朝圣与陌生人的短暂同行。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g153",
@@ -6982,8 +6830,7 @@
     "tagline": "飞行、牵手与陌生人社交的治愈世界。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g154",
@@ -7009,11 +6856,11 @@
       "悬疑"
     ],
     "g": [
-      7,
+      6,
       6,
       1,
       8,
-      7,
+      6,
       7,
       8,
       9,
@@ -7028,8 +6875,7 @@
     "tagline": "把卡牌、密室与元叙事揉在一起的怪作。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g155",
@@ -7053,7 +6899,7 @@
       "极简"
     ],
     "g": [
-      8,
+      6,
       8,
       1,
       4,
@@ -7070,8 +6916,7 @@
     "reception": "神作",
     "confidence": "B",
     "tagline": "改写规则本身来通关的推箱子解谜。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g156",
@@ -7115,8 +6960,7 @@
     "warn": [
       "heavy",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g157",
@@ -7146,7 +6990,7 @@
       4,
       5,
       1,
-      9,
+      6,
       6,
       6,
       5,
@@ -7162,8 +7006,7 @@
     "tagline": "时间倒流与青春友谊的叙事冒险。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g158",
@@ -7210,8 +7053,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g159",
@@ -7256,8 +7098,7 @@
     "tagline": "一个家族每间房都是一段死亡故事。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g160",
@@ -7301,8 +7142,7 @@
     "tagline": "为临终者改写记忆的像素叙事。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g161",
@@ -7345,8 +7185,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "不杀一人也能通关的 RPG，选择有重量。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g162",
@@ -7387,8 +7226,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "十三名少年与机甲科幻的碎片叙事。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g163",
@@ -7434,8 +7272,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g164",
@@ -7480,8 +7317,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g165",
@@ -7507,7 +7343,7 @@
       "黑暗"
     ],
     "g": [
-      7,
+      6,
       6,
       1,
       7,
@@ -7527,8 +7363,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g166",
@@ -7573,8 +7408,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g167",
@@ -7599,7 +7433,7 @@
       "科幻"
     ],
     "g": [
-      7,
+      6,
       5,
       1,
       7,
@@ -7619,8 +7453,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g168",
@@ -7665,8 +7498,7 @@
       "horror",
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g169",
@@ -7712,8 +7544,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g170",
@@ -7740,7 +7571,7 @@
       4,
       4,
       1,
-      7,
+      4,
       5,
       5,
       7,
@@ -7756,8 +7587,7 @@
     "tagline": "中式民俗恐怖与纸人解谜。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g171",
@@ -7800,8 +7630,7 @@
     "tagline": "抗战谍战题材的真人互动影像。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g172",
@@ -7845,8 +7674,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g173",
@@ -7890,8 +7718,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g174",
@@ -7937,8 +7764,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g175",
@@ -7983,8 +7809,7 @@
     "tagline": "以精神分裂为主题的无 HUD 沉浸叙事。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g176",
@@ -8033,8 +7858,7 @@
       "competitive",
       "social",
       "gacha"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g177",
@@ -8064,7 +7888,7 @@
     "g": [
       8,
       5,
-      8,
+      7,
       3,
       8,
       8,
@@ -8083,8 +7907,7 @@
       "competitive",
       "social",
       "gacha"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g178",
@@ -8126,8 +7949,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "开放世界赛车与节日氛围。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g179",
@@ -8171,8 +7993,7 @@
     "tagline": "拟真驾驶与汽车文化的长线收集。",
     "warn": [
       "competitive"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g180",
@@ -8219,8 +8040,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g181",
@@ -8267,8 +8087,7 @@
     "warn": [
       "competitive",
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g182",
@@ -8313,8 +8132,7 @@
     "tagline": "任天堂全明星大乱斗，派对与竞技兼具。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g183",
@@ -8359,8 +8177,7 @@
     "tagline": "卡丁车、道具与本地多人。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g184",
@@ -8405,8 +8222,7 @@
     "tagline": "2025 新作，开放世界赛道与多人竞速。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g185",
@@ -8451,8 +8267,7 @@
     "tagline": "挥剑切方块与音乐节奏的 VR 运动。",
     "warn": [
       "motion"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g186",
@@ -8492,8 +8307,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "把健身做成 RPG 关卡的体感运动。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g187",
@@ -8523,9 +8337,9 @@
     "g": [
       5,
       5,
-      9,
-      2,
       7,
+      2,
+      6,
       6,
       8,
       7,
@@ -8540,8 +8354,7 @@
     "tagline": "综艺闯关与百人淘汰的派对游戏。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g188",
@@ -8568,9 +8381,9 @@
     "g": [
       4,
       5,
-      10,
-      3,
       7,
+      3,
+      6,
       5,
       7,
       7,
@@ -8585,8 +8398,7 @@
     "tagline": "鹅鸭杀：社交推理与语音整活。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g189",
@@ -8633,8 +8445,7 @@
     "tagline": "船员与内鬼的社交推理经典。",
     "warn": [
       "social"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g190",
@@ -8663,7 +8474,7 @@
       6,
       10,
       2,
-      8,
+      6,
       6,
       8,
       7,
@@ -8680,7 +8491,6 @@
       "social",
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]
@@ -8730,7 +8540,6 @@
     "warn": [
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "gacha",
       "iap"
@@ -8780,7 +8589,6 @@
     "warn": [
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "gacha",
       "iap"
@@ -8830,7 +8638,6 @@
     "warn": [
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "gacha",
       "iap"
@@ -8880,7 +8687,6 @@
       "social",
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -8929,7 +8735,6 @@
       "social",
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -8979,7 +8784,6 @@
       "social",
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -9025,7 +8829,6 @@
     "warn": [
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "gacha",
       "iap"
@@ -9076,7 +8879,6 @@
       "social",
       "gacha"
     ],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -9120,7 +8922,6 @@
     "confidence": "A",
     "tagline": "三消关卡与碎片时间解压。",
     "warn": [],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -9168,7 +8969,6 @@
     "warn": [
       "social"
     ],
-    "core": true,
     "monetization": [
       "iap"
     ]
@@ -9214,8 +9014,7 @@
     "tagline": "电影化寻宝与攀爬，叙事驱动的一本道。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g202",
@@ -9259,8 +9058,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g203",
@@ -9303,8 +9101,7 @@
     "tagline": "更广阔的配送与连接，节奏依旧慢热。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g204",
@@ -9345,8 +9142,7 @@
     "reception": "神作",
     "confidence": "A",
     "tagline": "纽约摆荡与蜘蛛侠式的成长故事。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g205",
@@ -9393,8 +9189,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g206",
@@ -9439,8 +9234,7 @@
     "warn": [
       "gore",
       "grind"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g207",
@@ -9484,8 +9278,7 @@
     "tagline": "匹诺曹改编的魂系，武器组合丰富。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g208",
@@ -9530,8 +9323,7 @@
     "tagline": "高速机甲组装与任务式战斗。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g209",
@@ -9572,8 +9364,7 @@
     "reception": "良好",
     "confidence": "B",
     "tagline": "星系探索与飞船/基地建造，节奏偏慢。",
-    "warn": [],
-    "core": true
+    "warn": []
   },
   {
     "id": "g210",
@@ -9618,8 +9409,7 @@
     "tagline": "黑曜石式选择与讽刺的太空 RPG。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g211",
@@ -9664,8 +9454,7 @@
     "tagline": "小镇连环案与青春群像的 JRPG。",
     "warn": [
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g212",
@@ -9709,8 +9498,7 @@
     "tagline": "双主角黑道故事与泡沫经济年代。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g213",
@@ -9755,8 +9543,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g214",
@@ -9800,8 +9587,7 @@
     "tagline": "现代画面与爽快连招的 JRPG。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g215",
@@ -9845,8 +9631,7 @@
     "tagline": "队伍、选择和大地图构成的 BioWare RPG。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g216",
@@ -9891,8 +9676,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g217",
@@ -9937,8 +9721,7 @@
     "tagline": "教科书级关卡与高速机甲/铁驭射击。",
     "warn": [
       "competitive"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g218",
@@ -9982,8 +9765,7 @@
     "tagline": "士官长三部曲收官与经典多人。",
     "warn": [
       "competitive"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g219",
@@ -10029,8 +9811,7 @@
     "warn": [
       "competitive",
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g220",
@@ -10075,8 +9856,7 @@
     "tagline": "永久死亡与战术层决策的回合制策略。",
     "warn": [
       "gore"
-    ],
-    "core": true
+    ]
   },
   {
     "id": "g221",
@@ -10122,8 +9902,7 @@
       "horror",
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g222",
@@ -10152,8 +9931,8 @@
       9,
       7,
       9,
-      7,
-      8,
+      6,
+      6,
       6,
       9,
       9,
@@ -10170,8 +9949,7 @@
       "social",
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g223",
@@ -10199,8 +9977,8 @@
       9,
       6,
       1,
-      8,
-      7,
+      6,
+      6,
       6,
       8,
       9,
@@ -10216,8 +9994,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g224",
@@ -10260,8 +10037,7 @@
     "tagline": "第一人称奇幻 RPG，选择与区域探索为主。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g225",
@@ -10289,7 +10065,7 @@
       8,
       9,
       2,
-      7,
+      6,
       7,
       5,
       9,
@@ -10306,8 +10082,7 @@
     "warn": [
       "gore",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g226",
@@ -10335,7 +10110,7 @@
       8,
       3,
       5,
-      7,
+      6,
       8,
       9,
       8,
@@ -10348,8 +10123,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "破坏与挖掘驱动的 3D 平台动作。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g227",
@@ -10391,8 +10165,7 @@
     "reception": "良好",
     "confidence": "B",
     "tagline": "密阿雷市内的宝可梦动作 RPG 与夜间对战。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g228",
@@ -10433,8 +10206,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "第一人称银河城，扫描与能力解锁。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g229",
@@ -10477,8 +10249,7 @@
     "tagline": "超英调度员的职场叙事与选择。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g230",
@@ -10521,8 +10292,7 @@
     "tagline": "四人攀登合作，失败与互相拖累是乐趣。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g231",
@@ -10566,8 +10336,7 @@
     "warn": [
       "horror",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g232",
@@ -10614,8 +10383,7 @@
     "warn": [
       "social",
       "grind"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g233",
@@ -10646,7 +10414,7 @@
       6,
       7,
       5,
-      8,
+      6,
       6,
       8,
       8,
@@ -10662,8 +10430,7 @@
     "warn": [
       "gore",
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g234",
@@ -10691,7 +10458,7 @@
       7,
       7,
       2,
-      8,
+      6,
       5,
       8,
       7,
@@ -10708,8 +10475,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g235",
@@ -10735,7 +10501,7 @@
       "黑暗"
     ],
     "g": [
-      7,
+      6,
       5,
       1,
       8,
@@ -10756,8 +10522,7 @@
       "horror",
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g236",
@@ -10802,8 +10567,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g237",
@@ -10832,7 +10596,7 @@
       7,
       7,
       2,
-      8,
+      6,
       6,
       7,
       7,
@@ -10848,8 +10612,7 @@
     "tagline": "2026 新作，邦德起源与潜行/动作。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g238",
@@ -10874,7 +10637,7 @@
       "沉重"
     ],
     "g": [
-      7,
+      6,
       5,
       1,
       9,
@@ -10894,8 +10657,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g239",
@@ -10918,7 +10680,7 @@
       "黑暗"
     ],
     "g": [
-      9,
+      6,
       6,
       1,
       7,
@@ -10938,8 +10700,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g240",
@@ -10968,7 +10729,7 @@
       7,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -10984,8 +10745,7 @@
     "tagline": "2026 新作，开放世界动作与大规模战斗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g241",
@@ -11021,12 +10781,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "系列原点，寻宝与枪战。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g242",
@@ -11047,14 +10806,14 @@
       "冒险"
     ],
     "g": [
-      7,
+      8,
       6,
-      2,
-      7,
-      6,
+      1,
+      9,
+      5,
       7,
       8,
-      8,
+      9,
       1
     ],
     "load": 5,
@@ -11066,8 +10825,7 @@
     "tagline": "电影化关卡设计的标杆。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g243",
@@ -11103,12 +10861,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "沙漠与古城的电影化冒险。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g244",
@@ -11144,12 +10901,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "双女主寻宝，节奏紧凑。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g245",
@@ -11185,13 +10941,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "希腊篇的高强度复仇。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g246",
@@ -11216,7 +10971,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11228,10 +10983,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更短更集中的蜘蛛侠故事。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g247",
@@ -11256,7 +11010,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11268,12 +11022,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "机械兽狩猎与后启示录。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g248",
@@ -11298,7 +11051,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11310,13 +11063,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "摩托与尸潮的生存旅程。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g249",
@@ -11353,13 +11105,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "超自然局与可破坏场景。",
     "warn": [
       "horror",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g250",
@@ -11396,12 +11147,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "作家与黑暗的叙事冒险。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g251",
@@ -11438,10 +11188,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "时间断裂与真人叙事。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g252",
@@ -11465,25 +11214,24 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "枪战与子弹时间的黑色故事。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g253",
@@ -11509,7 +11257,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11521,12 +11269,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "自由城的移民与犯罪故事。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g254",
@@ -11548,11 +11295,11 @@
       "街头"
     ],
     "g": [
+      7,
+      9,
+      3,
       8,
       9,
-      2,
-      7,
-      8,
       6,
       9,
       8,
@@ -11563,12 +11310,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "三城与帮派的老派沙盒。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g255",
@@ -11593,7 +11339,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11605,12 +11351,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "80 年代迈阿密风格。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g256",
@@ -11632,14 +11377,14 @@
       "史诗"
     ],
     "g": [
-      8,
-      9,
-      2,
       7,
       8,
-      6,
+      2,
       9,
+      7,
+      6,
       8,
+      9,
       1
     ],
     "load": 5,
@@ -11652,8 +11397,7 @@
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g257",
@@ -11690,12 +11434,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "面部捕捉与案件审讯。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g258",
@@ -11732,13 +11475,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "禁酒令时期的黑帮故事。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g259",
@@ -11775,12 +11517,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "战后黑帮与城市生活。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g260",
@@ -11805,7 +11546,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11817,12 +11558,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "香港背景的功夫犯罪。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g261",
@@ -11848,7 +11588,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11860,12 +11600,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "城市黑客与复仇。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g262",
@@ -11891,7 +11630,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11903,10 +11642,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更轻快的黑客沙盒。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g263",
@@ -11932,7 +11670,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11944,12 +11682,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "招募任何人组成抵抗组织。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g264",
@@ -11974,7 +11711,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -11986,12 +11723,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "古埃及与刺客兄弟会起源。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g265",
@@ -12016,7 +11752,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12028,12 +11764,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "维京定居与英格兰征服。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g266",
@@ -12058,7 +11793,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12070,12 +11805,11 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "回归潜行的巴格达。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g267",
@@ -12100,7 +11834,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12112,12 +11846,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "海岛与疯狂反派的开放射击。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g268",
@@ -12142,7 +11875,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12154,12 +11887,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "喜马拉雅地区的据点争夺。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g269",
@@ -12185,7 +11917,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12197,12 +11929,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "美国乡村邪教与抵抗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g270",
@@ -12228,7 +11959,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12240,12 +11971,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "热带岛国的游击队。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g271",
@@ -12270,7 +12000,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12282,12 +12012,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "石器时代的生存与部落。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g272",
@@ -12312,7 +12041,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12324,12 +12053,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "抓钩与爆炸的沙盒。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g273",
@@ -12354,7 +12082,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -12366,12 +12094,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "极端天气与更大破坏。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g274",
@@ -12408,12 +12135,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "孤岛求生与劳拉起源。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g275",
@@ -12450,12 +12176,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "西伯利亚与失落之城。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g276",
@@ -12492,12 +12217,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "玛雅末日与潜行。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g277",
@@ -12523,7 +12247,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -12534,12 +12258,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "箱庭关卡与自由暗杀。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g278",
@@ -12564,7 +12287,7 @@
       7,
       6,
       2,
-      7,
+      6,
       6,
       7,
       8,
@@ -12576,12 +12299,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "双主角与自由路线。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g279",
@@ -12606,7 +12328,7 @@
       7,
       6,
       2,
-      7,
+      6,
       6,
       7,
       8,
@@ -12618,12 +12340,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更短的独立潜行篇。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g280",
@@ -12648,7 +12369,7 @@
       7,
       6,
       2,
-      7,
+      6,
       6,
       7,
       8,
@@ -12660,13 +12381,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "太空站与多重解法的沉浸模拟。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g281",
@@ -12691,7 +12411,7 @@
       8,
       8,
       2,
-      9,
+      6,
       8,
       7,
       8,
@@ -12703,12 +12423,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赛博朋克阴谋与选择。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g282",
@@ -12733,7 +12452,7 @@
       8,
       8,
       2,
-      9,
+      6,
       8,
       7,
       8,
@@ -12745,12 +12464,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "布拉格与机械 augmentation。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g283",
@@ -12774,13 +12492,13 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
@@ -12792,8 +12510,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g284",
@@ -12817,26 +12534,25 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "大老爹与海底城。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g285",
@@ -12860,25 +12576,24 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "空中城市与多重世界。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g286",
@@ -12902,26 +12617,25 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "莫斯科地铁的末日生存。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g287",
@@ -12945,26 +12659,25 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "地铁派系与变异体。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g288",
@@ -12988,26 +12701,25 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "半开放世界的末日旅程。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g289",
@@ -13031,25 +12743,24 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "架空 60 年代的抗德故事。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g290",
@@ -13073,25 +12784,24 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更夸张的架空历史反抗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g291",
@@ -13115,25 +12825,24 @@
     "g": [
       8,
       6,
-      7,
+      4,
       5,
       6,
       7,
       8,
       8,
-      7
+      3
     ],
     "load": 5,
     "difficulty": 3,
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "高速恶魔杀戮重启。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g292",
@@ -13171,12 +12880,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "掩体射击与小队战役。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g293",
@@ -13214,12 +12922,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "光环前传与小队牺牲。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g294",
@@ -13257,12 +12964,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "士官长新三部曲开端。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g295",
@@ -13300,12 +13006,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "现代战争重启与夜战。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g296",
@@ -13343,12 +13048,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "重启版续作与特种作战。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g297",
@@ -13386,12 +13090,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赛博朋克与僵尸模式。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g298",
@@ -13429,12 +13132,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "大战场与寒霜引擎。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g299",
@@ -13472,12 +13174,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "现代大战场与破坏。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g300",
@@ -13515,12 +13216,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "大规模战场与专家系统。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g301",
@@ -13558,12 +13258,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "铁驭与泰坦的快速射击。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g302",
@@ -13601,12 +13300,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "二战狙击与 X 光击杀。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g303",
@@ -13631,7 +13329,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -13644,12 +13342,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "四人劫案与技能树。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g304",
@@ -13674,7 +13371,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -13687,12 +13384,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "现代劫案与合作。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g305",
@@ -13718,7 +13414,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -13730,12 +13426,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "玻利维亚毒枭与小队。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g306",
@@ -13761,7 +13456,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -13773,12 +13468,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "岛屿与生存战术。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g307",
@@ -13816,12 +13510,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "纽约疫区与刷装。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g308",
@@ -13859,12 +13552,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "华盛顿与终局刷装。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g309",
@@ -13889,7 +13581,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -13901,12 +13593,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "废土车战与据点。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g310",
@@ -13932,7 +13623,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -13944,13 +13635,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "跑酷与昼夜丧尸。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g311",
@@ -13976,7 +13666,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -13988,13 +13678,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "跑酷与城市选择。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g312",
@@ -14020,7 +13709,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -14032,13 +13721,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "洛杉矶丧尸与近战。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g313",
@@ -14064,7 +13752,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -14076,12 +13764,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "夸张的街头犯罪。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g314",
@@ -14107,7 +13794,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -14119,12 +13806,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "超能力与外星入侵。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g315",
@@ -14150,7 +13836,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -14162,12 +13848,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "跑酷与夸张武器。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g316",
@@ -14191,7 +13876,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -14203,12 +13888,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "西雅图超能力者。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g317",
@@ -14244,10 +13928,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "重力操控与空中城市。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g318",
@@ -14274,8 +13957,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -14285,13 +13968,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "外星循环与弹幕射击。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g319",
@@ -14328,10 +14010,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "次世代画面与维度跳跃。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g320",
@@ -14356,7 +14037,7 @@
       7,
       6,
       2,
-      7,
+      6,
       6,
       7,
       8,
@@ -14368,12 +14049,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "年龄增长的功夫复仇。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g321",
@@ -14410,10 +14090,9 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "猫与机器人城市。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g322",
@@ -14450,13 +14129,12 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "鼠疫与姐弟逃亡。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g323",
@@ -14493,12 +14171,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "绝地学徒与银河冒险。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g324",
@@ -14535,12 +14212,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更开放的绝地续作。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g325",
@@ -14577,12 +14253,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "小队拌嘴与太空冒险。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g326",
@@ -14619,12 +14294,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "政治阴谋与成人奇幻。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g327",
@@ -14665,8 +14339,7 @@
     "tagline": "经典小队 CRPG。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g328",
@@ -14703,12 +14376,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "一座城的十年故事。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g329",
@@ -14745,12 +14417,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "银河系与指挥官谢泼德。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g330",
@@ -14773,13 +14444,13 @@
     ],
     "g": [
       8,
-      8,
-      2,
-      9,
+      7,
+      3,
+      10,
       8,
       7,
-      8,
-      8,
+      7,
+      9,
       1
     ],
     "load": 6,
@@ -14791,8 +14462,7 @@
     "tagline": "小队招募与自杀任务。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g331",
@@ -14830,12 +14500,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "银河战争与结局争议。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g332",
@@ -14873,12 +14542,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "新星系殖民与探索。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g333",
@@ -14919,8 +14587,7 @@
     "tagline": "华盛顿废土与选择。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g334",
@@ -14943,12 +14610,12 @@
     ],
     "g": [
       8,
-      8,
-      2,
       9,
-      8,
+      2,
+      10,
+      9,
       7,
-      8,
+      7,
       8,
       1
     ],
@@ -14961,8 +14628,7 @@
     "tagline": "莫哈维废土与派系。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g335",
@@ -15000,12 +14666,11 @@
     "session": "长",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "多人废土与基地。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g336",
@@ -15046,8 +14711,7 @@
     "tagline": "赛洛迪尔与湮灭之门。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g337",
@@ -15083,12 +14747,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "晨风省的异质奇幻。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g338",
@@ -15124,12 +14787,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典 CRPG 的开端。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g339",
@@ -15165,12 +14827,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "高等级 CRPG 经典。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g340",
@@ -15208,12 +14869,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "元素互动与双主角。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g341",
@@ -15250,12 +14910,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "灵魂与殖民地。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g342",
@@ -15292,12 +14951,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "航海与派系。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g343",
@@ -15333,12 +14991,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "反派获胜后的世界。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g344",
@@ -15374,13 +15031,12 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "哲学叙事与不死人。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g345",
@@ -15417,12 +15073,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "沙漠游骑兵。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g346",
@@ -15460,12 +15115,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "科罗拉多废土。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g347",
@@ -15501,12 +15155,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赛博朋克与魔法。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g348",
@@ -15542,12 +15195,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "柏林与龙。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g349",
@@ -15583,12 +15235,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "香港与三合会。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g350",
@@ -15624,12 +15275,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "基于 5E 的战术小队。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g351",
@@ -15665,12 +15315,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "王国管理与高难度。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g352",
@@ -15707,12 +15356,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "殖民与外交。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g353",
@@ -15749,13 +15397,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "伦敦吸血鬼与选择。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g354",
@@ -15791,12 +15438,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典欧洲 RPG。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g355",
@@ -15832,12 +15478,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "火山岛与派系。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g356",
@@ -15874,12 +15519,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "科幻与奇幻混合。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g357",
@@ -15916,12 +15560,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "随从与大型怪物。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g358",
@@ -15958,12 +15601,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "群像与帝国。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g359",
@@ -16000,12 +15642,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典米德加与萨菲罗斯。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g360",
@@ -16042,12 +15683,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "校园与魔女。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g361",
@@ -16084,12 +15724,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "回归奇幻的 FF。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g362",
@@ -16126,12 +15765,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "斯皮拉与父子的旅程。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g363",
@@ -16168,12 +15806,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "伊瓦利斯与政治。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g364",
@@ -16210,12 +15847,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "米德加扩充与动作战斗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g365",
@@ -16252,12 +15888,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "东京受胎与恶魔。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g366",
@@ -16293,12 +15928,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "达识与恶魔选择。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g367",
@@ -16334,12 +15968,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "纹章士与战棋。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g368",
@@ -16376,12 +16009,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "八位旅人的群像。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g369",
@@ -16418,12 +16050,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "职业与 BP 系统。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g370",
@@ -16460,12 +16091,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "信念天秤与战棋。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g371",
@@ -16503,12 +16133,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "七个时代与最终章。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g372",
@@ -16546,12 +16175,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "像素风与双人冒险。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g373",
@@ -16589,12 +16217,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "机甲与奇幻。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g374",
@@ -16632,12 +16259,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "像素动作与解谜。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g375",
@@ -16675,10 +16301,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "Undertale 的精神续作。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g376",
@@ -16716,13 +16341,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "梦境与心理创伤。",
     "warn": [
       "horror",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g377",
@@ -16760,12 +16384,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "时间旅行与群像。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g378",
@@ -16802,12 +16425,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "108 星与根据地。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g379",
@@ -16844,12 +16466,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "战争与友情。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g380",
@@ -16886,12 +16507,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "利贝尔与游击士。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g381",
@@ -16928,12 +16548,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "军校与帝国。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g382",
@@ -16970,12 +16589,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "复仇与海盗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g383",
@@ -17012,12 +16630,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典传说系列。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g384",
@@ -17054,12 +16671,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "荒岛与古代文明。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g385",
@@ -17096,12 +16712,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "监狱都市与怪人。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g386",
@@ -17124,11 +16739,11 @@
     ],
     "g": [
       9,
-      7,
+      8,
       1,
       6,
       7,
-      9,
+      10,
       6,
       8,
       1
@@ -17140,8 +16755,7 @@
     "reception": "优秀",
     "confidence": "B",
     "tagline": "经典 4X 与文明建设。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g387",
@@ -17167,7 +16781,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17178,12 +16792,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "罗马与实时战场。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g388",
@@ -17209,7 +16822,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17220,12 +16833,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "青铜时代崩溃。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g389",
@@ -17251,7 +16863,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17262,12 +16874,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典 RTS 与战役。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g390",
@@ -17293,7 +16904,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17304,12 +16915,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "英雄与 RTS。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g391",
@@ -17335,8 +16945,8 @@
       7,
       1,
       6,
-      7,
-      9,
+      8,
+      10,
       6,
       8,
       1
@@ -17350,8 +16960,7 @@
     "tagline": "外星入侵与永久死亡。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g392",
@@ -17376,8 +16985,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -17387,10 +16996,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "多层塔防与卡组。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g393",
@@ -17415,8 +17023,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -17426,12 +17034,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "谈判与战斗双卡组。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g394",
@@ -17457,9 +17064,9 @@
       7,
       1,
       5,
-      7,
       8,
       9,
+      7,
       8,
       1
     ],
@@ -17468,13 +17075,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "压力与地牢。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g395",
@@ -17499,8 +17105,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -17510,13 +17116,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "马车与关系。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g396",
@@ -17541,7 +17146,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17552,12 +17157,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "佣兵团与永久死亡。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g397",
@@ -17584,7 +17188,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17595,12 +17199,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "像素战棋。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g398",
@@ -17627,7 +17230,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17638,12 +17241,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "王朝与阴谋。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g399",
@@ -17669,7 +17271,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17680,12 +17282,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经济与社会。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g400",
@@ -17710,7 +17311,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -17721,12 +17322,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "罗马共和国。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g401",
@@ -17763,10 +17363,9 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "第一人称工厂。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g402",
@@ -17803,10 +17402,9 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "城市建造经典。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g403",
@@ -17842,10 +17440,9 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "过山车与乐园。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g404",
@@ -17882,10 +17479,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "校园经营。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g405",
@@ -17922,12 +17518,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "监狱设计与暴动。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g406",
@@ -17964,10 +17559,9 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "工业革命与贸易。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g407",
@@ -18005,10 +17599,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "海岛独裁者。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g408",
@@ -18045,12 +17638,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "城市派系与寒冬。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g409",
@@ -18075,7 +17667,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -18087,12 +17679,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "平民战争生存。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g410",
@@ -18128,10 +17719,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "流放者聚落。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g411",
@@ -18167,12 +17757,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "中世纪城镇与战斗。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g412",
@@ -18208,10 +17797,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "有机城市建造。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g413",
@@ -18247,10 +17835,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "海狸与水利。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g414",
@@ -18275,8 +17862,8 @@
       8,
       1,
       5,
+      6,
       7,
-      9,
       5,
       7,
       1
@@ -18286,10 +17873,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "雨与城市循环。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g415",
@@ -18326,10 +17912,9 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "火星殖民。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g416",
@@ -18366,12 +17951,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "恐龙公园。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g417",
@@ -18397,7 +17981,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18408,12 +17992,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "黑暗时代。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g418",
@@ -18439,7 +18022,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18450,12 +18033,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "日本战国。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g419",
@@ -18481,7 +18063,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18492,12 +18074,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "拿破仑战争。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g420",
@@ -18523,7 +18104,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18534,12 +18115,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "帝国时代与海战。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g421",
@@ -18565,7 +18145,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18576,12 +18156,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "战术 RTS 与战役。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g422",
@@ -18607,7 +18186,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18618,12 +18197,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "太空舰队。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g423",
@@ -18648,7 +18226,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18659,12 +18237,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "奇幻 4X。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g424",
@@ -18689,7 +18266,7 @@
       7,
       1,
       6,
-      7,
+      6,
       9,
       6,
       8,
@@ -18700,12 +18277,11 @@
     "session": "长",
     "length": "超长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "太空 4X。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g425",
@@ -18743,10 +18319,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "唯美平台与逃亡。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g426",
@@ -18783,12 +18358,11 @@
     "session": "短",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "高难度平台。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g427",
@@ -18827,12 +18401,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "手绘 Boss 战。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g428",
@@ -18870,12 +18443,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "8 位风平台。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g429",
@@ -18901,8 +18473,8 @@
       9,
       6,
       1,
-      8,
-      7,
+      6,
+      6,
       7,
       9,
       9,
@@ -18913,13 +18485,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "宗教恐怖与像素。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g430",
@@ -18945,8 +18516,8 @@
       9,
       6,
       1,
-      8,
-      7,
+      6,
+      6,
       7,
       9,
       9,
@@ -18957,13 +18528,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "更流畅的续作。",
     "warn": [
       "gore",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g431",
@@ -18987,12 +18557,12 @@
     ],
     "g": [
       9,
-      6,
+      7,
       1,
       8,
+      8,
       7,
-      7,
-      9,
+      8,
       9,
       1
     ],
@@ -19001,12 +18571,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "道朋克与格挡。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g432",
@@ -19029,14 +18598,14 @@
       "诡异"
     ],
     "g": [
-      6,
       7,
+      8,
       1,
       5,
       5,
+      9,
+      9,
       8,
-      7,
-      7,
       1
     ],
     "load": 2,
@@ -19044,10 +18613,9 @@
     "session": "长",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "密井与多层秘密。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g433",
@@ -19070,14 +18638,14 @@
       "清新"
     ],
     "g": [
+      7,
+      8,
+      1,
       6,
       7,
-      1,
-      5,
-      5,
+      9,
       8,
-      7,
-      7,
+      8,
       1
     ],
     "load": 2,
@@ -19085,10 +18653,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "手册与语言解谜。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g434",
@@ -19114,7 +18681,7 @@
       6,
       7,
       1,
-      5,
+      4,
       5,
       8,
       7,
@@ -19126,12 +18693,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "船员死亡推理。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g435",
@@ -19157,7 +18723,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -19169,12 +18735,11 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "无声反乌托邦。",
     "warn": [
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g436",
@@ -19200,7 +18765,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -19212,13 +18777,12 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "黑白地狱。",
     "warn": [
       "horror",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g437",
@@ -19244,7 +18808,7 @@
       6,
       5,
       1,
-      8,
+      4,
       5,
       5,
       8,
@@ -19256,12 +18820,11 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "贪颚号与小孩。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g438",
@@ -19289,7 +18852,7 @@
       6,
       5,
       1,
-      8,
+      4,
       5,
       5,
       8,
@@ -19301,12 +18864,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "双人合作恐怖。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g439",
@@ -19345,13 +18907,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "北欧童话恐怖。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g440",
@@ -19377,7 +18938,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -19389,10 +18950,9 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "水彩与悲伤。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g441",
@@ -19417,7 +18977,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -19429,10 +18989,9 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "风与花瓣。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g442",
@@ -19469,10 +19028,9 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "深海与生态。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g443",
@@ -19498,7 +19056,7 @@
       8,
       9,
       2,
-      7,
+      6,
       8,
       6,
       9,
@@ -19510,10 +19068,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "沙丘与滑翔。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g444",
@@ -19539,7 +19096,7 @@
       4,
       6,
       1,
-      9,
+      6,
       5,
       5,
       5,
@@ -19551,10 +19108,9 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "小岛与登山。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g445",
@@ -19582,7 +19138,7 @@
       8,
       1,
       5,
-      7,
+      6,
       9,
       5,
       7,
@@ -19593,12 +19149,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "荒野生存与理智。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g446",
@@ -19623,8 +19178,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -19634,10 +19189,9 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "太空船与牌组。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g447",
@@ -19662,8 +19216,8 @@
       7,
       1,
       5,
+      6,
       7,
-      8,
       9,
       8,
       1
@@ -19673,10 +19227,9 @@
     "session": "短",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "符号与租金。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g448",
@@ -19712,13 +19265,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "列车与病毒起源。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g449",
@@ -19754,13 +19306,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "洋馆与经典恐怖。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g450",
@@ -19781,12 +19332,12 @@
       "恐怖"
     ],
     "g": [
-      6,
+      7,
       5,
       1,
-      8,
+      9,
       5,
-      5,
+      6,
       8,
       9,
       1
@@ -19796,13 +19347,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "警察局与暴君。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g451",
@@ -19838,13 +19388,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "追踪者与浣熊市。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g452",
@@ -19882,13 +19431,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "双人合作与非洲。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g453",
@@ -19926,13 +19474,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "多线合作。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g454",
@@ -19968,13 +19515,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "第一人称贝克家。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g455",
@@ -19996,12 +19542,12 @@
       "恐怖"
     ],
     "g": [
-      6,
+      7,
       5,
       1,
       8,
       5,
-      5,
+      6,
       8,
       9,
       1
@@ -20016,8 +19562,7 @@
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g456",
@@ -20054,13 +19599,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "泰坦站与更快的恐怖。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g457",
@@ -20097,13 +19641,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "异形 AI 与空间站。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g458",
@@ -20138,12 +19681,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "理智与古堡。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g459",
@@ -20179,13 +19721,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "海底与意识。",
     "warn": [
       "horror",
       "heavy"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g460",
@@ -20221,13 +19762,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "疯人院与摄像机。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g461",
@@ -20250,7 +19790,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -20263,12 +19803,11 @@
     "session": "短",
     "length": "短",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "四人拍摄恐怖视频。",
     "warn": [
       "horror"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g462",
@@ -20291,7 +19830,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -20304,13 +19843,12 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "四人潜行与硬核。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g463",
@@ -20332,9 +19870,9 @@
       "黑暗"
     ],
     "g": [
-      8,
       6,
-      8,
+      6,
+      7,
       4,
       6,
       8,
@@ -20347,14 +19885,13 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赏金猎人与声纹。",
     "warn": [
       "horror",
       "gore",
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g464",
@@ -20377,7 +19914,7 @@
     "g": [
       8,
       6,
-      8,
+      7,
       4,
       6,
       8,
@@ -20390,12 +19927,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "职业射击经典。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g465",
@@ -20418,7 +19954,7 @@
     "g": [
       8,
       6,
-      8,
+      7,
       4,
       6,
       8,
@@ -20431,12 +19967,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "大规模语音战术。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g466",
@@ -20460,7 +19995,7 @@
     "g": [
       8,
       6,
-      8,
+      7,
       4,
       6,
       8,
@@ -20473,12 +20008,11 @@
     "session": "长",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "特警破门与战术。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g467",
@@ -20515,12 +20049,11 @@
     "session": "长",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "军事沙盒与模组。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g468",
@@ -20544,7 +20077,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -20557,13 +20090,12 @@
     "session": "长",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "末日生存与玩家互动。",
     "warn": [
       "horror",
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g469",
@@ -20586,7 +20118,7 @@
     "g": [
       6,
       6,
-      9,
+      7,
       4,
       6,
       6,
@@ -20599,12 +20131,11 @@
     "session": "长",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "监狱岛生存。",
     "warn": [
       "gore"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g470",
@@ -20631,7 +20162,7 @@
       6,
       5,
       4,
-      7,
+      6,
       8,
       8,
       7,
@@ -20642,10 +20173,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "F1 官方赛季。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g471",
@@ -20670,23 +20200,22 @@
     "g": [
       7,
       6,
-      5,
+      4,
       4,
       7,
-      8,
-      8,
+      9,
       7,
-      5
+      7,
+      4
     ],
     "load": 5,
     "difficulty": 4,
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "F1 新赛季。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g472",
@@ -20711,9 +20240,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -20724,12 +20253,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "免费足球与在线。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g473",
@@ -20754,9 +20282,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -20767,12 +20295,11 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "篮球与生涯。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g474",
@@ -20798,9 +20325,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -20811,12 +20338,11 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "棒球与生涯。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g475",
@@ -20841,9 +20367,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -20854,12 +20380,11 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "冰球与赛季。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g476",
@@ -20886,7 +20411,7 @@
       6,
       5,
       4,
-      7,
+      6,
       8,
       8,
       7,
@@ -20897,10 +20422,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赛道与车辆调校。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g477",
@@ -20937,10 +20461,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "硬核驾驶模拟。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g478",
@@ -20976,12 +20499,11 @@
     "session": "长",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "在线赛车模拟。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g479",
@@ -21008,7 +20530,7 @@
       6,
       5,
       4,
-      7,
+      6,
       8,
       8,
       7,
@@ -21019,10 +20541,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "拉力与路面。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g480",
@@ -21049,7 +20570,7 @@
       6,
       5,
       4,
-      7,
+      6,
       8,
       8,
       7,
@@ -21060,10 +20581,9 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "WRC 官方拉力。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g481",
@@ -21091,7 +20611,7 @@
       6,
       5,
       4,
-      7,
+      6,
       7,
       8,
       8,
@@ -21102,13 +20622,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "重启与客串。",
     "warn": [
       "gore",
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g482",
@@ -21136,7 +20655,7 @@
       6,
       5,
       4,
-      7,
+      6,
       7,
       8,
       8,
@@ -21147,13 +20666,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "血腥格斗与故事。",
     "warn": [
       "gore",
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g483",
@@ -21180,7 +20698,7 @@
       6,
       5,
       4,
-      7,
+      6,
       7,
       8,
       8,
@@ -21191,12 +20709,11 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "动漫格斗与网络。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g484",
@@ -21223,7 +20740,7 @@
       6,
       5,
       4,
-      7,
+      6,
       7,
       8,
       8,
@@ -21234,13 +20751,12 @@
     "session": "中",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "综合格斗。",
     "warn": [
       "gore",
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g485",
@@ -21265,9 +20781,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -21278,12 +20794,11 @@
     "session": "中",
     "length": "长",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "摔角与生涯。",
     "warn": [
       "competitive"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g486",
@@ -21310,9 +20825,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -21323,10 +20838,9 @@
     "session": "短",
     "length": "中",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "经典滑板重制。",
-    "warn": [],
-    "core": false
+    "warn": []
   },
   {
     "id": "g487",
@@ -21351,9 +20865,9 @@
     "g": [
       7,
       6,
-      8,
-      4,
       7,
+      4,
+      6,
       8,
       7,
       7,
@@ -21364,12 +20878,11 @@
     "session": "中",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "开放世界滑板。",
     "warn": [
       "social"
-    ],
-    "core": false
+    ]
   },
   {
     "id": "g488",
@@ -21392,25 +20905,24 @@
     "g": [
       7,
       8,
+      3,
+      9,
+      9,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      4
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "型月世界与从者。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21437,25 +20949,24 @@
     "g": [
       7,
       8,
+      4,
+      6,
+      6,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "舰船与收集。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21482,25 +20993,24 @@
     "g": [
       7,
       8,
-      5,
+      4,
       7,
       8,
       5,
       7,
       7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "学院与剧情。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21527,25 +21037,24 @@
     "g": [
       7,
       8,
+      4,
+      6,
+      6,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "掩体射击与角色。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21571,26 +21080,25 @@
     ],
     "g": [
       7,
-      8,
+      6,
       5,
       7,
+      9,
+      7,
+      7,
       8,
-      5,
-      7,
-      7,
-      6
+      5
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "赛马娘养成。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21631,12 +21139,11 @@
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "式神与和风。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21663,25 +21170,24 @@
     "g": [
       7,
       8,
+      4,
+      6,
+      6,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "3D 恋爱互动。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21708,25 +21214,24 @@
     "g": [
       7,
       8,
-      5,
+      4,
       7,
       8,
       5,
       7,
       7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "神秘学与时代。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21753,25 +21258,24 @@
     "g": [
       7,
       8,
+      4,
+      6,
+      6,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "高速动作与末世。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21798,25 +21302,24 @@
     "g": [
       7,
       8,
+      4,
+      6,
+      6,
       5,
       7,
-      8,
-      5,
       7,
-      7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "女武神与动作。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21843,25 +21346,24 @@
     "g": [
       7,
       8,
-      5,
+      4,
       7,
       8,
       5,
       7,
       7,
-      6
+      3
     ],
     "load": 5,
     "difficulty": 2,
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "放置与开放世界。",
     "warn": [
       "gacha"
     ],
-    "core": false,
     "monetization": [
       "gacha",
       "iap"
@@ -21890,7 +21392,7 @@
       8,
       5,
       5,
-      7,
+      6,
       5,
       7,
       6,
@@ -21901,12 +21403,11 @@
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "冰雪生存与联盟。",
     "warn": [
       "iap"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]
@@ -21934,7 +21435,7 @@
       8,
       5,
       5,
-      7,
+      6,
       5,
       7,
       6,
@@ -21945,12 +21446,11 @@
     "session": "短",
     "length": "无限",
     "reception": "良好",
-    "confidence": "C",
+    "confidence": "B",
     "tagline": "基地与联盟战。",
     "warn": [
       "iap"
     ],
-    "core": false,
     "monetization": [
       "iap"
     ]

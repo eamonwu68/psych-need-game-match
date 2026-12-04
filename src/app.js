@@ -122,7 +122,6 @@
     matchInfo: null,
     selectedGameId: null,
     visibleRecs: 10,
-    coreOnly: false,
     removedIds: [],
     addedIds: [],
     resultQuery: '',
@@ -397,7 +396,7 @@
     return out.slice(0, 3);
   }
 
-  function matchGames(p, practical, coreOnly) {
+  function matchGames(p, practical) {
     const avoid = practical.avoid || [];
     const hardCodes = [];
     if (avoid.indexOf('horror') >= 0) hardCodes.push('horror', 'gore');
@@ -412,9 +411,9 @@
       return true;
     }
     const relaxed = [];
-    let pool = GAMES.filter(function (g) { return (!coreOnly || g.core !== false) && passes(g, false); });
+    let pool = GAMES.filter(function (g) { return passes(g, false); });
     if (pool.length < 12) {
-      pool = GAMES.filter(function (g) { return (!coreOnly || g.core !== false) && passes(g, true); });
+      pool = GAMES.filter(function (g) { return passes(g, true); });
       relaxed.push('竞技/强社交条件');
     }
     if (practical.device !== 'any') {
@@ -586,7 +585,7 @@
     '</section>' +
     '<section class="how-grid">' +
       '<div class="card how-card"><span class="kicker-number">01</span><h3>测需求</h3><p>不是兴趣问卷。它测的是胜任、自主、归属、意义、身份、秩序、新奇这 7 种体验的未满足程度，以及你有多想补上它们。</p></div>' +
-      '<div class="card how-card"><span class="kicker-number">02</span><h3>看供给</h3><p>' + GAMES.length + ' 款游戏按同一套 0–10 锚点评分；默认全部参与匹配，也可切换为仅看 ' + GAMES.filter(function (g) { return g.core; }).length + ' 款核心库。</p></div>' +
+      '<div class="card how-card"><span class="kicker-number">02</span><h3>看供给</h3><p>' + GAMES.length + ' 款游戏按同一套 0–10 锚点评分；全部进入同一个库，不再区分核心库 / 扩展库。</p></div>' +
       '<div class="card how-card"><span class="kicker-number">03</span><h3>做匹配</h3><p>用“需求 × 想补的意愿”加权，先看核心需求是否被接住，再用情绪调节与社交压力做修正。</p></div>' +
     '</section>' +
     '<section class="home-bottom">' +
@@ -732,7 +731,7 @@
         return '<span class="need-tag ' + (i === 0 ? 'main' : '') + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14">' +
           '<i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + strengthWord(v) + '</em></span>';
       }).join('');
-      const metaTags = '<span class="mini-tag">' + m.confidence + ' 级</span><span class="mini-tag">' + commitmentWord(m) + '</span>';
+      const metaTags = '<span class="mini-tag">' + commitmentWord(m) + '</span>';
       return '<article class="rec-card" data-rec-id="' + m.id + '">' +
         '<button class="rec-remove" data-action="remove-result-game" data-game="' + m.id + '" aria-label="从结果中移除 ' + esc(m.name) + '" title="从结果中移除">×</button>' +
         '<div class="rec-top">' +
@@ -766,7 +765,6 @@
       return '<section class="page page-narrow"><div class="empty"><b>还没有完成问卷</b><p>先答完 ' + ITEMS.length + ' 道题，才能生成匹配结果。</p><button class="btn primary" data-action="start">开始问卷</button></div></section>';
     }
     const info = state.matchInfo || { relaxed: [], poolSize: GAMES.length };
-    const coreCount = GAMES.filter(function (g) { return g.core; }).length;
     const topIds = p.top.slice(0, 3).map(function (d) { return d.id; });
     const visible = visibleMatches();
     let selected = state.matches.find(function (m) { return m.id === state.selectedGameId; }) || null;
@@ -838,7 +836,7 @@
     (lowPressure.length ? '<section class="panel"><div class="section-head"><h2>低情绪负担的选择</h2><p>给压力偏高的你</p></div>' + altHTML(lowPressure, '低负荷') + '</section>' : '') +
     (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>低强制社交，仍保留一些共同做事</p></div>' + altHTML(socialFriendly, '低社交压力') + '</section>' : '') +
     '<section class="panel" id="recommendations">' +
-      '<div class="section-head"><h2>为你推荐</h2><p>默认使用全部 ' + GAMES.length + ' 款 · <label class="inline-check"><input type="checkbox" id="core-only"' + (state.coreOnly ? ' checked' : '') + '> 仅看 ' + coreCount + ' 款核心库</label></p></div>' +
+      '<div class="section-head"><h2>为你推荐</h2><p>全部 ' + GAMES.length + ' 款统一库</p></div>' +
       '<div class="result-tools">' +
         '<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="search-input" id="result-search" type="search" placeholder="搜索并加入一款你喜欢的游戏…" value="' + esc(state.resultQuery) + '" autocomplete="off"></div>' +
         '<div class="result-search-results" id="result-search-results" hidden></div>' +
@@ -868,7 +866,7 @@
         '</div>' +
         '<div class="filter-row"><span class="filter-label">类型</span><span id="genre-chips">' + genreChipsHTML() + '</span></div>' +
       '</div>' +
-     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">默认全部参与匹配；核心 = 已复核，扩展 = 置信度较低；详情看 A/B/C 置信度</p></div>' +
+     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；全部完成结构复核；详情可看数据置信度</p></div>' +
       '<div class="game-grid" id="game-grid"></div>' +
     '</section>';
   }
@@ -904,7 +902,6 @@
     const top = g.g.slice(0, 7).map(function (v, i) { return { v: v, d: CORE[i] }; })
       .sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
     return '<button class="game-card" data-action="detail" data-game="' + g.id + '">' +
-      '<span class="score-badge">' + (g.core ? '核心' : '扩展') + '</span>' +
       '<span class="game-title">' + esc(g.name) + '</span><span class="en">' + esc(g.en) + '</span>' +
       '<span class="meta">' + g.year + ' · ' + platformsText(g.platforms) + '</span>' +
       '<span class="top-dims">' + top.map(function (x) { return '<span class="mini-tag dim-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '12"><i class="dim-tag-dot" style="background:' + x.d.color + '"></i>' + x.d.name + '</span>'; }).join('') + '</span>' +
@@ -925,8 +922,6 @@
     const confA = GAMES.filter(function (g) { return g.confidence === 'A'; }).length;
     const confB = GAMES.filter(function (g) { return g.confidence === 'B'; }).length;
     const confC = GAMES.filter(function (g) { return g.confidence === 'C'; }).length;
-    const coreCount = GAMES.filter(function (g) { return g.core; }).length;
-    const extendedCount = GAMES.length - coreCount;
     const rows = DIMS.map(function (d) {
       return '<tr><td><b>' + d.name + '</b><br><span class="tiny">' + d.id + '</span></td><td>' + d.playerDesc + '</td><td>' + d.gameDesc + '</td></tr>';
     }).join('');
@@ -969,7 +964,7 @@
       '<ul>' +
         '<li>当前版本：' + esc(DATA.generated) + '，' + GAMES.length + ' 款游戏，' + ITEMS.length + ' 道题。</li>' +
         '<li>选品偏向全球影响力 + 国内可玩性，覆盖单机、合作、MMO、竞技、手游与独立游戏。</li>' +
-        '<li>推荐默认使用全部 ' + GAMES.length + ' 款；可勾选仅看 ' + coreCount + ' 款核心库。' + extendedCount + ' 款扩展库参与排序，但置信度较低时会被轻微降权。</li>' +
+        '<li>500 款全部在同一个库里，不再区分核心 / 扩展；' + confA + ' 款 A、' + confB + ' 款 B、' + confC + ' 款 C。其余 350 款已完成结构复核，183 处评分修正。</li>' +
         '<li>评分是编辑编码，不是众包均值。' + confA + ' 款为 A 级置信度，' + confB + ' 款为 B，' + confC + ' 款为 C（新作或数据不足）。</li>' +
         '<li>新作、资料片与赛季更新可能改变供给结构；建议每 6–12 个月校对一次。</li>' +
       '</ul>' +
@@ -988,7 +983,7 @@
   function ensureResult() {
     if (!state.result && state.answers.every(function (v) { return v != null; })) {
       state.result = computeProfile(state.answers);
-      const info = matchGames(state.result, state.practical, state.coreOnly);
+      const info = matchGames(state.result, state.practical);
       state.matches = info.list;
       state.matchInfo = info;
       if (!state.selectedGameId && state.matches[0]) state.selectedGameId = state.matches[0].id;
@@ -1052,7 +1047,7 @@
     return '<div class="modal-backdrop" data-modal-backdrop><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
       '<div class="modal-head"><div><p class="eyebrow">游戏评分</p><h2 id="modal-title" style="font-size:28px;margin-bottom:2px">' + esc(g.name) + '</h2><p class="muted small" style="margin:0">' + esc(g.en) + ' · ' + g.year + '</p></div><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button></div>' +
       '<p style="margin-top:12px">' + esc(g.tagline) + '</p>' +
-      '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip ' + (g.core ? 'accent' : 'gold') + '">' + (g.core ? '核心库' : '扩展库') + '</span><span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已个人校正</span>' : '') + '</div>' +
+      '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已个人校正</span>' : '') + '</div>' +
       '<div class="detail-bars">' + rows + '</div>' +
       '<div class="chip-row">' + top.map(function (x) { return '<span class="need-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></span>'; }).join('') + '</div>' +
       '<div class="notice blue" style="margin-top:12px"><span>ⓘ</span><div>评分依据：玩法结构 + 公开口碑；不是品质评分。置信度 ' + g.confidence + '；情绪负担 ' + loadWord(g.load) + '；难度 ' + diffWord(g.difficulty) + '；投入 ' + commitmentWord(g) + '；' + g.session + '单局 · ' + g.length + '总时长。玩过后可在下方手动校正。</div></div>' +
@@ -1177,7 +1172,6 @@
     state.removedIds = parsed.removedIds || [];
     state.addedIds = parsed.addedIds || [];
     state.resultQuery = '';
-    state.coreOnly = false;
     state.screen = 'result';
     state.shareMode = true;
     ensureResult();
@@ -1359,7 +1353,7 @@
 
   function recomputeAfterOverride() {
     if (!state.result) return;
-    const info = matchGames(state.result, state.practical, state.coreOnly);
+    const info = matchGames(state.result, state.practical);
     state.matches = info.list;
     state.matchInfo = info;
     state.selectedGameId = state.matches[0] ? state.matches[0].id : null;
@@ -1397,7 +1391,6 @@
         startedAt: state.startedAt,
         completedAt: state.completedAt,
         visibleRecs: state.visibleRecs,
-        coreOnly: state.coreOnly,
         removedIds: state.removedIds,
         addedIds: state.addedIds
       }));
@@ -1421,7 +1414,6 @@
       state.startedAt = s.startedAt || null;
       state.completedAt = s.completedAt || null;
       state.visibleRecs = clamp(Number(s.visibleRecs) || 10, 1, 20);
-      state.coreOnly = !!s.coreOnly;
       const validId = function (id) { return typeof id === 'string' && /^g\d{3}$/.test(id) && !!getGame(id); };
       state.removedIds = Array.isArray(s.removedIds) ? s.removedIds.filter(validId) : [];
       state.addedIds = Array.isArray(s.addedIds) ? s.addedIds.filter(validId) : [];
@@ -1442,7 +1434,6 @@
     state.matchInfo = null;
     state.selectedGameId = null;
     state.visibleRecs = 10;
-    state.coreOnly = false;
     state.shareMode = false;
     state.screen = 'home';
     clearCuration();
@@ -1460,7 +1451,6 @@
     state.matchInfo = null;
     state.selectedGameId = null;
     state.visibleRecs = 10;
-    state.coreOnly = false;
     state.shareMode = false;
     state.screen = 'practical';
     clearCuration();
@@ -1485,7 +1475,6 @@
     state.matchInfo = info;
     state.selectedGameId = state.matches[0] ? state.matches[0].id : null;
     state.visibleRecs = 10;
-    state.coreOnly = false;
     state.screen = 'result';
     clearCuration();
     save();
@@ -1757,20 +1746,6 @@
       return;
     }
 
-    if (e.target.id === 'core-only') {
-      state.coreOnly = e.target.checked;
-      clearCuration();
-      if (state.result) {
-        const info = matchGames(state.result, state.practical, state.coreOnly);
-        state.matches = info.list;
-        state.matchInfo = info;
-        state.selectedGameId = state.matches[0] ? state.matches[0].id : null;
-        save();
-        render();
-        const panel = document.getElementById('recommendations');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
   }
 
   function onDocumentInput(e) {

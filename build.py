@@ -66,8 +66,6 @@ def validate(questions, games):
     if len(set(names)) != len(names):
         errors.append("存在重名游戏")
     for g in games:
-        if not isinstance(g.get("core"), bool):
-            errors.append(f"{g['id']} 缺少 core 布尔字段")
         if len(g.get("g", [])) != 9:
             errors.append(f"{g['id']} 不是 9 维评分")
         elif any((not isinstance(x, (int, float))) or x < 0 or x > 10 for x in g["g"]):
@@ -76,8 +74,6 @@ def validate(questions, games):
             errors.append(f"{g['id']} load 超出 0–10")
         if not (1 <= g.get("difficulty", 0) <= 5):
             errors.append(f"{g['id']} difficulty 超出 1–5")
-    if not any(g.get("core") for g in games):
-        errors.append("核心库不能为空")
     return errors
 
 
@@ -134,7 +130,7 @@ def build_singlefile(html, css, data_js, app_js):
 def export_games_csv(games):
     path = os.path.join(ROOT, "游戏评分表.csv")
     headers = [
-        "编号", "核心库", "游戏名", "英文名", "年份", "平台", "模式", "类型",
+        "编号", "游戏名", "英文名", "年份", "平台", "模式", "类型",
         "胜任", "自主", "归属", "意义", "身份", "秩序", "新奇", "沉浸", "社交强制",
         "情绪负担", "难度", "单局时长", "总时长", "基调", "口碑", "置信度",
         "一句话介绍", "内容警告",
@@ -144,7 +140,7 @@ def export_games_csv(games):
         w.writerow(headers)
         for g in games:
             w.writerow([
-                g["id"], "是" if g.get("core") else "否", g["name"], g["en"], g["year"],
+                g["id"], g["name"], g["en"], g["year"],
                 "|".join(g.get("platforms", [])),
                 "|".join(g.get("modes", [])),
                 "|".join(g.get("genres", [])),
