@@ -59,9 +59,19 @@ def validate(questions, games):
     if len(games) < 1:
         errors.append("游戏库不能为空")
     gids = [g["id"] for g in games]
-    expected_gids = [f"g{i:03d}" for i in range(1, len(games) + 1)]
-    if gids != expected_gids:
-        errors.append(f"游戏 id 应为 g001–g{len(games):03d} 的连续序列")
+    gnums = []
+    for gid in gids:
+        if not (isinstance(gid, str) and len(gid) == 4 and gid[0] == "g" and gid[1:].isdigit()):
+            errors.append(f"游戏 id 格式不对：{gid}")
+            continue
+        n = int(gid[1:])
+        if n < 1 or n > 999:
+            errors.append(f"游戏 id 超出 g001–g999：{gid}")
+        gnums.append(n)
+    if len(set(gids)) != len(gids):
+        errors.append("存在重复游戏 id")
+    if gnums != sorted(gnums):
+        errors.append("游戏 id 应按从小到大排列")
     names = [g["name"] for g in games]
     if len(set(names)) != len(names):
         errors.append("存在重名游戏")

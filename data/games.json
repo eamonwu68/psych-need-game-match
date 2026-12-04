@@ -3244,50 +3244,6 @@
     ]
   },
   {
-    "id": "g074",
-    "name": "半条命：爱莉克斯",
-    "en": "Half-Life: Alyx",
-    "year": 2020,
-    "platforms": [
-      "PC",
-      "VR"
-    ],
-    "modes": [
-      "单机"
-    ],
-    "genres": [
-      "VR",
-      "FPS",
-      "科幻"
-    ],
-    "tone": [
-      "科幻",
-      "恐怖"
-    ],
-    "g": [
-      7,
-      7,
-      1,
-      7,
-      5,
-      6,
-      8,
-      10,
-      1
-    ],
-    "load": 6,
-    "difficulty": 3,
-    "session": "中",
-    "length": "中",
-    "reception": "神作",
-    "confidence": "A",
-    "tagline": "VR 交互与沉浸感的标杆级作品。",
-    "warn": [
-      "horror",
-      "motion"
-    ]
-  },
-  {
     "id": "g075",
     "name": "逃离塔科夫",
     "en": "Escape from Tarkov",
@@ -4403,8 +4359,7 @@
     "platforms": [
       "PC",
       "PS",
-      "XB",
-      "VR"
+      "XB"
     ],
     "modes": [
       "合作",
@@ -6707,8 +6662,7 @@
       "PC",
       "PS",
       "XB",
-      "NS",
-      "VR"
+      "NS"
     ],
     "modes": [
       "单机",
@@ -8222,51 +8176,6 @@
     "tagline": "2025 新作，开放世界赛道与多人竞速。",
     "warn": [
       "social"
-    ]
-  },
-  {
-    "id": "g185",
-    "name": "节奏光剑",
-    "en": "Beat Saber",
-    "year": 2019,
-    "platforms": [
-      "PC",
-      "PS",
-      "VR"
-    ],
-    "modes": [
-      "单机",
-      "联机"
-    ],
-    "genres": [
-      "音乐",
-      "VR",
-      "节奏"
-    ],
-    "tone": [
-      "音乐",
-      "爽快"
-    ],
-    "g": [
-      8,
-      6,
-      2,
-      3,
-      6,
-      8,
-      8,
-      9,
-      1
-    ],
-    "load": 4,
-    "difficulty": 4,
-    "session": "短",
-    "length": "无限",
-    "reception": "神作",
-    "confidence": "B",
-    "tagline": "挥剑切方块与音乐节奏的 VR 运动。",
-    "warn": [
-      "motion"
     ]
   },
   {

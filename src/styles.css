@@ -419,10 +419,8 @@ p { margin: 0 0 12px; }
 .top-need:hover { border-color: var(--line-strong); background: #fffefa; }
 .top-need-rank { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 20px; border-radius: 999px; background: var(--bg-2); color: var(--muted); font-size: 9px; font-weight: 700; }
 .top-need-body b { display: block; font-size: 14px; }
-.top-need-sub { display: block; color: var(--faint); font-size: 11px; margin-top: 1px; }
-.top-need-desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+.top-need-result { display: block; color: var(--muted); font-size: 12px; line-height: 1.55; margin-top: 4px; }
 .top-need-score { color: var(--accent); font-size: 18px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
-.top-need-score small { color: var(--faint); font-size: 10px; font-weight: 500; }
 
 .favorite-panel { border-color: #d9c9b2; background: #fffdf8; }
 .favorite-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
