@@ -148,12 +148,6 @@
     if (v >= 3.5) return '偏弱';
     return '很弱';
   }
-  function fitWord(v) {
-    if (v >= 0.82) return '很对得上';
-    if (v >= 0.66) return '比较对得上';
-    if (v >= 0.48) return '可以试试';
-    return '不太对得上';
-  }
   function strengthWord(v) {
     if (v >= 7.5) return '很补';
     if (v >= 5.5) return '较补';
@@ -474,9 +468,16 @@
 
   /* ---------------- result text ---------------- */
 
+  function orderedNeedDims(p) {
+    const core = p.core.slice().sort(function (a, b) { return b.p - a.p || b.G - a.G; });
+    const mods = p.mods.slice().sort(function (a, b) { return b.p - a.p || b.G - a.G; });
+    return core.concat(mods);
+  }
+
   function profileNarrative(p) {
-    const names = p.top.slice(0, 3).map(function (d) { return d.name; });
-    const first = p.top[0];
+    const ordered = orderedNeedDims(p);
+    const names = ordered.slice(0, 3).map(function (d) { return d.name; });
+    const first = ordered[0];
     let s = '你现在最需要的是「' + names.join('」「') + '」。其中「' + first.name + '」的需求最明显，想补的意愿也最强。';
     if (p.highBoth.length) {
       s += ' 「' + p.highBoth.map(function (d) { return d.name; }).join('、') + '」既明显又想要，值得先在现实里做一个小的改变；游戏更适合作为补充。';
@@ -488,7 +489,7 @@
 
   function buildAdvice(p) {
     const cards = [];
-    p.top.slice(0, 2).forEach(function (d) {
+    orderedNeedDims(p).slice(0, 2).forEach(function (d) {
       cards.push({ title: '先补「' + d.name + '」', items: ADVICE[d.id] || [] });
     });
     if (p.d8 >= 7) cards.push({ title: '先把情绪压力降下来', items: ADVICE.D8 });
@@ -639,16 +640,16 @@
     '</section>';
   }
 
-  function dimCardHTML(d, topIds) {
+  function dimCardHTML(d, topIds, rank) {
     const isTop = topIds.indexOf(d.id) >= 0;
-    const weight = d.isModerator ? '调节' : (isTop ? '核心需求' : '');
+    const rankText = d.isModerator ? '调节' : String(rank).padStart(2, '0');
     const barLabel = d.isModerator ? '强度' : '需求';
     let bars = '<div class="bar-row"><span>' + barLabel + '</span><div class="bar"><i style="width:' + (d.p * 10) + '%;background:' + d.color + '"></i></div><b>' + needWord(d.p) + '</b></div>';
     if (d.isModerator) bars += '<div class="mod-note">只做微调，不参与主要排序</div>';
-    return '<div class="dim-card ' + (isTop ? 'top' : '') + '" style="--dim-color:' + d.color + '">' +
-      '<div class="dim-head"><span class="dim-dot" style="background:' + d.color + '"></span><b>' + d.name + '</b><span class="sub">' + d.sub + '</span><span class="weight">' + weight + '</span></div>' +
+    return '<button type="button" class="dim-card ' + (isTop ? 'top' : '') + '" data-action="dim-info" data-dim="' + d.id + '" style="--dim-color:' + d.color + '" aria-label="查看「' + d.name + '」是什么意思">' +
+      '<div class="dim-head"><span class="dim-rank">' + rankText + '</span><span class="dim-dot" style="background:' + d.color + '"></span><b>' + d.name + '</b><span class="sub">' + d.sub + '</span></div>' +
       bars +
-    '</div>';
+    '</button>';
   }
 
   function radarSVG(p, game) {
@@ -693,7 +694,7 @@
       return { d: d, c: Math.min(game.g[i], d.p) };
     }).sort(function (a, b) { return b.c - a.c; }).slice(0, 3);
     return '<div class="radar-summary" id="radar-summary">' +
-      '<div><span class="eyebrow">你最需要</span><p>' + p.top3.map(function (d) { return d.name; }).join('、') + '</p></div>' +
+      '<div><span class="eyebrow">你最需要</span><p>' + orderedNeedDims(p).slice(0, 3).map(function (d) { return d.name; }).join('、') + '</p></div>' +
       '<div><span class="eyebrow blue">这款最补</span><p>' + covered.map(function (x) { return x.d.name; }).join('、') + '</p></div>' +
     '</div>';
   }
@@ -702,8 +703,8 @@
     return list.map(function (m) {
       const needs = m.topDims.map(function (x, i) {
         const v = Math.min(x.g, x.d.p);
-        return '<span class="need-tag ' + (i === 0 ? 'main' : '') + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14">' +
-          '<i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + strengthWord(v) + '</em></span>';
+        return '<button type="button" class="need-tag ' + (i === 0 ? 'main' : '') + '" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14">' +
+          '<i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + strengthWord(v) + '</em></button>';
       }).join('');
       const metaTags = '<span class="mini-tag">' + commitmentWord(m) + '</span>';
       return '<article class="rec-card" data-rec-id="' + m.id + '">' +
@@ -713,7 +714,7 @@
             '<div class="rec-title"><h3>' + esc(m.name) + '</h3><span class="en">' + esc(m.en) + '</span></div>' +
             '<div class="rec-meta">' + m.year + ' · ' + platformsText(m.platforms) + ' · ' + m.genres.map(esc).join(' / ') + '</div>' +
           '</div>' +
-          '<div class="rec-fit"><b>' + fitWord(m.needFit) + '</b><span>对得上吗</span></div>' +
+          '<div class="rec-fit"><b>' + m.display + '</b><span>匹配分</span></div>' +
         '</div>' +
         '<div class="rec-body">' +
           '<div class="rec-needs">' + needs + '</div>' +
@@ -728,7 +729,7 @@
 
   function altHTML(list, note) {
     return '<div class="alt-grid">' + list.map(function (m) {
-      return '<div class="alt-card"><b>' + esc(m.name) + '</b><span>' + fitWord(m.needFit) + ' · ' + note + '</span><p>' + m.reason + '</p></div>';
+      return '<div class="alt-card"><b>' + esc(m.name) + '</b><span>' + m.display + ' 分 · ' + note + '</span><p>' + m.reason + '</p></div>';
     }).join('') + '</div>';
   }
 
@@ -739,7 +740,9 @@
       return '<section class="page page-narrow"><div class="empty"><b>还没有完成问卷</b><p>先答完 ' + ITEMS.length + ' 道题，才能生成匹配结果。</p><button class="btn primary" data-action="start">开始问卷</button></div></section>';
     }
     const info = state.matchInfo || { relaxed: [], poolSize: GAMES.length };
-    const topIds = p.top.slice(0, 3).map(function (d) { return d.id; });
+    const ordered = orderedNeedDims(p);
+    const topNeeds = ordered.slice(0, 3);
+    const topIds = topNeeds.map(function (d) { return d.id; });
     const visible = visibleMatches();
     let selected = state.matches.find(function (m) { return m.id === state.selectedGameId; }) || null;
     if (!selected || !visible.some(function (m) { return m.id === selected.id; })) selected = visible[0] || null;
@@ -768,7 +771,7 @@
       '<p class="lede">' + profileNarrative(p) + '</p>' +
       '<div class="result-badges">' +
         '<span class="chip accent">最需要</span>' +
-        p.top3.map(function (d) { return '<span class="mini-tag dim-tag" style="border-color:' + d.color + ';background:' + d.color + '12"><i class="dim-tag-dot" style="background:' + d.color + '"></i>' + d.name + '</span>'; }).join('') +
+        topNeeds.map(function (d) { return '<button type="button" class="mini-tag dim-tag" data-action="dim-info" data-dim="' + d.id + '" style="border-color:' + d.color + ';background:' + d.color + '12"><i class="dim-tag-dot" style="background:' + d.color + '"></i>' + d.name + '</button>'; }).join('') +
         '<span class="chip blue">情绪压力：' + pressureWord(p.d8, false) + '</span>' +
         '<span class="chip">社交压力：' + pressureWord(p.d9, true) + '</span>' +
         (p.highBoth.length ? '<span class="chip gold">现实优先：' + p.highBoth.map(function (d) { return d.name; }).join('、') + '</span>' : '') +
@@ -782,12 +785,12 @@
       (state.shareMode ? '<div class="notice blue"><span>ⓘ</span><div>你正在查看一份分享结果。答案和自选列表来自分享码，不会上传到任何服务器。</div></div>' : '') +
     '</section>' +
     '<section class="panel" id="profile-panel">' +
-      '<div class="section-head"><h2>你现在最需要什么</h2><p>越靠前，越值得先回应</p></div>' +
+      '<div class="section-head"><h2>你现在最需要什么</h2><p>按需要程度排序：越靠前，越需要先回应 · 点方面名称可以看解释</p></div>' +
       '<div class="profile-summary">' +
         '<div class="profile-lead"><p class="eyebrow">当前最需要</p><div class="chip-row">' +
-          p.top3.map(function (d) { return '<span class="need-tag" style="border-color:' + d.color + ';background:' + d.color + '14"><i style="background:' + d.color + '"></i><b>' + d.name + '</b></span>'; }).join('') +
-        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。界面只显示强弱词，不显示分数。</p></div>' +
-        '<div class="dim-grid">' + p.dims.map(function (d) { return dimCardHTML(d, topIds); }).join('') + '</div>' +
+          topNeeds.map(function (d) { return '<button type="button" class="need-tag" data-action="dim-info" data-dim="' + d.id + '" style="border-color:' + d.color + ';background:' + d.color + '14"><i style="background:' + d.color + '"></i><b>' + d.name + '</b></button>'; }).join('') +
+        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。九个方面只显示强弱词，不显示分数。</p></div>' +
+        '<div class="dim-grid">' + ordered.map(function (d, i) { return dimCardHTML(d, topIds, i + 1); }).join('') + '</div>' +
       '</div>' +
       (notes.length ? '<div class="notice" style="margin-top:16px"><span>ⓘ</span><div>' + notes.join(' ') + '</div></div>' : '') +
     '</section>' +
@@ -823,7 +826,7 @@
         (curated ? '<button class="btn ghost" data-action="reset-curation">恢复默认列表</button>' : '') +
       '</div>' +
     '</section>' +
-    '<div class="notice blue"><span>ⓘ</span><div>界面只显示“强 / 中 / 弱”和推荐理由，不显示数字分数，避免把“高”误读成“好”。游戏详情里可以看打分依据，也可以按你的实际体验自己改。</div></div>';
+    '<div class="notice blue"><span>ⓘ</span><div>九个方面只显示“强 / 中 / 弱”；游戏卡上的数字是匹配分，只表示它和你当前需要的接近程度，不是游戏好坏。详情里可以看打分依据，也可以自己改。</div></div>';
   }
 
   function libraryHTML() {
@@ -878,7 +881,7 @@
     return '<button class="game-card" data-action="detail" data-game="' + g.id + '">' +
       '<span class="game-title">' + esc(g.name) + '</span><span class="en">' + esc(g.en) + '</span>' +
       '<span class="meta">' + g.year + ' · ' + platformsText(g.platforms) + '</span>' +
-      '<span class="top-dims">' + top.map(function (x) { return '<span class="mini-tag dim-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '12"><i class="dim-tag-dot" style="background:' + x.d.color + '"></i>' + x.d.name + '</span>'; }).join('') + '</span>' +
+      '<span class="top-dims">' + top.map(function (x) { return '<span class="mini-tag dim-tag" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '12"><i class="dim-tag-dot" style="background:' + x.d.color + '"></i>' + x.d.name + '</span>'; }).join('') + '</span>' +
     '</button>';
   }
 
@@ -936,7 +939,7 @@
         '<p>先算“核心需要被满足了多少”，再算“整体形状像不像”；前者占 80%，后者占 20%。之后再看情绪、社交、时间和数据把握做小幅修正。</p>' +
         '<div class="formula">needFit = Σ(w_i^1.3 × min(g_i, p_i)) / Σ(w_i^1.3 × p_i)<br>shape = Σ(w_i^1.3 × p_i × g_i) / sqrt(Σ(w_i^1.3 × p_i²) × Σ(w_i^1.3 × g_i²))<br>base = 0.8 × needFit + 0.2 × shape</div>' +
       '</details>' +
-      '<p>页面不显示数字分数，只显示“很对得上 / 比较对得上 / 可以试试 / 不太对得上”。数字只用于内部排序，不是概率。</p>' +
+      '<p>九个方面不显示数字；游戏卡显示一个匹配分，只表示“和你当前需要有多接近”，不是游戏好坏，也不是概率。</p>' +
       '<h2>5. 数据说明</h2>' +
       '<ul>' +
         '<li>当前版本：' + esc(DATA.generated) + '，' + GAMES.length + ' 款游戏，' + ITEMS.length + ' 道题。</li>' +
@@ -1025,7 +1028,7 @@
       '<p style="margin-top:12px">' + esc(g.tagline) + '</p>' +
       '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已按你的体验改过</span>' : '') + '</div>' +
       '<div class="detail-bars">' + rows + '</div>' +
-      '<div class="chip-row">' + top.map(function (x) { return '<span class="need-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></span>'; }).join('') + '</div>' +
+      '<div class="chip-row">' + top.map(function (x) { return '<button type="button" class="need-tag" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></button>'; }).join('') + '</div>' +
       '<div class="notice blue" style="margin-top:12px"><span>ⓘ</span><div>打分依据：玩法 + 玩家口碑；不是游戏好坏。数据把握 ' + g.confidence + '；玩起来累不累：' + loadWord(g.load) + '；上手难度：' + diffWord(g.difficulty) + '；要花的时间：' + commitmentWord(g) + '；一局 ' + g.session + '，总时长 ' + g.length + '。觉得不准可以在下面自己改。</div></div>' +
       warnings +
       cal +
@@ -1042,6 +1045,30 @@
     const existing = document.querySelector('.modal-backdrop');
     if (existing) existing.remove();
     document.body.insertAdjacentHTML('beforeend', gameModalHTML(g));
+    document.body.style.overflow = 'hidden';
+    const close = document.querySelector('.modal-close');
+    if (close) close.focus();
+  }
+
+  function dimInfoHTML(d) {
+    const note = d.isModerator
+      ? '这一项只做小幅调整，不参与主要排序。它表示你现在的压力或社交敏感程度。'
+      : '它表示你在这个方面现在缺得有多明显。它不是给你贴标签，也不代表你有问题。';
+    return '<div class="modal-backdrop" data-modal-backdrop><div class="modal dim-modal" role="dialog" aria-modal="true" aria-labelledby="dim-title">' +
+      '<div class="modal-head"><div><p class="eyebrow">这个方面是什么意思</p><h2 id="dim-title">' + d.name + '</h2><p class="small muted" style="margin:0">' + d.sub + '</p></div><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button></div>' +
+      '<div class="dim-info-block"><b>它问的是</b><p>' + d.playerDesc + '</p></div>' +
+      '<div class="dim-info-block"><b>游戏里看什么</b><p>' + d.gameDesc + '</p></div>' +
+      '<p class="small muted" style="margin-top:14px">' + note + '</p>' +
+      '<div class="btn-row"><button class="btn primary" data-action="close-modal">知道了</button></div>' +
+    '</div></div>';
+  }
+
+  function openDimInfo(id) {
+    const d = DIM_BY_ID[id];
+    if (!d) return;
+    const existing = document.querySelector('.modal-backdrop');
+    if (existing) existing.remove();
+    document.body.insertAdjacentHTML('beforeend', dimInfoHTML(d));
     document.body.style.overflow = 'hidden';
     const close = document.querySelector('.modal-close');
     if (close) close.focus();
@@ -1201,7 +1228,7 @@
     ctx.font = '700 22px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('核心需求', 72, y);
     y += 38;
-    p.top.slice(0, 3).forEach(function (d) {
+    orderedNeedDims(p).slice(0, 3).forEach(function (d) {
       ctx.fillStyle = d.color;
       ctx.beginPath(); ctx.arc(86, y - 6, 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#26221c';
@@ -1228,7 +1255,7 @@
       ctx.fillText(m.name, 120, y);
       ctx.fillStyle = '#2f6f8f';
       ctx.font = '600 18px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.textAlign = 'right'; ctx.fillText(fitWord(m.needFit), W - 72, y); ctx.textAlign = 'left';
+      ctx.textAlign = 'right'; ctx.fillText(String(m.display), W - 72, y); ctx.textAlign = 'left';
       ctx.fillStyle = '#6f675c';
       ctx.font = '400 17px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.fillText(m.year + ' · ' + m.genres.slice(0, 2).join(' / ') + ' · ' + m.reason, 120, y + 30);
@@ -1533,6 +1560,12 @@
     const actionEl = e.target.closest('[data-action]');
     if (actionEl) {
       const action = actionEl.getAttribute('data-action');
+      if (action === 'dim-info') {
+        e.preventDefault();
+        e.stopPropagation();
+        openDimInfo(actionEl.getAttribute('data-dim'));
+        return;
+      }
       if (action === 'start') { startNew(); return; }
       if (action === 'resume') { state.screen = answeredCount() === ITEMS.length ? 'result' : 'quiz'; render(); window.scrollTo(0, 0); return; }
       if (action === 'view-saved') { ensureResult(); state.screen = 'result'; render(); window.scrollTo(0, 0); return; }
