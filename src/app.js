@@ -38,13 +38,13 @@
   const LABELS = { 1: '完全不符', 2: '不太符合', 3: '一般', 4: '比较符合', 5: '完全符合' };
   const DIM_SHORT = { D1: '胜任', D2: '自主', D3: '归属', D4: '意义', D5: '身份', D6: '秩序', D7: '新奇' };
   const PLATFORM_LABELS = { PC: 'PC', PS: 'PS', XB: 'Xbox', NS: 'Switch', NS2: 'Switch 2', Mobile: '手机', VR: 'VR' };
-  const DEVICE_OPTIONS = [
-    { id: 'any', label: '不限' },
+  const PLATFORM_OPTIONS = [
     { id: 'pc', label: 'PC' },
     { id: 'ps', label: 'PlayStation' },
     { id: 'xb', label: 'Xbox' },
     { id: 'ns', label: 'Switch' },
-    { id: 'mobile', label: '手机' }
+    { id: 'mobile', label: '手机' },
+    { id: 'vr', label: 'VR' }
   ];
   const TIME_OPTIONS = [
     { id: 'unknown', label: '不确定' },
@@ -108,7 +108,7 @@
   const state = {
     screen: 'home',
     answers: Array(ITEMS.length).fill(null),
-    practical: { device: 'any', time: 'unknown' },
+    practical: { platforms: [], time: 'unknown' },
     quizSection: 0,
     startedAt: null,
     completedAt: null,
@@ -129,6 +129,7 @@
     libraryPlatform: 'all',
     libraryGenre: 'all',
     librarySort: 'default',
+    libraryDims: [],
     shareMode: false,
     savedLoaded: false
   };
@@ -143,12 +144,6 @@
 
   function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
   function fmt1(n) { return Number(n || 0).toFixed(1); }
-  function needWord(v) {
-    if (v >= 7.5) return '很明显';
-    if (v >= 5.5) return '有一些';
-    if (v >= 3.5) return '较轻';
-    return '不明显';
-  }
   function supplyWord(v) {
     if (v >= 7.5) return '很强';
     if (v >= 5.5) return '中等';
@@ -211,16 +206,26 @@
     return '单人';
   }
 
-  function deviceMatches(game, device) {
-    if (!device || device === 'any') return true;
+  function platformMatches(game, platforms) {
+    if (!platforms || !platforms.length) return true;
     const p = game.platforms || [];
-    if (device === 'pc') return p.indexOf('PC') >= 0;
-    if (device === 'ps') return p.indexOf('PS') >= 0;
-    if (device === 'xb') return p.indexOf('XB') >= 0;
-    if (device === 'ns') return p.indexOf('NS') >= 0 || p.indexOf('NS2') >= 0;
-    if (device === 'mobile') return p.indexOf('Mobile') >= 0;
-    if (device === 'console') return p.some(function (x) { return ['PS', 'XB', 'NS', 'NS2'].indexOf(x) >= 0; });
-    return true;
+    return platforms.some(function (id) {
+      if (id === 'pc') return p.indexOf('PC') >= 0;
+      if (id === 'ps') return p.indexOf('PS') >= 0;
+      if (id === 'xb') return p.indexOf('XB') >= 0;
+      if (id === 'ns') return p.indexOf('NS') >= 0 || p.indexOf('NS2') >= 0;
+      if (id === 'mobile') return p.indexOf('Mobile') >= 0;
+      if (id === 'vr') return p.indexOf('VR') >= 0;
+      return false;
+    });
+  }
+
+  function platformText(platforms) {
+    if (!platforms || !platforms.length) return '全部平台';
+    return platforms.map(function (id) {
+      const x = PLATFORM_OPTIONS.find(function (o) { return o.id === id; });
+      return x ? x.label : id;
+    }).join(' / ');
   }
   function timeText(id) {
     const t = TIME_OPTIONS.find(function (x) { return x.id === id; });
@@ -389,7 +394,7 @@
       topDims: topDims,
       reason: reason,
       caveats: caveats,
-      platformOK: deviceMatches(game, practical.device)
+      platformOK: platformMatches(game, practical.platforms)
     });
   }
 
@@ -408,19 +413,16 @@
     if ((game.platforms || []).indexOf('VR') >= 0) out.push('支持 VR，需要相应头显才能体验完整形态。');
     if (practical.time === 'fragmented' && (game.session === '长' || game.session === '中')) out.push('这款游戏一局偏长，时间很碎时可能很难玩完整。');
     if (practical.time === 'evening' && game.session === '长') out.push('这款游戏一局可能需要 1–2 小时以上，只有一小段空档时要考虑能不能随时暂停。');
-    if (practical.device !== 'any' && !deviceMatches(game, practical.device)) out.push('不在你选择的设备上。');
+    if (practical.platforms && practical.platforms.length && !platformMatches(game, practical.platforms)) out.push('不在你选择的平台上。');
     return out.slice(0, 3);
   }
 
   function matchGames(p, practical) {
     const relaxed = [];
     let pool = GAMES.slice();
-    if (practical.device !== 'any') {
-      const p2 = pool.filter(function (g) { return deviceMatches(g, practical.device); });
-      if (p2.length >= 12) pool = p2;
-      else relaxed.push('设备');
+    if (practical.platforms && practical.platforms.length) {
+      pool = pool.filter(function (g) { return platformMatches(g, practical.platforms); });
     }
-    if (!pool.length) pool = GAMES.slice();
 
     const list = pool.map(function (g) { return scoreGame(g, p, practical); })
       .sort(function (a, b) { return b.final - a.final; });
@@ -647,9 +649,9 @@
       '<h1 style="font-size:clamp(28px,4.5vw,44px)">两个现实条件，<br>可跳过。</h1>' +
       '<p class="lede">它们不影响你的问卷结果，只用来调整推荐：你玩什么设备，以及一次能坐下来玩多久。</p>' +
       '<div class="panel">' +
-        '<div class="field"><div class="field-label"><b>你主要在什么设备上玩？</b><span>用来排除玩不到的平台</span></div><div class="choice-row" data-group="device">' +
-          DEVICE_OPTIONS.map(function (o) {
-            return '<button class="choice ' + (d.device === o.id ? 'selected' : '') + '" data-practical="device" data-value="' + o.id + '">' + o.label + '</button>';
+        '<div class="field"><div class="field-label"><b>你主要在哪些平台上玩？</b><span>可多选；不选=不限平台，选了就只看这些平台</span></div><div class="choice-row" data-group="platform">' +
+          PLATFORM_OPTIONS.map(function (o) {
+            return '<button class="choice ' + (d.platforms.indexOf(o.id) >= 0 ? 'selected' : '') + '" data-practical="platform" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
         '</div></div>' +
         '<div class="field" style="margin-bottom:8px"><div class="field-label"><b>你一次坐下来，通常能玩多久？</b><span>不是每周总时长，是这一次能连续玩多久</span></div><div class="choice-row" data-group="time">' +
@@ -717,7 +719,7 @@
     const isTop = topIds.indexOf(d.id) >= 0;
     const rankText = d.isModerator ? '调节' : String(rank).padStart(2, '0');
     const barLabel = d.isModerator ? '强度' : '需求';
-    let bars = '<div class="bar-row"><span>' + barLabel + '</span><div class="bar"><i style="width:' + (d.p * 10) + '%;background:' + d.color + '"></i></div><b>' + needWord(d.p) + '</b></div>';
+    let bars = '<div class="bar-row"><span>' + barLabel + '</span><div class="bar"><i style="width:' + (d.p * 10) + '%;background:' + d.color + '"></i></div><b>' + fmt1(d.p) + '/10</b></div>';
     if (d.isModerator) bars += '<div class="mod-note">只做微调，不参与主要排序</div>';
     return '<button type="button" class="dim-card ' + (isTop ? 'top' : '') + '" data-action="dim-info" data-dim="' + d.id + '" style="--dim-color:' + d.color + '" aria-label="查看「' + d.name + '」是什么意思">' +
       '<div class="dim-head"><span class="dim-rank">' + rankText + '</span><span class="dim-dot" style="background:' + d.color + '"></span><b>' + d.name + '</b><span class="sub">' + d.sub + '</span></div>' +
@@ -755,7 +757,7 @@
       const anchor = lx < cx - 12 ? 'end' : lx > cx + 12 ? 'start' : 'middle';
       const dy = ly < cy - 8 ? -4 : ly > cy + 8 ? 10 : 3;
       s += '<text x="' + lx + '" y="' + (ly + dy) + '" font-size="12" font-weight="600" fill="#26221c" text-anchor="' + anchor + '">' + d.name + '</text>';
-      s += '<text x="' + lx + '" y="' + (ly + dy + 13) + '" font-size="10" fill="' + d.color + '" text-anchor="' + anchor + '">' + needWord(d.p) + '</text>';
+      s += '<text x="' + lx + '" y="' + (ly + dy + 13) + '" font-size="10" fill="' + d.color + '" text-anchor="' + anchor + '">' + fmt1(d.p) + '/10</text>';
     });
     s += '</svg>';
     return s;
@@ -875,7 +877,6 @@
         '<button class="btn primary" data-action="export-image">导出结果图片</button>' +
         '<button class="btn" data-action="copy-link">复制结果链接/码</button>' +
         '<button class="btn" data-action="copy-list">只复制清单</button>' +
-        '<button class="btn ghost" data-action="print">打印 / 存 PDF</button>' +
         '<button class="btn ghost" data-action="restart">重新测一次</button>' +
       '</div>' +
       '<div class="result-jump"><button type="button" data-scroll="recommendations">先看推荐</button><button type="button" data-scroll="profile-panel">看需求排序</button><button type="button" data-scroll="radar-panel">看需求图</button><button type="button" data-scroll="advice-panel">看建议</button></div>' +
@@ -885,9 +886,15 @@
     '<section class="panel" id="profile-panel">' +
       '<div class="section-head"><h2>你现在最需要什么</h2><p>按需要程度排序：越靠前，越需要先回应 · 点方面名称可以看解释</p></div>' +
       '<div class="profile-summary">' +
-        '<div class="profile-lead"><p class="eyebrow">当前最需要</p><div class="chip-row">' +
-          topNeeds.map(function (d) { return '<button type="button" class="need-tag" data-action="dim-info" data-dim="' + d.id + '" style="border-color:' + d.color + ';background:' + d.color + '14"><i style="background:' + d.color + '"></i><b>' + d.name + '</b></button>'; }).join('') +
-        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。九个方面只显示强弱词，不显示分数。</p></div>' +
+        '<div class="profile-lead"><p class="eyebrow">当前最需要</p><div class="top-need-list">' +
+          topNeeds.map(function (d, i) {
+            return '<button type="button" class="top-need" data-action="dim-info" data-dim="' + d.id + '">' +
+              '<span class="top-need-rank">0' + (i + 1) + '</span>' +
+              '<span class="top-need-body"><b>' + d.name + '</b><span class="top-need-sub">' + d.sub + '</span><span class="top-need-desc">' + d.playerDesc + '</span></span>' +
+              '<span class="top-need-score">' + fmt1(d.p) + '<small>/10</small></span>' +
+            '</button>';
+          }).join('') +
+        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。分数表示这个方面现在的需要强度。</p></div>' +
         '<div class="dim-grid">' + ordered.map(function (d, i) { return dimCardHTML(d, topIds, i + 1); }).join('') + '</div>' +
       '</div>' +
       (notes.length ? '<div class="notice" style="margin-top:16px"><span>ⓘ</span><div>' + notes.join(' ') + '</div></div>' : '') +
@@ -912,7 +919,8 @@
     (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>不用被迫社交，但仍有一点一起做事</p></div>' + altHTML(socialFriendly, '不太用社交') + '</section>' : '') +
     favoriteHTML +
     '<section class="panel" id="recommendations">' +
-      '<div class="section-head"><h2>为你推荐</h2><p>全部 ' + GAMES.length + ' 款统一库</p></div>' +
+      '<div class="section-head"><h2>为你推荐</h2><p>平台：' + platformText(state.practical.platforms) + ' · 共 ' + info.poolSize + ' 款</p></div>' +
+      (info.poolSize === 0 ? '<div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>你选择的平台暂时没有匹配游戏；换一个平台，或先不选平台。</div></div>' : '') +
       '<div class="result-tools">' +
         '<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="search-input" id="result-search" type="search" placeholder="搜索并加入一款你喜欢的游戏…" value="' + esc(state.resultQuery) + '" autocomplete="off"></div>' +
         '<div class="result-search-results" id="result-search-results" hidden></div>' +
@@ -941,13 +949,15 @@
           }).join('') +
         '</div>' +
         '<div class="filter-row"><span class="filter-label">类型</span><span id="genre-chips">' + genreChipsHTML() + '</span></div>' +
+        '<div class="filter-row"><span class="filter-label">按方面排行</span><span id="dimension-chips">' + dimensionChipsHTML() + '</span></div>' +
+        '<div class="field-help" style="margin-top:-2px">选 1–2 个方面；选两个时按两项合计分从高到低排。按方面排行时，下面的“排序”不生效。</div>' +
         '<div class="filter-row"><span class="filter-label">排序</span><select class="select compact-select" id="library-sort" aria-label="游戏排序">' +
           [['default', '默认'], ['new', '最新'], ['short', '单局短'], ['easy', '难度低'], ['name', '名字']].map(function (o) {
             return '<option value="' + o[0] + '"' + (state.librarySort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') +
         '</select></div>' +
       '</div>' +
-     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；全部按玩法和模式检查过；详情可看数据把握</p></div>' +
+     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；按方面排行可选 1–2 个，选两个时按合计分排序；详情可看数据把握</p></div>' +
       '<div class="game-grid" id="game-grid"></div>' +
     '</section>';
   }
@@ -964,6 +974,13 @@
       }).join('');
   }
 
+  function dimensionChipsHTML() {
+    return '<button class="filter-chip dim-filter ' + (state.libraryDims.length === 0 ? 'selected' : '') + '" data-filter-dim="all">清除</button>' +
+      DIMS.map(function (d) {
+        return '<button class="filter-chip dim-filter ' + (state.libraryDims.indexOf(d.id) >= 0 ? 'selected' : '') + '" data-filter-dim="' + d.id + '" style="--dim:' + d.color + '"><i class="dim-tag-dot" style="background:' + d.color + '"></i>' + d.name + '</button>';
+      }).join('');
+  }
+
   function filteredGames() {
     const q = state.libraryQuery.trim().toLowerCase();
     const list = GAMES.filter(function (g) {
@@ -977,7 +994,14 @@
       const hay = [g.name, g.en, g.year, (g.genres || []).join(' '), (g.tone || []).join(' '), g.tagline].join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
     });
-    if (state.librarySort === 'new') list.sort(function (a, b) { return b.year - a.year; });
+    if (state.libraryDims.length) {
+      const ids = state.libraryDims.map(function (id) { return DIM_INDEX[id]; });
+      list.sort(function (a, b) {
+        const sa = ids.reduce(function (sum, i) { return sum + a.g[i]; }, 0);
+        const sb = ids.reduce(function (sum, i) { return sum + b.g[i]; }, 0);
+        return sb - sa;
+      });
+    } else if (state.librarySort === 'new') list.sort(function (a, b) { return b.year - a.year; });
     else if (state.librarySort === 'short') {
       const rank = { '短': 0, '中': 1, '无固定': 1.5, '长': 2 };
       list.sort(function (a, b) { return (rank[a.session] == null ? 3 : rank[a.session]) - (rank[b.session] == null ? 3 : rank[b.session]); });
@@ -993,6 +1017,10 @@
       '<span class="game-title">' + esc(g.name) + '</span><span class="en">' + esc(g.en) + '</span>' +
       '<span class="meta">' + g.year + ' · ' + platformsText(g.platforms) + '</span>' +
       '<span class="top-dims">' + top.map(function (x) { return '<span class="mini-tag dim-tag" role="button" tabindex="0" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '12"><i class="dim-tag-dot" style="background:' + x.d.color + '"></i>' + x.d.name + '</span>'; }).join('') + '</span>' +
+      (state.libraryDims.length ? '<span class="dim-score-row">' + state.libraryDims.map(function (id) {
+        const d = DIM_BY_ID[id]; const i = DIM_INDEX[id];
+        return '<span class="dim-score" style="border-color:' + d.color + ';background:' + d.color + '12"><i style="background:' + d.color + '"></i>' + d.name + ' <b>' + g.g[i] + '</b></span>';
+      }).join('') + '</span>' : '') +
     '</button>';
   }
 
@@ -1003,7 +1031,10 @@
     const list = filteredGames();
     grid.innerHTML = list.length ? list.map(gameCardHTML).join('') :
       '<div class="empty" style="grid-column:1/-1"><b>没有找到匹配的游戏</b><p>试试减少筛选条件，或换一个关键词。</p></div>';
-    if (count) count.textContent = '显示 ' + list.length + ' / ' + GAMES.length + ' 款';
+    if (count) {
+      const dimNames = state.libraryDims.map(function (id) { return DIM_BY_ID[id].name; });
+      count.textContent = (dimNames.length ? '按「' + dimNames.join(' + ') + '」排行 · ' : '') + '显示 ' + list.length + ' / ' + GAMES.length + ' 款';
+    }
   }
 
   function aboutHTML() {
@@ -1233,7 +1264,7 @@
 
   function encodeShare() {
     const digits = state.answers.map(function (v) { return v === 'na' ? '6' : (v == null ? '0' : String(v)); }).join('');
-    const dev = { any: 'a', pc: 'p', ps: 's', xb: 'x', ns: 'n', console: 'c', mobile: 'm' }[state.practical.device] || 'a';
+    const dev = state.practical.platforms.length ? state.practical.platforms.map(function (x) { return ({ pc: 'p', ps: 's', xb: 'x', ns: 'n', mobile: 'm', vr: 'v' })[x] || ''; }).join('') : 'a';
     const time = { fragmented: 'f', evening: 'e', long: 'b', unknown: 'u' }[state.practical.time] || 'u';
     const mask = 0;
     const num = function (id) { return String(parseInt(String(id).replace(/^g/, ''), 10)); };
@@ -1243,9 +1274,26 @@
     return 'v3-' + digits + '-' + dev + '.' + time + '.' + mask.toString(16) + '~' + state.visibleRecs + '~' + removed + '~' + added + '~' + favorite;
   }
 
+  function sanitizePlatforms(list) {
+    if (!Array.isArray(list)) return [];
+    const valid = PLATFORM_OPTIONS.map(function (o) { return o.id; });
+    return list.filter(function (x, i, arr) { return valid.indexOf(x) >= 0 && arr.indexOf(x) === i; });
+  }
+
+  function decodePlatforms(chars) {
+    const out = [];
+    String(chars || '').split('').forEach(function (ch) {
+      if (ch === 'a') return;
+      if (ch === 'c') { out.push('ps', 'xb', 'ns'); return; }
+      const map = { p: 'pc', s: 'ps', x: 'xb', n: 'ns', m: 'mobile', v: 'vr' };
+      if (map[ch]) out.push(map[ch]);
+    });
+    return out.filter(function (v, i, arr) { return arr.indexOf(v) === i; });
+  }
+
   function parseCode(code) {
     const raw = String(code || '').trim();
-    const v3 = new RegExp('^v3-([0-6]{' + ITEMS.length + '})-([apcmsxn])\\.([feblmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)(?:~f?(\\d+))?$');
+    const v3 = new RegExp('^v3-([0-6]{' + ITEMS.length + '})-([apcmsxnv]+)\\.([feblmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)(?:~f?(\\d+))?$');
     const m3 = raw.match(v3);
     if (m3) {
       const ids = function (s) {
@@ -1254,7 +1302,7 @@
       return {
         answers: m3[1].split('').map(function (c) { return c === '6' ? 'na' : c === '0' ? null : Number(c); }),
         practical: {
-          device: { a: 'any', p: 'pc', s: 'ps', x: 'xb', n: 'ns', c: 'console', m: 'mobile' }[m3[2]] || 'any',
+          platforms: decodePlatforms(m3[2]),
           time: { f: 'fragmented', e: 'evening', b: 'long', l: 'fragmented', m: 'evening', h: 'long', u: 'unknown' }[m3[3]] || 'unknown'
         },
         visibleRecs: clamp(Number(m3[5]) || 10, 1, 20),
@@ -1263,13 +1311,13 @@
         favoriteId: (m3[8] && Number(m3[8]) >= 1 && Number(m3[8]) <= GAMES.length) ? 'g' + String(Number(m3[8])).padStart(3, '0') : null
       };
     }
-    const v2 = new RegExp('^v2-([0-6]{' + ITEMS.length + '})-([apcmsxn])\\.([lmhu])\\.([0-9a-f])$');
+    const v2 = new RegExp('^v2-([0-6]{' + ITEMS.length + '})-([apcmsxnv]+)\\.([lmhu])\\.([0-9a-f])$');
     const m = raw.match(v2);
     if (!m) return null;
     return {
       answers: m[1].split('').map(function (c) { return c === '6' ? 'na' : c === '0' ? null : Number(c); }),
       practical: {
-        device: { a: 'any', p: 'pc', s: 'ps', x: 'xb', n: 'ns', c: 'console', m: 'mobile' }[m[2]] || 'any',
+        platforms: decodePlatforms(m[2]),
         time: { l: 'fragmented', m: 'evening', h: 'long', u: 'unknown' }[m[3]] || 'unknown'
       },
       visibleRecs: 10,
@@ -1372,7 +1420,7 @@
       ctx.fillText(d.name, 104, y);
       ctx.fillStyle = '#6f675c';
       ctx.font = '400 19px "PingFang SC","Microsoft YaHei",sans-serif';
-      ctx.fillText('需求：' + needWord(d.p), 250, y);
+      ctx.fillText('需求：' + fmt1(d.p) + '/10', 250, y);
       ctx.fillStyle = '#e2d8c8'; ctx.fillRect(540, y - 14, 400, 10);
       ctx.fillStyle = d.color; ctx.fillRect(540, y - 14, 400 * (d.p / 10), 10);
       y += 44;
@@ -1538,8 +1586,14 @@
         const n = Number(v);
         return (v !== null && v !== undefined && v !== '' && Number.isFinite(n) && n >= 1 && n <= 5) ? n : null;
       });
-      state.practical = Object.assign({ device: 'any', time: 'unknown' }, s.practical || {});
-      state.practical.time = ({ fragmented: 'fragmented', low: 'fragmented', mid: 'evening', evening: 'evening', high: 'long', long: 'long', unknown: 'unknown' })[state.practical.time] || 'unknown';
+      const sp = s.practical || {};
+      state.practical = { platforms: [], time: 'unknown' };
+      if (Array.isArray(sp.platforms)) state.practical.platforms = sanitizePlatforms(sp.platforms);
+      else if (sp.device && sp.device !== 'any') {
+        if (sp.device === 'console') state.practical.platforms = ['ps', 'xb', 'ns'];
+        else state.practical.platforms = sanitizePlatforms([sp.device]);
+      }
+      state.practical.time = ({ fragmented: 'fragmented', low: 'fragmented', mid: 'evening', evening: 'evening', high: 'long', long: 'long', unknown: 'unknown' })[sp.time] || 'unknown';
       state.quizSection = clamp(Number(s.quizSection) || 0, 0, SECTIONS.length - 1);
       state.startedAt = s.startedAt || null;
       state.completedAt = s.completedAt || null;
@@ -1559,7 +1613,7 @@
   function resetAll() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
     state.answers = Array(ITEMS.length).fill(null);
-    state.practical = { device: 'any', time: 'unknown' };
+    state.practical = { platforms: [], time: 'unknown' };
     state.quizSection = 0;
     state.startedAt = null;
     state.completedAt = null;
@@ -1921,7 +1975,6 @@
         return;
       }
       if (action === 'export-image') { exportImage(); return; }
-      if (action === 'print') { window.print(); return; }
       if (action === 'restart') {
         if (window.confirm('重新开始会清空当前答案，确定吗？')) resetAll();
         return;
@@ -1932,11 +1985,33 @@
     if (practicalEl) {
       const group = practicalEl.getAttribute('data-practical');
       const value = practicalEl.getAttribute('data-value');
+      if (group === 'platform') {
+        const i = state.practical.platforms.indexOf(value);
+        if (i >= 0) state.practical.platforms.splice(i, 1);
+        else state.practical.platforms.push(value);
+        practicalEl.classList.toggle('selected');
+        save();
+        return;
+      }
       state.practical[group] = value;
       const parent = practicalEl.parentElement;
       if (parent) parent.querySelectorAll('[data-practical="' + group + '"]').forEach(function (b) { b.classList.remove('selected'); });
       practicalEl.classList.add('selected');
       save();
+      return;
+    }
+
+    const dimFilterEl = e.target.closest('[data-filter-dim]');
+    if (dimFilterEl) {
+      const value = dimFilterEl.getAttribute('data-filter-dim');
+      if (value === 'all') state.libraryDims = [];
+      else if (state.libraryDims.indexOf(value) >= 0) state.libraryDims = state.libraryDims.filter(function (x) { return x !== value; });
+      else {
+        state.libraryDims.push(value);
+        if (state.libraryDims.length > 2) state.libraryDims.shift();
+      }
+      render();
+      window.scrollTo(0, 0);
       return;
     }
 
