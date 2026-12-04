@@ -119,6 +119,10 @@
     visibleRecs: 10,
     removedIds: [],
     addedIds: [],
+    favoriteId: null,
+    favoriteName: '',
+    favoriteShare: false,
+    favoriteQuery: '',
     resultQuery: '',
     gameOverrides: {},
     libraryQuery: '',
@@ -488,6 +492,45 @@
     }).join('') : '<p class="small muted" style="padding:10px 2px">没有找到；试试英文名或类型。</p>';
   }
 
+  function favoriteGame() {
+    return state.favoriteId ? getGame(state.favoriteId) : null;
+  }
+
+  function favoriteSelectedHTML() {
+    const g = favoriteGame();
+    if (g) {
+      return '<div class="favorite-selected"><div><b>' + esc(g.name) + '</b><span class="tiny muted">' + g.year + ' · ' + platformsText(g.platforms) + '</span></div>' +
+        '<div class="favorite-actions"><label class="inline-check"><input type="checkbox" id="favorite-share"' + (state.favoriteShare ? ' checked' : '') + '> 分享结果时带上这款</label><button type="button" class="btn tiny ghost" data-action="clear-favorite">换一款</button></div>' +
+        '<p class="tiny muted">只作结果页参照，不改变九维结果，也不改变推荐排序。</p></div>';
+    }
+    if (state.favoriteName) {
+      return '<div class="favorite-selected"><div><b>' + esc(state.favoriteName) + '</b><span class="tiny muted">库里暂未收录，不能评分</span></div>' +
+        '<div class="favorite-actions"><button type="button" class="btn tiny ghost" data-action="clear-favorite">换一款</button></div>' +
+        '<p class="tiny muted">它只作参照，不会进入推荐，也不会改变评分。</p></div>';
+    }
+    return '<p class="favorite-empty">不填也可以。填了只会多一张“你最近喜欢”的参照卡，不影响结果。</p>';
+  }
+
+  function renderFavoriteSearch() {
+    const input = document.getElementById('favorite-search');
+    const box = document.getElementById('favorite-results');
+    if (!input || !box) return;
+    const q = input.value.trim().toLowerCase();
+    state.favoriteQuery = input.value;
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    const results = GAMES.filter(function (g) {
+      const hay = [g.name, g.en, (g.genres || []).join(' '), (g.tone || []).join(' '), g.tagline].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    }).slice(0, 8);
+    box.hidden = false;
+    box.innerHTML = results.map(function (g) {
+      return '<button type="button" class="result-search-item" data-action="pick-favorite" data-game="' + g.id + '">' +
+        '<span><b>' + esc(g.name) + '</b><small>' + g.year + ' · ' + platformsText(g.platforms) + ' · ' + (g.genres || []).slice(0, 2).map(esc).join(' / ') + '</small></span>' +
+        '<em>选这款</em>' +
+      '</button>';
+    }).join('') + '<button type="button" class="result-search-item" data-action="pick-favorite-text"><span><b>' + (results.length ? '没找到？' : '库里没有？') + '记下“' + esc(input.value.trim()) + '”</b><small>只作文字参照，不能评分</small></span><em>记下</em></button>';
+  }
+
   /* ---------------- result text ---------------- */
 
   function orderedNeedDims(p) {
@@ -614,6 +657,11 @@
             return '<button class="choice ' + (d.time === o.id ? 'selected' : '') + '" data-practical="time" data-value="' + o.id + '">' + o.label + '</button>';
           }).join('') +
         '</div><div class="field-help">选最接近你平时的情况；不确定也可以跳过。</div></div>' +
+        '<div class="field favorite-field"><div class="field-label"><b>最近最喜欢 / 最常玩的一款游戏？</b><span>可跳过；只作结果页参照，不影响评分</span></div>' +
+          '<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="search-input" id="favorite-search" type="search" placeholder="搜一款你最近喜欢的游戏…" value="' + esc(state.favoriteQuery) + '" autocomplete="off"></div>' +
+          '<div class="result-search-results" id="favorite-results" hidden></div>' +
+          '<div id="favorite-selected">' + favoriteSelectedHTML() + '</div>' +
+        '</div>' +
         '<hr class="divider">' +
         '<div class="btn-row"><button class="btn primary" data-action="begin-quiz">进入问卷</button><button class="btn ghost" data-action="skip-practical">跳过，直接开始</button></div>' +
       '</div>' +
@@ -789,6 +837,28 @@
     const curated = state.removedIds.length > 0 || state.addedIds.length > 0 || state.visibleRecs > 10;
     const lowPressure = p.d8 >= 7 ? state.matches.filter(function (m) { return m.load <= 4 && m.rank <= 30 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
     const socialFriendly = p.d9 >= 7 ? state.matches.filter(function (m) { return m.g[8] <= 4 && m.g[2] >= 5 && m.rank <= 40 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
+    const fav = state.favoriteId ? ensureScoredGame(state.favoriteId) : null;
+    const favInList = fav ? visible.some(function (m) { return m.id === fav.id; }) : false;
+    let favoriteHTML = '';
+    if (fav) {
+      const favNeeds = fav.topDims.map(function (x) {
+        return '<span class="need-tag" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + strengthWord(Math.min(x.g, x.d.p)) + '</em></span>';
+      }).join('');
+      favoriteHTML = '<section class="panel favorite-panel" id="favorite-panel">' +
+        '<div class="section-head"><h2>你最近喜欢：' + esc(fav.name) + '</h2><p>只作参照，不改变你的需求结果，也不改变推荐排序</p></div>' +
+        '<div class="favorite-card">' +
+          '<div class="favorite-top"><div><b>' + esc(fav.name) + '</b><span class="tiny muted">' + esc(fav.en) + ' · ' + fav.year + ' · ' + platformsText(fav.platforms) + '</span></div><div class="rec-fit"><b>' + fav.display + '</b><span>匹配分 · 参照</span></div></div>' +
+          '<div class="rec-needs">' + favNeeds + '</div>' +
+          '<p class="small muted" style="margin:8px 0 0">你当前最需要：' + topNeeds.map(function (d) { return d.name; }).join('、') + '。这款游戏最补的是上面几项；它可能补的是你“喜欢”的部分，不一定是你现在最缺的部分。</p>' +
+          '<div class="favorite-actions">' + (favInList ? '<span class="chip">已在当前推荐列表</span>' : '<button type="button" class="btn tiny" data-action="add-result-game" data-game="' + fav.id + '">加入当前列表</button>') + '<label class="inline-check"><input type="checkbox" id="favorite-share"' + (state.favoriteShare ? ' checked' : '') + '> 分享结果时带上这款</label></div>' +
+        '</div>' +
+      '</section>';
+    } else if (state.favoriteName) {
+      favoriteHTML = '<section class="panel favorite-panel" id="favorite-panel">' +
+        '<div class="section-head"><h2>你最近喜欢</h2><p>只作参照，不改变推荐</p></div>' +
+        '<div class="favorite-card"><b>' + esc(state.favoriteName) + '</b><p class="small muted" style="margin:6px 0 0">库里暂时没有这款，所以不能评分；它不会进入推荐，也不会改变结果。</p></div>' +
+      '</section>';
+    }
 
     return '<section class="result-hero page">' +
       '<p class="eyebrow">你现在最需要什么</p>' +
@@ -840,6 +910,7 @@
     '</section>' +
     (lowPressure.length ? '<section class="panel"><div class="section-head"><h2>压力大时更轻松的选择</h2><p>给现在压力偏高的你</p></div>' + altHTML(lowPressure, '压力较小') + '</section>' : '') +
     (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>不用被迫社交，但仍有一点一起做事</p></div>' + altHTML(socialFriendly, '不太用社交') + '</section>' : '') +
+    favoriteHTML +
     '<section class="panel" id="recommendations">' +
       '<div class="section-head"><h2>为你推荐</h2><p>全部 ' + GAMES.length + ' 款统一库</p></div>' +
       '<div class="result-tools">' +
@@ -1010,6 +1081,7 @@
       if (!state.selectedGameId && state.matches[0]) state.selectedGameId = state.matches[0].id;
     }
     state.addedIds.forEach(function (id) { ensureScoredGame(id); });
+    if (state.favoriteId) ensureScoredGame(state.favoriteId);
     if (!state.selectedGameId || !visibleMatches().some(function (m) { return m.id === state.selectedGameId; })) {
       state.selectedGameId = visibleMatches()[0] ? visibleMatches()[0].id : null;
     }
@@ -1167,12 +1239,13 @@
     const num = function (id) { return String(parseInt(String(id).replace(/^g/, ''), 10)); };
     const removed = state.removedIds.map(num).filter(function (x) { return x !== 'NaN'; }).join(',') || '0';
     const added = state.addedIds.map(num).filter(function (x) { return x !== 'NaN'; }).join(',') || '0';
-    return 'v3-' + digits + '-' + dev + '.' + time + '.' + mask.toString(16) + '~' + state.visibleRecs + '~' + removed + '~' + added;
+    const favorite = (state.favoriteShare && state.favoriteId) ? ('f' + String(parseInt(state.favoriteId.replace(/^g/, ''), 10))) : '0';
+    return 'v3-' + digits + '-' + dev + '.' + time + '.' + mask.toString(16) + '~' + state.visibleRecs + '~' + removed + '~' + added + '~' + favorite;
   }
 
   function parseCode(code) {
     const raw = String(code || '').trim();
-    const v3 = new RegExp('^v3-([0-6]{' + ITEMS.length + '})-([apcmsxn])\\.([feblmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)$');
+    const v3 = new RegExp('^v3-([0-6]{' + ITEMS.length + '})-([apcmsxn])\\.([feblmhu])\\.([0-9a-f])~(\\d{1,2})~([0-9,]+)~([0-9,]+)(?:~f?(\\d+))?$');
     const m3 = raw.match(v3);
     if (m3) {
       const ids = function (s) {
@@ -1186,7 +1259,8 @@
         },
         visibleRecs: clamp(Number(m3[5]) || 10, 1, 20),
         removedIds: ids(m3[6]),
-        addedIds: ids(m3[7])
+        addedIds: ids(m3[7]),
+        favoriteId: (m3[8] && Number(m3[8]) >= 1 && Number(m3[8]) <= GAMES.length) ? 'g' + String(Number(m3[8])).padStart(3, '0') : null
       };
     }
     const v2 = new RegExp('^v2-([0-6]{' + ITEMS.length + '})-([apcmsxn])\\.([lmhu])\\.([0-9a-f])$');
@@ -1200,7 +1274,8 @@
       },
       visibleRecs: 10,
       removedIds: [],
-      addedIds: []
+      addedIds: [],
+      favoriteId: null
     };
   }
 
@@ -1218,6 +1293,10 @@
     state.visibleRecs = parsed.visibleRecs || 10;
     state.removedIds = parsed.removedIds || [];
     state.addedIds = parsed.addedIds || [];
+    state.favoriteId = parsed.favoriteId || null;
+    state.favoriteName = state.favoriteId ? (getGame(state.favoriteId) || {}).name || '' : '';
+    state.favoriteShare = !!state.favoriteId;
+    state.favoriteQuery = '';
     state.resultQuery = '';
     state.screen = 'result';
     state.shareMode = true;
@@ -1439,7 +1518,10 @@
         completedAt: state.completedAt,
         visibleRecs: state.visibleRecs,
         removedIds: state.removedIds,
-        addedIds: state.addedIds
+        addedIds: state.addedIds,
+        favoriteId: state.favoriteId,
+        favoriteName: state.favoriteName,
+        favoriteShare: state.favoriteShare
       }));
     } catch (e) { /* localStorage can be unavailable under file:// */ }
   }
@@ -1465,6 +1547,10 @@
       const validId = function (id) { return typeof id === 'string' && /^g\d{3}$/.test(id) && !!getGame(id); };
       state.removedIds = Array.isArray(s.removedIds) ? s.removedIds.filter(validId) : [];
       state.addedIds = Array.isArray(s.addedIds) ? s.addedIds.filter(validId) : [];
+      state.favoriteId = validId(s.favoriteId) ? s.favoriteId : null;
+      state.favoriteName = state.favoriteId ? (getGame(state.favoriteId) || {}).name : (typeof s.favoriteName === 'string' ? s.favoriteName.slice(0, 80) : '');
+      state.favoriteShare = !!s.favoriteShare;
+      state.favoriteQuery = '';
       state.savedLoaded = true;
       return true;
     } catch (e) { return false; }
@@ -1485,6 +1571,10 @@
     state.shareMode = false;
     state.screen = 'home';
     clearCuration();
+    state.favoriteId = null;
+    state.favoriteName = '';
+    state.favoriteShare = false;
+    state.favoriteQuery = '';
     render();
     window.scrollTo(0, 0);
   }
@@ -1502,6 +1592,10 @@
     state.shareMode = false;
     state.screen = 'practical';
     clearCuration();
+    state.favoriteId = null;
+    state.favoriteName = '';
+    state.favoriteShare = false;
+    state.favoriteQuery = '';
     save();
     render();
     window.scrollTo(0, 0);
@@ -1658,6 +1752,38 @@
         save();
         return;
       }
+      if (action === 'pick-favorite') {
+        const g = getGame(actionEl.getAttribute('data-game'));
+        if (!g) return;
+        state.favoriteId = g.id;
+        state.favoriteName = g.name;
+        state.favoriteShare = false;
+        state.favoriteQuery = '';
+        save();
+        render();
+        return;
+      }
+      if (action === 'pick-favorite-text') {
+        const input = document.getElementById('favorite-search');
+        const name = input ? input.value.trim() : '';
+        if (!name) return;
+        state.favoriteId = null;
+        state.favoriteName = name.slice(0, 80);
+        state.favoriteShare = false;
+        state.favoriteQuery = '';
+        save();
+        render();
+        return;
+      }
+      if (action === 'clear-favorite') {
+        state.favoriteId = null;
+        state.favoriteName = '';
+        state.favoriteShare = false;
+        state.favoriteQuery = '';
+        save();
+        render();
+        return;
+      }
       if (action === 'start') { startNew(); return; }
       if (action === 'resume') { state.screen = answeredCount() === ITEMS.length ? 'result' : 'quiz'; render(); window.scrollTo(0, 0); return; }
       if (action === 'view-saved') { ensureResult(); state.screen = 'result'; render(); window.scrollTo(0, 0); return; }
@@ -1781,7 +1907,7 @@
         const isFile = location.protocol === 'file:';
         const payload = isFile ? code : (location.href.split('#')[0] + '#r=' + code);
         copyText(payload).then(function () {
-          showToast(isFile ? '结果码已复制（含答案和当前列表）；只想发清单可用“只复制清单”' : '链接已复制（含答案和当前列表）；只想发清单可用“只复制清单”');
+          showToast(isFile ? '结果码已复制（含答案、当前列表和你勾选的最近喜欢）；只想发清单可用“只复制清单”' : '链接已复制（含答案、当前列表和你勾选的最近喜欢）；只想发清单可用“只复制清单”');
         }).catch(function () {
           window.prompt(isFile ? '复制这个结果码' : '复制这个结果链接', payload);
         });
@@ -1850,6 +1976,12 @@
       return;
     }
 
+    if (e.target.id === 'favorite-share') {
+      state.favoriteShare = e.target.checked;
+      save();
+      return;
+    }
+
     if (e.target.id === 'library-sort') {
       state.librarySort = e.target.value;
       renderLibraryGrid();
@@ -1868,6 +2000,11 @@
     if (range) {
       const out = range.parentElement.querySelector('b');
       if (out) out.textContent = range.value;
+      return;
+    }
+    if (e.target.id === 'favorite-search') {
+      state.favoriteQuery = e.target.value;
+      renderFavoriteSearch();
       return;
     }
     if (e.target.id === 'result-search') {

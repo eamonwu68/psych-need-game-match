@@ -410,6 +410,19 @@ p { margin: 0 0 12px; }
 .quiz-footer .progress-mini { color: var(--faint); font-size: 11px; text-align: center; flex: 1; }
 
 /* ---------- result ---------- */
+.favorite-panel { border-color: #d9c9b2; background: #fffdf8; }
+.favorite-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.favorite-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.favorite-top b { display: block; font-size: 17px; }
+.favorite-top .rec-fit { padding-top: 0; }
+.favorite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.favorite-selected { margin-top: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.favorite-selected > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.favorite-selected b { font-size: 14px; }
+.favorite-selected .favorite-actions { margin-top: 6px; }
+.favorite-empty { margin: 8px 0 0; color: var(--faint); font-size: 12px; }
+.favorite-field { margin-top: 14px; }
+
 .result-hero { padding: 26px 0 6px; }
 .result-hero h1 { font-size: clamp(30px, 5vw, 54px); margin-bottom: 12px; }
 .result-hero .lede { max-width: 820px; }
