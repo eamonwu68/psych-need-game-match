@@ -420,6 +420,21 @@ p { margin: 0 0 12px; }
 .quiz-footer .progress-mini { color: var(--faint); font-size: 11px; text-align: center; flex: 1; }
 
 /* ---------- result ---------- */
+.profile-summary-single { grid-template-columns: minmax(0, 1fr); }
+.profile-lead-wide { padding: 16px 18px; }
+.dim-strip-wrap { margin-top: 2px; }
+.dim-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.dim-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--ink); font-family: inherit; font-size: 11px; cursor: pointer;
+}
+.dim-pill:hover { border-color: var(--line-strong); background: #fffefa; }
+.dim-pill-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.dim-pill b { font-weight: 600; }
+.dim-pill-score { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dim-pill em { color: var(--faint); font-style: normal; font-size: 9px; }
+
 .favorite-list { display: grid; gap: 10px; }
 .favorite-row { padding: 12px; }
 .favorite-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
@@ -550,9 +565,7 @@ p { margin: 0 0 12px; }
   gap: 10px;
   margin: 12px 0 2px;
 }
-.radar-summary > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
-.radar-summary p { margin: 5px 0 0; font-size: 15px; font-weight: 650; line-height: 1.45; }
-.radar-wrap { max-width: 540px; margin: 6px auto 0; }
+.radar-wrap { max-width: 310px; margin: 3px auto 0; }
 .radar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 2px; color: var(--muted); font-size: 12px; }
 .radar-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend-swatch { width: 12px; height: 12px; border-radius: 3px; }
@@ -1716,6 +1729,15 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
     '</section>';
   }
 
+  function dimPillHTML(d) {
+    return '<button type="button" class="dim-pill' + (d.isModerator ? ' mod' : '') + '" data-action="dim-info" data-dim="' + d.id + '" aria-label="查看「' + d.name + '」是什么意思">' +
+      '<span class="dim-pill-dot" style="background:' + d.color + '"></span>' +
+      '<b>' + d.name + '</b>' +
+      '<span class="dim-pill-score">' + fmt1(d.p) + '</span>' +
+      (d.isModerator ? '<em>调节</em>' : '') +
+    '</button>';
+  }
+
   function dimCardHTML(d, topIds, rank) {
     const isTop = topIds.indexOf(d.id) >= 0;
     const rankText = d.isModerator ? '调节' : String(rank).padStart(2, '0');
@@ -1729,14 +1751,15 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
   }
 
   function radarSVG(p, game) {
-    const cx = 200, cy = 178, R = 112;
+    const cx = 170, cy = 150, R = 92;
     const axes = p.core;
     const angles = axes.map(function (_, i) { return -Math.PI / 2 + i * 2 * Math.PI / axes.length; });
     function pt(v, i) { return [cx + R * (v / 10) * Math.cos(angles[i]), cy + R * (v / 10) * Math.sin(angles[i])]; }
     function ring(v) { return axes.map(function (_, i) { return pt(v, i).join(','); }).join(' '); }
     function poly(vals) { return vals.map(function (v, i) { return pt(v, i).join(','); }).join(' '); }
-    const covered = axes.map(function (d, i) { return game ? Math.min(game.g[i], d.p) : 0; });
-    let s = '<svg viewBox="0 0 400 356" role="img" aria-label="这款游戏能补上多少需求">';
+    const need = axes.map(function (d) { return d.p; });
+    const supply = axes.map(function (d, i) { return game ? game.g[i] : 0; });
+    let s = '<svg viewBox="0 0 340 300" role="img" aria-label="橙色是你的需要，蓝色是这款游戏能给的强度">';
     [2.5, 5, 7.5, 10].forEach(function (v) {
       s += '<polygon points="' + ring(v) + '" fill="none" stroke="#e2d8c8" stroke-width="1"/>';
     });
@@ -1744,21 +1767,20 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
       const q = pt(10, i);
       s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#e2d8c8" stroke-width="1"/>';
     });
-    s += '<polygon points="' + poly(covered) + '" fill="rgba(47,111,143,0.16)" stroke="#2f6f8f" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<polygon points="' + poly(need) + '" fill="rgba(196,93,6,0.10)" stroke="#c45d06" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<polygon points="' + poly(supply) + '" fill="rgba(47,111,143,0.17)" stroke="#2f6f8f" stroke-width="2" stroke-linejoin="round"/>';
     axes.forEach(function (d, i) {
-      const needPt = pt(d.p, i);
-      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + needPt[0] + '" y2="' + needPt[1] + '" stroke="' + d.color + '" stroke-width="3" stroke-linecap="round" opacity="0.62"/>';
-      s += '<circle cx="' + needPt[0] + '" cy="' + needPt[1] + '" r="4.4" fill="' + d.color + '" stroke="#fffdf8" stroke-width="1.5"/>';
+      const np = pt(need[i], i);
+      const sp = pt(supply[i], i);
+      s += '<circle cx="' + np[0] + '" cy="' + np[1] + '" r="2.4" fill="#c45d06" stroke="#fffdf8" stroke-width="1.2"/>';
+      s += '<circle cx="' + sp[0] + '" cy="' + sp[1] + '" r="2.4" fill="#2f6f8f" stroke="#fffdf8" stroke-width="1.2"/>';
     });
     axes.forEach(function (d, i) {
-      const pp = pt(covered[i], i);
-      s += '<circle cx="' + pp[0] + '" cy="' + pp[1] + '" r="3.2" fill="#2f6f8f"/>';
-      const lx = cx + (R + 26) * Math.cos(angles[i]);
-      const ly = cy + (R + 26) * Math.sin(angles[i]);
+      const lx = cx + (R + 20) * Math.cos(angles[i]);
+      const ly = cy + (R + 20) * Math.sin(angles[i]);
       const anchor = lx < cx - 12 ? 'end' : lx > cx + 12 ? 'start' : 'middle';
       const dy = ly < cy - 8 ? -4 : ly > cy + 8 ? 10 : 3;
-      s += '<text x="' + lx + '" y="' + (ly + dy) + '" font-size="12" font-weight="600" fill="#26221c" text-anchor="' + anchor + '">' + d.name + '</text>';
-      s += '<text x="' + lx + '" y="' + (ly + dy + 13) + '" font-size="10" fill="' + d.color + '" text-anchor="' + anchor + '">' + fmt1(d.p) + '</text>';
+      s += '<text x="' + lx + '" y="' + (ly + dy) + '" font-size="10.5" font-weight="600" fill="#5f584d" text-anchor="' + anchor + '">' + d.name + '</text>';
     });
     s += '</svg>';
     return s;
@@ -1770,8 +1792,8 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
       return { d: d, c: Math.min(game.g[i], d.p) };
     }).sort(function (a, b) { return b.c - a.c; }).slice(0, 3);
     return '<div class="radar-summary" id="radar-summary">' +
-      '<div><span class="eyebrow">你最需要</span><p>' + orderedNeedDims(p).slice(0, 3).map(function (d) { return d.name; }).join('、') + '</p></div>' +
-      '<div><span class="eyebrow blue">这款最补</span><p>' + covered.map(function (x) { return x.d.name; }).join('、') + '</p></div>' +
+      '<span>你最需要：<b>' + orderedNeedDims(p).slice(0, 3).map(function (d) { return d.name; }).join('、') + '</b></span>' +
+      '<span>这款最补：<b>' + covered.map(function (x) { return x.d.name; }).join('、') + '</b></span>' +
     '</div>';
   }
 
@@ -1895,8 +1917,8 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
     '</section>' +
     '<section class="panel" id="profile-panel">' +
       '<div class="section-head"><h2>你现在最需要什么</h2><p>按需要程度排序：越靠前，越需要先回应 · 点方面名称可以看解释</p></div>' +
-      '<div class="profile-summary">' +
-        '<div class="profile-lead"><p class="eyebrow">当前最需要</p><div class="top-need-list">' +
+      '<div class="profile-summary profile-summary-single">' +
+        '<div class="profile-lead profile-lead-wide"><p class="eyebrow">当前最需要</p><div class="top-need-list">' +
           topNeeds.map(function (d, i) {
             return '<button type="button" class="top-need" data-action="dim-info" data-dim="' + d.id + '">' +
               '<span class="top-need-rank">0' + (i + 1) + '</span>' +
@@ -1904,19 +1926,21 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
               '<span class="top-need-score">' + fmt1(d.p) + '</span>' +
             '</button>';
           }).join('') +
-        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。分数只表示这一项现在的相对强度，不是满分制。</p></div>' +
-        '<div class="dim-grid">' + ordered.map(function (d, i) { return dimCardHTML(d, topIds, i + 1); }).join('') + '</div>' +
+        '</div><p class="small muted" style="margin:14px 0 0">这些不是“缺点”，而是此刻更值得被回应的地方。分数只表示这一项现在的相对强度，不是满分制。</p>' +
+        '<div class="dim-strip-wrap"><p class="eyebrow" style="margin-top:16px">其他方面</p><div class="dim-strip">' +
+          ordered.filter(function (d) { return topIds.indexOf(d.id) < 0; }).map(dimPillHTML).join('') +
+        '</div><p class="tiny muted" style="margin-top:7px">点方面名可以看解释；分数只表示这一项的强度。</p></div></div>' +
       '</div>' +
       (notes.length ? '<div class="notice" style="margin-top:16px"><span>ⓘ</span><div>' + notes.join(' ') + '</div></div>' : '') +
     '</section>' +
     '<section class="panel radar-panel" id="radar-panel">' +
-      '<div class="radar-head"><div><h2>你的需要，它能补多少</h2><p class="small muted" style="margin:0">面积越大，表示这款游戏越能补上你现在需要的东西；不是拿游戏和你比高低。</p></div>' +
+      '<div class="radar-head"><div><h2>你的需要，和它能给什么</h2><p class="small muted" style="margin:0">橙色是你的需要，蓝色是这款游戏能给的强度；两张形状越接近，说明越对得上。</p></div>' +
         (selected ? '<select class="select" id="radar-select" aria-label="切换游戏">' + radarOptions + '</select>' : '') +
       '</div>' +
       radarSummaryHTML(p, selected) +
       '<div class="radar-wrap" id="radar-svg-wrap">' + radarSVG(p, selected) + '</div>' +
-      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色面积：能补上多少</span><span><i class="legend-dot-multi"></i>彩色点/线：你有多需要</span><span>不是游戏好坏排名</span></div>' +
-      (selected ? '<p class="radar-note">颜色代表不同的方面；点/线离中心越远，表示你在这方面的需要越强；蓝色面积表示这款游戏能补上的部分。</p>' : '') +
+      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#c45d06"></i>橙色：你的需要</span><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色：这款能给</span><span>不是游戏好坏排名</span></div>' +
+      (selected ? '<p class="radar-note">橙色离中心越远，你越需要；蓝色离中心越远，这款越能给。两张形状越接近，说明越对得上。</p>' : '') +
     '</section>' +
     '<section class="panel" id="advice-panel">' +
       '<div class="section-head"><h2>先处理现实，再选游戏</h2><p>按你的前两位需求生成</p></div>' +
@@ -2754,6 +2778,14 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
 
   /* ---------------- render ---------------- */
 
+  function scrollToInstant(y) {
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+
   function render() {
     let body = '';
     if (state.screen === 'home') body = homeHTML();
@@ -2884,9 +2916,13 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
         state.addedIds = state.addedIds.filter(function (x) { return x !== id; });
         if (state.selectedGameId === id) state.selectedGameId = null;
         save();
+        const oldPanel = document.getElementById('recommendations');
+        const oldTop = oldPanel ? oldPanel.getBoundingClientRect().top : null;
+        const oldY = window.scrollY;
         render();
-        const panel = document.getElementById('recommendations');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const newPanel = document.getElementById('recommendations');
+        const targetY = oldTop !== null && newPanel ? oldY + (newPanel.getBoundingClientRect().top - oldTop) : oldY;
+        scrollToInstant(targetY);
         showToast('已从当前结果中移除');
         return;
       }
@@ -2902,9 +2938,13 @@ window.APP_DATA = {"version":"4.0","generated":"2026-12-04","mode":"standard","m
         if (state.addedIds.indexOf(id) < 0) state.addedIds.push(id);
         state.resultQuery = '';
         save();
+        const oldPanel = document.getElementById('recommendations');
+        const oldTop = oldPanel ? oldPanel.getBoundingClientRect().top : null;
+        const oldY = window.scrollY;
         render();
-        const panel = document.getElementById('recommendations');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const newPanel = document.getElementById('recommendations');
+        const targetY = oldTop !== null && newPanel ? oldY + (newPanel.getBoundingClientRect().top - oldTop) : oldY;
+        scrollToInstant(targetY);
         showToast('已加入当前结果');
         return;
       }
