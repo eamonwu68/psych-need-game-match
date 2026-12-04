@@ -1,0 +1,586 @@
+{
+  "version": "4.0",
+  "title": "心理匮乏 × 游戏匹配",
+  "subtitle": "一份从真实匮乏出发的游戏选择问卷",
+  "timeAnchor": "以下“现状”题请以过去两周的实际情况为准；“渴望”题请按你内心真实的愿望作答，不必考虑是否现实、是否应该。",
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "胜任感",
+      "sub": "成长与成就",
+      "playerDesc": "你对自己能否成长、掌握技能、获得成就反馈的感受。",
+      "gameDesc": "游戏是否提供清晰的成长、掌握与成就反馈。",
+      "color": "#e07a5f"
+    },
+    {
+      "id": "D2",
+      "name": "自主性",
+      "sub": "选择与掌控",
+      "playerDesc": "你对自己能否自由选择、掌控生活节奏的感受。",
+      "gameDesc": "游戏允许玩家自由选择目标、路线与玩法的程度。",
+      "color": "#3d85c6"
+    },
+    {
+      "id": "D3",
+      "name": "归属连接",
+      "sub": "陪伴与归属",
+      "playerDesc": "你与被理解、被陪伴、属于某个群体的距离。",
+      "gameDesc": "游戏提供合作、社群与归属场景的强度。",
+      "color": "#e76f9a"
+    },
+    {
+      "id": "D4",
+      "name": "意义感",
+      "sub": "方向与使命",
+      "playerDesc": "你对方向、使命、自己的行动是否有价值的感受。",
+      "gameDesc": "游戏是否提供使命、叙事重量与世界影响力。",
+      "color": "#8e7cc3"
+    },
+    {
+      "id": "D5",
+      "name": "身份表达",
+      "sub": "真实与创造",
+      "playerDesc": "你能否做真实的自己、表达喜好与创造独特事物。",
+      "gameDesc": "游戏是否允许玩家塑造形象、流派与独特表达。",
+      "color": "#f2b134"
+    },
+    {
+      "id": "D6",
+      "name": "秩序可控",
+      "sub": "结构与可预测",
+      "playerDesc": "你的生活是否清晰、可预测、可整理。",
+      "gameDesc": "游戏规则是否清晰、可预测、可控。",
+      "color": "#4e9f6e"
+    },
+    {
+      "id": "D7",
+      "name": "刺激新奇",
+      "sub": "新鲜与探索",
+      "playerDesc": "你的生活是否有新鲜感、探索空间和感官唤醒。",
+      "gameDesc": "游戏是否提供探索、随机性、新鲜感与感官强度。",
+      "color": "#ef8354"
+    },
+    {
+      "id": "D8",
+      "name": "情绪调节",
+      "sub": "压力与恢复（调节项）",
+      "playerDesc": "过去两周的焦虑、反刍、压力与恢复能力。",
+      "gameDesc": "游戏让人沉浸、进入心流的强度。",
+      "color": "#5c7cfa"
+    },
+    {
+      "id": "D9",
+      "name": "社交压力",
+      "sub": "评价与回避（调节项）",
+      "playerDesc": "你在社交中被评价、尴尬与回避的程度。",
+      "gameDesc": "游戏对社交的强制程度与社交压力。",
+      "color": "#8d99ae"
+    }
+  ],
+  "items": [
+    {
+      "id": "q01",
+      "dim": "D1",
+      "type": "G",
+      "reverse": false,
+      "text": "过去两周，我常觉得自己的努力没有带来什么看得见的成果。"
+    },
+    {
+      "id": "q02",
+      "dim": "D1",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想找到一个能让我不断变强、看到成长的地方。"
+    },
+    {
+      "id": "q03",
+      "dim": "D1",
+      "type": "G",
+      "reverse": true,
+      "text": "我能从日常做的事情里感受到自己在进步。"
+    },
+    {
+      "id": "q04",
+      "dim": "D1",
+      "type": "W",
+      "reverse": true,
+      "text": "能不能获得成就感，对我来说并不是特别重要。"
+    },
+    {
+      "id": "q05",
+      "dim": "D1",
+      "type": "G",
+      "reverse": false,
+      "text": "遇到难题时，我常觉得无论怎么做都改变不了结果。"
+    },
+    {
+      "id": "q06",
+      "dim": "D1",
+      "type": "W",
+      "reverse": false,
+      "text": "我希望能通过一件有挑战的事证明自己。"
+    },
+    {
+      "id": "q07",
+      "dim": "D1",
+      "type": "G",
+      "reverse": true,
+      "text": "我对自己完成日常任务的能力有信心。"
+    },
+    {
+      "id": "q08",
+      "dim": "D1",
+      "type": "W",
+      "reverse": true,
+      "text": "即使没有等级、分数或奖励，我也无所谓。"
+    },
+    {
+      "id": "q09",
+      "dim": "D2",
+      "type": "G",
+      "reverse": false,
+      "text": "我常觉得自己的时间被别人的安排占满。"
+    },
+    {
+      "id": "q10",
+      "dim": "D2",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想拥有一个可以完全自己做主、不被评判的空间。"
+    },
+    {
+      "id": "q11",
+      "dim": "D2",
+      "type": "G",
+      "reverse": true,
+      "text": "我能自由选择每天先做什么、后做什么。"
+    },
+    {
+      "id": "q12",
+      "dim": "D2",
+      "type": "W",
+      "reverse": true,
+      "text": "别人替我安排好一切，我反而更轻松。"
+    },
+    {
+      "id": "q13",
+      "dim": "D2",
+      "type": "G",
+      "reverse": false,
+      "text": "我常被迫按别人的意愿做事，很少能自己决定。"
+    },
+    {
+      "id": "q14",
+      "dim": "D2",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望能自由决定做什么、怎么做，而不是被任务推着走。"
+    },
+    {
+      "id": "q15",
+      "dim": "D2",
+      "type": "G",
+      "reverse": true,
+      "text": "即使没人管我，我也能自己安排好生活。"
+    },
+    {
+      "id": "q16",
+      "dim": "D2",
+      "type": "W",
+      "reverse": true,
+      "text": "有没有选择权，对我的幸福感影响不大。"
+    },
+    {
+      "id": "q17",
+      "dim": "D3",
+      "type": "G",
+      "reverse": false,
+      "text": "我常觉得自己没有一个能说心里话的人。"
+    },
+    {
+      "id": "q18",
+      "dim": "D3",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想有一个能定期见面、彼此惦记的小圈子。"
+    },
+    {
+      "id": "q19",
+      "dim": "D3",
+      "type": "G",
+      "reverse": true,
+      "text": "我感到自己属于某个群体或圈子。"
+    },
+    {
+      "id": "q20",
+      "dim": "D3",
+      "type": "W",
+      "reverse": true,
+      "text": "一个人待着对我来说比和人相处更舒服。"
+    },
+    {
+      "id": "q21",
+      "dim": "D3",
+      "type": "G",
+      "reverse": false,
+      "text": "我身边的人很难真正理解我。"
+    },
+    {
+      "id": "q22",
+      "dim": "D3",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望有人能分享我的日常，而不只是寒暄。"
+    },
+    {
+      "id": "q23",
+      "dim": "D3",
+      "type": "G",
+      "reverse": true,
+      "text": "我身边有至少一个可以随时联系、互相帮忙的人。"
+    },
+    {
+      "id": "q24",
+      "dim": "D3",
+      "type": "W",
+      "reverse": true,
+      "text": "我宁愿自己解决，也不想麻烦别人。"
+    },
+    {
+      "id": "q25",
+      "dim": "D4",
+      "type": "G",
+      "reverse": false,
+      "text": "我常觉得每天做的事没什么意义。"
+    },
+    {
+      "id": "q26",
+      "dim": "D4",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想参与一件能留下痕迹、对他人有用的事。"
+    },
+    {
+      "id": "q27",
+      "dim": "D4",
+      "type": "G",
+      "reverse": true,
+      "text": "我清楚自己想要什么样的生活。"
+    },
+    {
+      "id": "q28",
+      "dim": "D4",
+      "type": "W",
+      "reverse": true,
+      "text": "我不太在意自己做的事有没有更大的意义。"
+    },
+    {
+      "id": "q29",
+      "dim": "D4",
+      "type": "G",
+      "reverse": false,
+      "text": "我常感到自己在随波逐流，没有方向。"
+    },
+    {
+      "id": "q30",
+      "dim": "D4",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望找到一个值得长期投入的目标。"
+    },
+    {
+      "id": "q31",
+      "dim": "D4",
+      "type": "G",
+      "reverse": true,
+      "text": "我觉得自己的工作或学习对别人是有用的。"
+    },
+    {
+      "id": "q32",
+      "dim": "D4",
+      "type": "W",
+      "reverse": true,
+      "text": "只要日子过得去，有没有使命感无所谓。"
+    },
+    {
+      "id": "q33",
+      "dim": "D5",
+      "type": "G",
+      "reverse": false,
+      "text": "我常觉得自己只是在扮演别人期待的角色。"
+    },
+    {
+      "id": "q34",
+      "dim": "D5",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想创造一个能代表“我是谁”的形象或空间。"
+    },
+    {
+      "id": "q35",
+      "dim": "D5",
+      "type": "G",
+      "reverse": true,
+      "text": "我知道自己是谁、看重什么。"
+    },
+    {
+      "id": "q36",
+      "dim": "D5",
+      "type": "W",
+      "reverse": true,
+      "text": "我不需要靠外在形式来表达自己。"
+    },
+    {
+      "id": "q37",
+      "dim": "D5",
+      "type": "G",
+      "reverse": false,
+      "text": "我很少有机会表达真实的喜好和想法。"
+    },
+    {
+      "id": "q38",
+      "dim": "D5",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望尝试不同的角色、风格或生活方式。"
+    },
+    {
+      "id": "q39",
+      "dim": "D5",
+      "type": "G",
+      "reverse": true,
+      "text": "我可以按照自己的风格打扮、布置或表达。"
+    },
+    {
+      "id": "q40",
+      "dim": "D5",
+      "type": "W",
+      "reverse": true,
+      "text": "随大流让我更安心，我不需要与众不同。"
+    },
+    {
+      "id": "q41",
+      "dim": "D6",
+      "type": "G",
+      "reverse": false,
+      "text": "我的生活常常被突发状况打乱。"
+    },
+    {
+      "id": "q42",
+      "dim": "D6",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想拥有一套清晰、可执行的日常规则。"
+    },
+    {
+      "id": "q43",
+      "dim": "D6",
+      "type": "G",
+      "reverse": true,
+      "text": "我有一套稳定的日常安排，知道每天该做什么。"
+    },
+    {
+      "id": "q44",
+      "dim": "D6",
+      "type": "W",
+      "reverse": true,
+      "text": "计划被打乱时，我反而觉得兴奋。"
+    },
+    {
+      "id": "q45",
+      "dim": "D6",
+      "type": "G",
+      "reverse": false,
+      "text": "我很难预测接下来会发生什么，这让我不安。"
+    },
+    {
+      "id": "q46",
+      "dim": "D6",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望事情按计划进行，不喜欢太多意外。"
+    },
+    {
+      "id": "q47",
+      "dim": "D6",
+      "type": "G",
+      "reverse": true,
+      "text": "即使计划被打乱，我也能很快调整过来。"
+    },
+    {
+      "id": "q48",
+      "dim": "D6",
+      "type": "W",
+      "reverse": true,
+      "text": "我不需要把生活安排得井井有条。"
+    },
+    {
+      "id": "q49",
+      "dim": "D7",
+      "type": "G",
+      "reverse": false,
+      "text": "我的生活重复得让我感到麻木。"
+    },
+    {
+      "id": "q50",
+      "dim": "D7",
+      "type": "W",
+      "reverse": false,
+      "text": "我很想去一个没去过的地方，或体验一种完全不同的生活。"
+    },
+    {
+      "id": "q51",
+      "dim": "D7",
+      "type": "G",
+      "reverse": true,
+      "text": "我经常主动尝试没做过的事。"
+    },
+    {
+      "id": "q52",
+      "dim": "D7",
+      "type": "W",
+      "reverse": true,
+      "text": "太新奇的东西会让我不安，我宁愿待在熟悉的环境里。"
+    },
+    {
+      "id": "q53",
+      "dim": "D7",
+      "type": "G",
+      "reverse": false,
+      "text": "我很少有新鲜、让我眼前一亮的事情。"
+    },
+    {
+      "id": "q54",
+      "dim": "D7",
+      "type": "W",
+      "reverse": false,
+      "text": "我渴望强烈一点的感官体验，比如音乐、画面、速度或恐怖。"
+    },
+    {
+      "id": "q55",
+      "dim": "D7",
+      "type": "G",
+      "reverse": true,
+      "text": "我能在日常中发现新的乐趣。"
+    },
+    {
+      "id": "q56",
+      "dim": "D7",
+      "type": "W",
+      "reverse": true,
+      "text": "我的生活不需要太多变化。"
+    },
+    {
+      "id": "q57",
+      "dim": "D8",
+      "type": "G",
+      "reverse": false,
+      "text": "我大部分时间都感到紧张或焦虑。"
+    },
+    {
+      "id": "q58",
+      "dim": "D8",
+      "type": "G",
+      "reverse": true,
+      "text": "我能较好地调节自己的情绪。"
+    },
+    {
+      "id": "q59",
+      "dim": "D8",
+      "type": "G",
+      "reverse": false,
+      "text": "我很难让自己的脑子停下来，反复想同一件事。"
+    },
+    {
+      "id": "q60",
+      "dim": "D8",
+      "type": "G",
+      "reverse": true,
+      "text": "遇到压力时，我通常能保持冷静。"
+    },
+    {
+      "id": "q61",
+      "dim": "D8",
+      "type": "G",
+      "reverse": false,
+      "text": "压力大时，我常觉得身体紧绷、睡不好。"
+    },
+    {
+      "id": "q62",
+      "dim": "D8",
+      "type": "G",
+      "reverse": true,
+      "text": "我能在情绪低落时找到让自己好受一点的方法。"
+    },
+    {
+      "id": "q63",
+      "dim": "D8",
+      "type": "G",
+      "reverse": false,
+      "text": "我常感到疲惫，好像一直被什么东西消耗着。"
+    },
+    {
+      "id": "q64",
+      "dim": "D8",
+      "type": "G",
+      "reverse": true,
+      "text": "我的情绪总体上是稳定平和的。"
+    },
+    {
+      "id": "q65",
+      "dim": "D9",
+      "type": "G",
+      "reverse": false,
+      "text": "我常担心自己在别人面前说错话或做错事。"
+    },
+    {
+      "id": "q66",
+      "dim": "D9",
+      "type": "G",
+      "reverse": true,
+      "text": "我不太在意别人怎么评价我。"
+    },
+    {
+      "id": "q67",
+      "dim": "D9",
+      "type": "G",
+      "reverse": false,
+      "text": "在陌生人群里，我会感到明显的不自在。"
+    },
+    {
+      "id": "q68",
+      "dim": "D9",
+      "type": "G",
+      "reverse": true,
+      "text": "和陌生人打交道对我来说是轻松的。"
+    },
+    {
+      "id": "q69",
+      "dim": "D9",
+      "type": "G",
+      "reverse": false,
+      "text": "我常因为害怕尴尬而回避社交场合。"
+    },
+    {
+      "id": "q70",
+      "dim": "D9",
+      "type": "G",
+      "reverse": true,
+      "text": "在熟悉的社交场合，我通常很放松。"
+    },
+    {
+      "id": "q71",
+      "dim": "D9",
+      "type": "G",
+      "reverse": false,
+      "text": "我担心自己会成为别人的负担或笑柄。"
+    },
+    {
+      "id": "q72",
+      "dim": "D9",
+      "type": "G",
+      "reverse": true,
+      "text": "我能在需要的时候主动开口、表达自己。"
+    }
+  ]
+}
