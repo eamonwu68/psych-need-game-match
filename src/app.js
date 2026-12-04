@@ -130,6 +130,8 @@
     addedIds: [],
     favorites: [],
     favoriteShare: false,
+    resultPlatforms: null,
+    resultTime: null,
     favoriteQuery: '',
     resultQuery: '',
     gameOverrides: {},
@@ -420,16 +422,12 @@
     if ((game.warn || []).indexOf('partner') >= 0) out.push('需要固定搭档，单人无法完整体验。');
     if (practical.time === 'fragmented' && (game.session === '长' || game.session === '中')) out.push('这款游戏一局偏长，时间很碎时可能很难玩完整。');
     if (practical.time === 'evening' && game.session === '长') out.push('这款游戏一局可能需要 1–2 小时以上，只有一小段空档时要考虑能不能随时暂停。');
-    if (practical.platforms && practical.platforms.length && !platformMatches(game, practical.platforms)) out.push('不在你选择的平台上。');
     return out.slice(0, 3);
   }
 
   function matchGames(p, practical) {
     const relaxed = [];
     let pool = GAMES.slice();
-    if (practical.platforms && practical.platforms.length) {
-      pool = pool.filter(function (g) { return platformMatches(g, practical.platforms); });
-    }
 
     const list = pool.map(function (g) { return scoreGame(g, p, practical); })
       .sort(function (a, b) { return b.final - a.final; });
@@ -442,8 +440,54 @@
     return { list: list, relaxed: relaxed, poolSize: pool.length };
   }
 
+  const RESULT_TIME_OPTIONS = [
+    { id: 'any', label: '不限' },
+    { id: 'fragmented', label: '15–30 分钟' },
+    { id: 'evening', label: '1–2 小时' },
+    { id: 'long', label: '3 小时以上' }
+  ];
+
+  function ensureResultFilters() {
+    if (!Array.isArray(state.resultPlatforms)) state.resultPlatforms = state.practical.platforms.slice();
+    if (!state.resultTime) {
+      state.resultTime = ({ fragmented: 'fragmented', evening: 'evening', long: 'long' })[state.practical.time] || 'any';
+    }
+  }
+
+  function timeFitsSession(game, time) {
+    if (!time || time === 'any') return true;
+    if (time === 'fragmented') return game.session === '短' || game.session === '无固定';
+    if (time === 'evening') return game.session !== '长';
+    if (time === 'long') return game.session === '中' || game.session === '长' || game.session === '无固定';
+    return true;
+  }
+
+  function matchesResultFilters(m) {
+    return platformMatches(m, state.resultPlatforms) && timeFitsSession(m, state.resultTime);
+  }
+
+  function filteredMatches() {
+    ensureResultFilters();
+    return state.matches.filter(matchesResultFilters);
+  }
+
+  function resultPlatformChipsHTML() {
+    ensureResultFilters();
+    return '<button class="filter-chip ' + (state.resultPlatforms.length === 0 ? 'selected' : '') + '" data-result-platform="all">全部</button>' +
+      PLATFORM_OPTIONS.map(function (o) {
+        return '<button class="filter-chip ' + (state.resultPlatforms.indexOf(o.id) >= 0 ? 'selected' : '') + '" data-result-platform="' + o.id + '">' + o.label + '</button>';
+      }).join('');
+  }
+
+  function resultTimeChipsHTML() {
+    ensureResultFilters();
+    return RESULT_TIME_OPTIONS.map(function (o) {
+      return '<button class="filter-chip ' + (state.resultTime === o.id ? 'selected' : '') + '" data-result-time="' + o.id + '">' + o.label + '</button>';
+    }).join('');
+  }
+
   function baseVisibleMatches() {
-    return state.matches.filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).slice(0, state.visibleRecs);
+    return filteredMatches().filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).slice(0, state.visibleRecs);
   }
 
   function visibleMatches() {
@@ -584,13 +628,14 @@
   function buildAdvice(p) {
     const cards = [];
     orderedNeedDims(p).slice(0, 2).forEach(function (d) {
-      cards.push({ title: '先补「' + d.name + '」', items: ADVICE[d.id] || [] });
+      cards.push({ title: '先补「' + d.name + '」', items: ADVICE[d.id] || [], dim: d });
     });
-    if (p.d8 >= 7) cards.push({ title: '先把情绪压力降下来', items: ADVICE.D8 });
-    if (p.d9 >= 7) cards.push({ title: '把社交拆小一点', items: ADVICE.D9 });
+    if (p.d8 >= 7) cards.push({ title: '先把情绪压力降下来', items: ADVICE.D8, dim: DIM_BY_ID.D8 });
+    if (p.d9 >= 7) cards.push({ title: '把社交拆小一点', items: ADVICE.D9, dim: DIM_BY_ID.D9 });
     if (p.highBoth.length) {
       cards.push({
         title: '现实优先',
+        dim: p.highBoth[0],
         items: [
           '「' + p.highBoth.map(function (d) { return d.name; }).join('、') + '」的需求很明显、想补的意愿也很强。先做一件现实中的小行动，再决定要不要用游戏补。',
           '如果某个需求持续影响生活，考虑找可信任的人，或医生、咨询师聊聊。'
@@ -854,7 +899,10 @@
     const ordered = orderedNeedDims(p);
     const topNeeds = ordered.slice(0, 3);
     const topIds = topNeeds.map(function (d) { return d.id; });
+    ensureResultFilters();
     const visible = visibleMatches();
+    const filteredPool = filteredMatches();
+    const poolCount = filteredPool.length;
     let selected = state.matches.find(function (m) { return m.id === state.selectedGameId; }) || null;
     if (!selected || !visible.some(function (m) { return m.id === selected.id; })) selected = visible[0] || null;
     if (selected) state.selectedGameId = selected.id;
@@ -870,11 +918,11 @@
     if (p.flags.straight || p.flags.lowVariance) notes.push('答案比较一致，可能会影响准确度；建议隔几天重测一次。');
     if (p.flags.fast) notes.push('作答时间比较短，建议按第一反应重测一次，结果会更稳。');
 
-    const defaultAvailable = state.matches.filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).length;
+    const defaultAvailable = filteredPool.filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).length;
     const canMore = state.visibleRecs < Math.min(20, defaultAvailable);
     const curated = state.removedIds.length > 0 || state.addedIds.length > 0 || state.visibleRecs > 10;
-    const lowPressure = p.d8 >= 7 ? state.matches.filter(function (m) { return m.load <= 4 && m.rank <= 30 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
-    const socialFriendly = p.d9 >= 7 ? state.matches.filter(function (m) { return m.g[8] <= 4 && m.g[2] >= 5 && m.rank <= 40 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
+    const lowPressure = p.d8 >= 7 ? filteredPool.filter(function (m) { return m.load <= 4 && m.rank <= 30 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
+    const socialFriendly = p.d9 >= 7 ? filteredPool.filter(function (m) { return m.g[8] <= 4 && m.g[2] >= 5 && m.rank <= 40 && state.removedIds.indexOf(m.id) < 0; }).slice(0, 3) : [];
     const favoriteItems = state.favorites.map(function (f) {
       if (f.id) {
         const m = ensureScoredGame(f.id);
@@ -933,7 +981,7 @@
       '<div class="profile-summary profile-summary-single">' +
         '<div class="profile-lead profile-lead-wide"><p class="eyebrow">当前最需要</p><div class="top-need-list">' +
           topNeeds.map(function (d, i) {
-            return '<button type="button" class="top-need" data-action="dim-info" data-dim="' + d.id + '">' +
+            return '<button type="button" class="top-need" style="--dim-color:' + d.color + '" data-action="dim-info" data-dim="' + d.id + '">' +
               '<span class="top-need-rank">0' + (i + 1) + '</span>' +
               '<span class="top-need-body"><b>' + d.name + '</b><span class="top-need-result">' + needResultText(d) + '</span></span>' +
               '<span class="top-need-score">' + fmt1(d.p) + '</span>' +
@@ -958,7 +1006,7 @@
     '<section class="panel" id="advice-panel">' +
       '<div class="section-head"><h2>先处理现实，再选游戏</h2><p>按你的前两位需求生成</p></div>' +
       '<div class="advice-grid">' + buildAdvice(p).map(function (c, i) {
-        return '<div class="advice-card"><h3><span class="kicker-number">' + (i + 1) + '</span>' + c.title + '</h3><ul>' + c.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+        return '<div class="advice-card" style="--dim-color:' + (c.dim ? c.dim.color : 'var(--accent)') + '"><h3><span class="kicker-number">' + (i + 1) + '</span><span class="advice-dot" style="background:' + (c.dim ? c.dim.color : 'var(--accent)') + '"></span>' + c.title + '</h3><ul>' + c.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>' +
       '<div class="notice" style="margin-top:14px"><span>ⓘ</span><div>如果某个需求既很明显、想补的意愿也很强，它通常不只是“想玩”，而是现实中需要被回应。游戏可以给你喘息，但别让它成为唯一的出口。</div></div>' +
     '</section>' +
@@ -966,8 +1014,13 @@
     (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>不用被迫社交，但仍有一点一起做事</p></div>' + altHTML(socialFriendly, '不太用社交') + '</section>' : '') +
     favoriteHTML +
     '<section class="panel" id="recommendations">' +
-      '<div class="section-head"><h2>为你推荐</h2><p>平台：' + platformText(state.practical.platforms) + ' · 共 ' + info.poolSize + ' 款</p></div>' +
-      (info.poolSize === 0 ? '<div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>你选择的平台暂时没有匹配游戏；换一个平台，或先不选平台。</div></div>' : '') +
+      '<div class="section-head"><h2>为你推荐</h2><p>平台：' + platformText(state.resultPlatforms) + ' · 共 ' + poolCount + ' 款</p></div>' +
+      (poolCount === 0 ? '<div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>当前平台/时间筛选没有匹配游戏；放宽一个条件试试。</div></div>' : '') +
+      '<div class="result-filters">' +
+        '<div class="result-filter-row"><span class="filter-label">平台</span><span class="filter-chips">' + resultPlatformChipsHTML() + '</span></div>' +
+        '<div class="result-filter-row"><span class="filter-label">一次能玩</span><span class="filter-chips">' + resultTimeChipsHTML() + '</span></div>' +
+        '<p class="small muted" style="margin:6px 0 0">改筛选会从符合项里重新取前 10 名。</p>' +
+      '</div>' +
       '<div class="result-tools">' +
         '<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="search-input" id="result-search" type="search" placeholder="搜索并加入一款你喜欢的游戏…" value="' + esc(state.resultQuery) + '" autocomplete="off"></div>' +
         '<div class="result-search-results" id="result-search-results" hidden></div>' +
@@ -1380,6 +1433,8 @@
     if (!parsed) return false;
     state.answers = parsed.answers;
     state.practical = parsed.practical;
+    state.resultPlatforms = null;
+    state.resultTime = null;
     state.startedAt = Date.now() - 11 * 60 * 1000;
     state.completedAt = Date.now();
     state.result = null;
@@ -1669,6 +1724,8 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
     state.answers = Array(ITEMS.length).fill(null);
     state.practical = { platforms: [], time: 'unknown' };
+    state.resultPlatforms = null;
+    state.resultTime = null;
     state.quizSection = 0;
     state.startedAt = null;
     state.completedAt = null;
@@ -1689,6 +1746,8 @@
 
   function startNew() {
     state.answers = Array(ITEMS.length).fill(null);
+    state.resultPlatforms = null;
+    state.resultTime = null;
     state.quizSection = 0;
     state.startedAt = null;
     state.completedAt = null;
@@ -1709,6 +1768,8 @@
   }
 
   function beginQuiz() {
+    state.resultPlatforms = null;
+    state.resultTime = null;
     if (!state.startedAt) state.startedAt = Date.now();
     state.screen = 'quiz';
     save();
@@ -2067,6 +2128,45 @@
       if (parent) parent.querySelectorAll('[data-practical="' + group + '"]').forEach(function (b) { b.classList.remove('selected'); });
       practicalEl.classList.add('selected');
       save();
+      return;
+    }
+
+    const resultPlatformEl = e.target.closest('[data-result-platform]');
+    if (resultPlatformEl) {
+      const value = resultPlatformEl.getAttribute('data-result-platform');
+      if (value === 'all') state.resultPlatforms = [];
+      else {
+        const i = state.resultPlatforms.indexOf(value);
+        if (i >= 0) state.resultPlatforms.splice(i, 1);
+        else state.resultPlatforms.push(value);
+        if (state.resultPlatforms.length === PLATFORM_OPTIONS.length) state.resultPlatforms = [];
+      }
+      state.visibleRecs = 10;
+      state.removedIds = [];
+      state.addedIds = [];
+      state.resultQuery = '';
+      const oldPanel = document.getElementById('recommendations');
+      const oldTop = oldPanel ? oldPanel.getBoundingClientRect().top : null;
+      const oldY = window.scrollY;
+      render();
+      const newPanel = document.getElementById('recommendations');
+      scrollToInstant(oldTop !== null && newPanel ? oldY + (newPanel.getBoundingClientRect().top - oldTop) : oldY);
+      return;
+    }
+
+    const resultTimeEl = e.target.closest('[data-result-time]');
+    if (resultTimeEl) {
+      state.resultTime = resultTimeEl.getAttribute('data-result-time');
+      state.visibleRecs = 10;
+      state.removedIds = [];
+      state.addedIds = [];
+      state.resultQuery = '';
+      const oldPanel = document.getElementById('recommendations');
+      const oldTop = oldPanel ? oldPanel.getBoundingClientRect().top : null;
+      const oldY = window.scrollY;
+      render();
+      const newPanel = document.getElementById('recommendations');
+      scrollToInstant(oldTop !== null && newPanel ? oldY + (newPanel.getBoundingClientRect().top - oldTop) : oldY);
       return;
     }
 
