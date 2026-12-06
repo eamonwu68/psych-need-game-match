@@ -126,6 +126,7 @@
     matchInfo: null,
     selectedGameId: null,
     visibleRecs: 10,
+    addedFirst: true,
     removedIds: [],
     addedIds: [],
     favorites: [],
@@ -486,18 +487,22 @@
     }).join('');
   }
 
+  function addedMatches() {
+    return state.addedIds.map(function (id) {
+      return filteredMatches().find(function (m) { return m.id === id; });
+    }).filter(function (m) { return m && state.removedIds.indexOf(m.id) < 0; });
+  }
+
   function baseVisibleMatches() {
-    return filteredMatches().filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).slice(0, state.visibleRecs);
+    const added = state.addedIds;
+    return filteredMatches().filter(function (m) {
+      return state.removedIds.indexOf(m.id) < 0 && added.indexOf(m.id) < 0;
+    }).slice(0, state.visibleRecs);
   }
 
   function visibleMatches() {
-    const base = baseVisibleMatches();
-    const out = base.slice();
-    state.addedIds.forEach(function (id) {
-      const m = state.matches.find(function (x) { return x.id === id; });
-      if (m && !out.some(function (x) { return x.id === id; })) out.push(m);
-    });
-    return out;
+    if (!state.addedFirst) return filteredMatches().filter(function (m) { return state.removedIds.indexOf(m.id) < 0; }).slice(0, state.visibleRecs);
+    return addedMatches().concat(baseVisibleMatches());
   }
 
   function clearCuration() {
@@ -846,12 +851,8 @@
 
   function radarSummaryHTML(p, game) {
     if (!game) return '';
-    const covered = p.core.map(function (d, i) {
-      return { d: d, c: Math.min(game.g[i], d.p) };
-    }).sort(function (a, b) { return b.c - a.c; }).slice(0, 3);
     return '<div class="radar-summary" id="radar-summary">' +
       '<span>你最需要：<b>' + orderedNeedDims(p).slice(0, 3).map(function (d) { return d.name; }).join('、') + '</b></span>' +
-      '<span>这款最补：<b>' + covered.map(function (x) { return x.d.name; }).join('、') + '</b></span>' +
     '</div>';
   }
 
@@ -869,6 +870,7 @@
           '<div class="rec-heading">' +
             '<div class="rec-title"><h3>' + esc(m.name) + '</h3><span class="en">' + esc(m.en) + '</span></div>' +
             '<div class="rec-meta">' + m.year + ' · ' + platformsText(m.platforms) + ' · ' + playModeText(m) + ' · ' + m.genres.map(esc).join(' / ') + '</div>' +
+            '<p class="rec-tagline">' + esc(m.tagline) + '</p>' +
           '</div>' +
           '<div class="rec-fit"><b>' + m.display + '</b><span>匹配分</span></div>' +
         '</div>' +
@@ -876,7 +878,7 @@
           '<div class="rec-needs">' + needs + '</div>' +
           (m.caveats.length ? '<p class="rec-caveat">注意：' + m.caveats[0] + '</p>' : '') +
           '<div class="rec-bottom"><div class="rec-tags">' + metaTags + '</div>' +
-            '<div class="rec-actions"><button class="btn tiny" data-action="radar" data-game="' + m.id + '">需求图</button><button class="btn tiny ghost" data-action="detail" data-game="' + m.id + '">详情</button></div>' +
+            '<div class="rec-actions"><button class="btn tiny ghost" data-action="detail" data-game="' + m.id + '">详情</button></div>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -966,14 +968,7 @@
         '<span class="chip">社交压力：' + pressureWord(p.d9, true) + '</span>' +
         (p.highBoth.length ? '<span class="chip gold">现实优先：' + p.highBoth.map(function (d) { return d.name; }).join('、') + '</span>' : '') +
       '</div>' +
-      '<div class="result-actions">' +
-        '<button class="btn primary" data-action="export-image">导出结果图片</button>' +
-        '<button class="btn" data-action="copy-link">复制结果链接/码</button>' +
-        '<button class="btn" data-action="copy-list">只复制清单</button>' +
-        '<button class="btn ghost" data-action="restart">重新测一次</button>' +
-      '</div>' +
       '<div class="result-jump"><button type="button" data-scroll="recommendations">先看推荐</button><button type="button" data-scroll="profile-panel">看需求排序</button><button type="button" data-scroll="radar-panel">看需求图</button><button type="button" data-scroll="advice-panel">看建议</button></div>' +
-      (visible.length ? '<div class="top3-strip"><span>先看这三款</span>' + visible.slice(0, 3).map(function (m) { return '<button type="button" data-scroll="recommendations">' + esc(m.name) + ' · ' + m.display + ' 分</button>'; }).join('') + '</div>' : '') +
       (state.shareMode ? '<div class="notice blue"><span>ⓘ</span><div>你正在查看一份分享结果。答案和自选列表来自分享码，不会上传到任何服务器。</div></div>' : '') +
     '</section>' +
     '<section class="panel" id="profile-panel">' +
@@ -994,15 +989,6 @@
       '</div>' +
       (notes.length ? '<div class="notice" style="margin-top:16px"><span>ⓘ</span><div>' + notes.join(' ') + '</div></div>' : '') +
     '</section>' +
-    '<section class="panel radar-panel" id="radar-panel">' +
-      '<div class="radar-head"><div><h2>你的需要，和它能给什么</h2><p class="small muted" style="margin:0">橙色是你的需要，蓝色是这款游戏能给的强度；两张形状越接近，说明越对得上。</p></div>' +
-        (selected ? '<select class="select" id="radar-select" aria-label="切换游戏">' + radarOptions + '</select>' : '') +
-      '</div>' +
-      radarSummaryHTML(p, selected) +
-      '<div class="radar-wrap" id="radar-svg-wrap">' + radarSVG(p, selected) + '</div>' +
-      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#c45d06"></i>橙色：你的需要</span><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色：这款能给</span><span>不是游戏好坏排名</span></div>' +
-      (selected ? '<p class="radar-note">橙色离中心越远，你越需要；蓝色离中心越远，这款越能给。两张形状越接近，说明越对得上。</p>' : '') +
-    '</section>' +
     '<section class="panel" id="advice-panel">' +
       '<div class="section-head"><h2>先处理现实，再选游戏</h2><p>按你的前两位需求生成</p></div>' +
       '<div class="advice-grid">' + buildAdvice(p).map(function (c, i) {
@@ -1010,16 +996,33 @@
       }).join('') + '</div>' +
       '<div class="notice" style="margin-top:14px"><span>ⓘ</span><div>如果某个需求既很明显、想补的意愿也很强，它通常不只是“想玩”，而是现实中需要被回应。游戏可以给你喘息，但别让它成为唯一的出口。</div></div>' +
     '</section>' +
+    '<section class="panel radar-panel" id="radar-panel">' +
+      '<div class="radar-head"><div><h2>你的需要，和它能给什么</h2><p class="small muted" style="margin:0">橙色是你的需要，蓝色是这款游戏能给的强度；两张形状越接近，说明越对得上。</p></div>' +
+        (selected ? '<select class="select" id="radar-select" aria-label="切换游戏">' + radarOptions + '</select>' : '') +
+      '</div>' +
+      radarSummaryHTML(p, selected) +
+      '<div class="radar-wrap" id="radar-svg-wrap">' + radarSVG(p, selected) + '</div>' +
+      '<div class="radar-legend"><span><i class="legend-swatch" style="background:#c45d06"></i>橙色：你的需要</span><span><i class="legend-swatch" style="background:#2f6f8f"></i>蓝色：这款能给</span></div>' +
+      '<p class="radar-disclaimer">不是游戏好坏排名</p>' +
+      (selected ? '<p class="radar-note">橙色离中心越远，你越需要；蓝色离中心越远，这款越能给。两张形状越接近，说明越对得上。</p>' : '') +
+    '</section>' +
     (lowPressure.length ? '<section class="panel"><div class="section-head"><h2>压力大时更轻松的选择</h2><p>给现在压力偏高的你</p></div>' + altHTML(lowPressure, '压力较小') + '</section>' : '') +
     (socialFriendly.length ? '<section class="panel"><div class="section-head"><h2>想连接，但不想被社交压住</h2><p>不用被迫社交，但仍有一点一起做事</p></div>' + altHTML(socialFriendly, '不太用社交') + '</section>' : '') +
     favoriteHTML +
+      '<div class="result-actions">' +
+        '<button class="btn primary" data-action="export-image">导出结果图片</button>' +
+        '<button class="btn" data-action="copy-link">复制结果链接/码</button>' +
+        '<button class="btn" data-action="copy-list">只复制清单</button>' +
+        '<button class="btn ghost" data-action="restart">重新测一次</button>' +
+      '</div>' +
     '<section class="panel" id="recommendations">' +
       '<div class="section-head"><h2>为你推荐</h2><p>平台：' + platformText(state.resultPlatforms) + ' · 共 ' + poolCount + ' 款</p></div>' +
       (poolCount === 0 ? '<div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>当前平台/时间筛选没有匹配游戏；放宽一个条件试试。</div></div>' : '') +
       '<div class="result-filters">' +
         '<div class="result-filter-row"><span class="filter-label">平台</span><span class="filter-chips">' + resultPlatformChipsHTML() + '</span></div>' +
         '<div class="result-filter-row"><span class="filter-label">一次能玩</span><span class="filter-chips">' + resultTimeChipsHTML() + '</span></div>' +
-        '<p class="small muted" style="margin:6px 0 0">改筛选会从符合项里重新取前 10 名。</p>' +
+        '<div class="result-filter-row"><span class="filter-label">自己加入的</span><span class="filter-chips"><button class="filter-chip ' + (state.addedFirst ? 'selected' : '') + '" data-added-order="top">置顶</button><button class="filter-chip ' + (!state.addedFirst ? 'selected' : '') + '" data-added-order="score">按分数</button></span></div>' +
+        '<p class="small muted" style="margin:6px 0 0">改筛选会从符合项里重新取前 10 名；自己加入的游戏默认置顶。</p>' +
       '</div>' +
       '<div class="result-tools">' +
         '<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="search-input" id="result-search" type="search" placeholder="搜索并加入一款你喜欢的游戏…" value="' + esc(state.resultQuery) + '" autocomplete="off"></div>' +
@@ -1033,7 +1036,7 @@
         (curated ? '<button class="btn ghost" data-action="reset-curation">恢复默认列表</button>' : '') +
       '</div>' +
     '</section>' +
-    '<div class="notice blue"><span>ⓘ</span><div>九个方面只显示“强 / 中 / 弱”；游戏卡上的数字是匹配分，只表示它和你当前需要的接近程度，不是游戏好坏。详情里可以看打分依据，也可以自己改。</div></div>';
+    '<div class="notice blue"><span>ⓘ</span><div>游戏卡上的数字是匹配分，只表示它和你当前需要的接近程度，不是游戏好坏。详情里可以看打分依据，也可以自己改。</div></div>';
   }
 
   function libraryHTML() {
@@ -1050,14 +1053,14 @@
         '</div>' +
         '<div class="filter-row"><span class="filter-label">类型</span><span id="genre-chips">' + genreChipsHTML() + '</span></div>' +
         '<div class="filter-row"><span class="filter-label">按方面排行</span><span id="dimension-chips">' + dimensionChipsHTML() + '</span></div>' +
-        '<div class="field-help" style="margin-top:-2px">选 1–2 个方面；选两个时按两项合计分从高到低排。按方面排行时，下面的“排序”不生效。</div>' +
+        '<div class="field-help" style="margin-top:-2px">可选多个方面；按选中方面的合计分从高到低排。按方面排行时，下面的“排序”不生效。</div>' +
         '<div class="filter-row"><span class="filter-label">排序</span><select class="select compact-select" id="library-sort" aria-label="游戏排序">' +
           [['default', '默认'], ['new', '最新'], ['short', '单局短'], ['easy', '难度低'], ['name', '名字']].map(function (o) {
             return '<option value="' + o[0] + '"' + (state.librarySort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') +
         '</select></div>' +
       '</div>' +
-     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">500 款统一库；按方面排行可选 1–2 个，选两个时按合计分排序；详情可看数据把握</p></div>' +
+     '<div class="section-head"><p id="library-count" class="small muted"></p><p class="small muted">' + GAMES.length + ' 款统一库；按方面排行可选多个，按合计分排序；详情可看数据把握</p></div>' +
       '<div class="game-grid" id="game-grid"></div>' +
     '</section>';
   }
@@ -1255,11 +1258,11 @@
   /* ---------------- modal ---------------- */
 
   function gameModalHTML(g) {
-    const rows = DIMS.map(function (d, i) {
-      return '<div class="detail-row"><span>' + d.name + '</span><div class="detail-bar"><i style="width:' + (g.g[i] * 10) + '%;background:' + d.color + '"></i></div><b class="qual">' + supplyWord(g.g[i]) + '</b></div>';
-    }).join('');
     const warnings = (g.warn || []).length ? '<div class="notice" style="margin-top:12px"><span>⚠</span><div><strong>注意：</strong>' + (g.warn || []).map(warnText).join('、') + '</div></div>' : '';
     const top = g.g.slice(0, 7).map(function (v, i) { return { v: v, d: CORE[i] }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
+    const dimTags = DIMS.map(function (d, i) {
+      return '<span class="dim-mini" style="border-color:' + d.color + '33"><i style="background:' + d.color + '"></i>' + d.name + ' <b>' + g.g[i] + '</b></span>';
+    }).join('');
     const calibrated = !!state.gameOverrides[g.id];
     const stores = [];
     const q = encodeURIComponent(g.en);
@@ -1281,8 +1284,10 @@
       '<div class="detail-meta">' + (g.platforms || []).map(function (p) { return '<span class="chip blue">' + (PLATFORM_LABELS[p] || p) + '</span>'; }).join('') + (g.modes || []).map(function (m) { return '<span class="chip">' + m + '</span>'; }).join('') + (g.genres || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '<span class="chip gold">口碑 ' + esc(g.reception) + '</span>' + (calibrated ? '<span class="chip gold">已按你的体验改过</span>' : '') + '</div>' +
       '<div class="mode-line"><span>怎么玩：</span><b>' + playModeText(g) + '</b><span class="muted">（' + (g.modes || []).join(' / ') + '）</span></div>' +
       storeHTML +
-      '<div class="detail-bars">' + rows + '</div>' +
-      '<div class="chip-row">' + top.map(function (x) { return '<button type="button" class="need-tag" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></button>'; }).join('') + '</div>' +
+      '<div class="detail-dims-simple">' +
+        '<div class="detail-dims-top"><span class="eyebrow">最补</span>' + top.map(function (x) { return '<button type="button" class="need-tag" data-action="dim-info" data-dim="' + x.d.id + '" style="border-color:' + x.d.color + ';background:' + x.d.color + '14"><i style="background:' + x.d.color + '"></i><b>' + x.d.name + '</b><em>' + supplyWord(x.v) + '</em></button>'; }).join('') + '</div>' +
+        '<details class="detail-dims-more"><summary>看完整九维</summary><div class="dim-mini-grid">' + dimTags + '</div></details>' +
+      '</div>' +
       '<div class="notice blue" style="margin-top:12px"><span>ⓘ</span><div>打分依据：玩法 + 玩家口碑；不是游戏好坏。数据把握 ' + g.confidence + '；玩起来累不累：' + loadWord(g.load) + '；上手难度：' + diffWord(g.difficulty) + '；要花的时间：' + commitmentWord(g) + '；一局 ' + g.session + '，总时长 ' + g.length + '。觉得不准可以在下面自己改。</div></div>' +
       warnings +
       cal +
@@ -1667,6 +1672,7 @@
         startedAt: state.startedAt,
         completedAt: state.completedAt,
         visibleRecs: state.visibleRecs,
+        addedFirst: state.addedFirst,
         removedIds: state.removedIds,
         addedIds: state.addedIds,
         favorites: state.favorites,
@@ -1699,6 +1705,7 @@
       state.startedAt = s.startedAt || null;
       state.completedAt = s.completedAt || null;
       state.visibleRecs = clamp(Number(s.visibleRecs) || 10, 1, 20);
+      state.addedFirst = s.addedFirst !== false;
       const validId = function (id) { return typeof id === 'string' && /^g\d{3}$/.test(id) && !!getGame(id); };
       state.removedIds = Array.isArray(s.removedIds) ? s.removedIds.filter(validId) : [];
       state.addedIds = Array.isArray(s.addedIds) ? s.addedIds.filter(validId) : [];
@@ -1734,6 +1741,7 @@
     state.matchInfo = null;
     state.selectedGameId = null;
     state.visibleRecs = 10;
+    state.addedFirst = true;
     state.shareMode = false;
     state.screen = 'home';
     clearCuration();
@@ -1756,6 +1764,7 @@
     state.matchInfo = null;
     state.selectedGameId = null;
     state.visibleRecs = 10;
+    state.addedFirst = true;
     state.shareMode = false;
     state.screen = 'practical';
     clearCuration();
@@ -2131,6 +2140,19 @@
       return;
     }
 
+    const addedOrderEl = e.target.closest('[data-added-order]');
+    if (addedOrderEl) {
+      state.addedFirst = addedOrderEl.getAttribute('data-added-order') === 'top';
+      save();
+      const oldPanel = document.getElementById('recommendations');
+      const oldTop = oldPanel ? oldPanel.getBoundingClientRect().top : null;
+      const oldY = window.scrollY;
+      render();
+      const newPanel = document.getElementById('recommendations');
+      scrollToInstant(oldTop !== null && newPanel ? oldY + (newPanel.getBoundingClientRect().top - oldTop) : oldY);
+      return;
+    }
+
     const resultPlatformEl = e.target.closest('[data-result-platform]');
     if (resultPlatformEl) {
       const value = resultPlatformEl.getAttribute('data-result-platform');
@@ -2175,10 +2197,7 @@
       const value = dimFilterEl.getAttribute('data-filter-dim');
       if (value === 'all') state.libraryDims = [];
       else if (state.libraryDims.indexOf(value) >= 0) state.libraryDims = state.libraryDims.filter(function (x) { return x !== value; });
-      else {
-        state.libraryDims.push(value);
-        if (state.libraryDims.length > 2) state.libraryDims.shift();
-      }
+      else state.libraryDims.push(value);
       render();
       window.scrollTo(0, 0);
       return;
